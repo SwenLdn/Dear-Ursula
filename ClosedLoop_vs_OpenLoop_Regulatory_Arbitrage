@@ -1,0 +1,94 @@
+{
+  "matrix_definition": {
+    "name": "ClosedLoop_vs_OpenLoop_Regulatory_Arbitrage_Matrix",
+    "description": "Algebraische Isomorphie zwischen Zahlungsverkehrsnetzwerken (Amex vs. Visa/Mastercard) und Musik-Streamingplattformen (SoundCloud vs. Spotify/Apple Music)",
+    "topology": {
+      "closed_loop_model": {
+        "fintech": "American Express",
+        "streaming": "SoundCloud (Direct-Upload)"
+      },
+      "open_loop_model": {
+        "fintech": "Visa / Mastercard",
+        "streaming": "Spotify / Apple Music"
+      }
+    }
+  },
+  "isomorphic_structural_matrix": {
+    "dimensions": [
+      {
+        "axis_id": "DIM_1_TOPOLOGY",
+        "axis_label": "System-Architektur & Parteienanzahl",
+        "closed_loop_vector": {
+          "formal_structure": "3_PARTY_SYSTEM",
+          "parties": [
+            "Platform_Operator",
+            "Upstream_Provider (Independent Artist / Merchant)",
+            "Downstream_Consumer (Listener / Cardholder)"
+          ],
+          "clearing_mechanism": "Direct / Internalised (Single-Entity-Clearing)"
+        },
+        "open_loop_vector": {
+          "formal_structure": "4_PLUS_PARTY_SYSTEM",
+          "parties": [
+            "Network_Protocol (Scheme / DSP)",
+            "Upstream_Intermediary (Acquirer / Distributor / Major Label)",
+            "Downstream_Intermediary (Issuer / Subscription Pool)",
+            "End_Provider (Merchant / Artist)",
+            "End_Consumer (Cardholder / Listener)"
+          ],
+          "clearing_mechanism": "Intermediated / Multilateral Clearing"
+        }
+      },
+      {
+        "axis_id": "DIM_2_ONBOARDING",
+        "axis_label": "Endkunden- & Anbieter-Onboarding",
+        "closed_loop_vector": {
+          "mechanism": "DIRECT_PROPRIETARY_ONBOARDING",
+          "fintech_instantiation": "Amex schließt Direktakzeptanzverträge mit Händlern (Direct Merchant Acquisition)",
+          "streaming_instantiation": "SoundCloud bietet Direkt-Upload ohne vorgeschalteten Gatekeeper (Self-Serve Distribution)"
+        },
+        "open_loop_vector": {
+          "mechanism": "MANDATORY_INTERMEDIATED_ONBOARDING",
+          "fintech_instantiation": "Händler kontrahieren zwingend mit Acquirer-Banken (kein Direktvertrag mit Visa/Mastercard)",
+          "streaming_instantiation": "Musiker müssen Distributoren (DistroKid, TuneCore) oder Labels nutzen (kein Direktvertrag mit Apple/Spotify)"
+        }
+      },
+      {
+        "axis_id": "DIM_3_REGULATORY_ARBITRAGE",
+        "axis_label": "Aushebelung regulatorischer Schranken (Regulatory Arbitrage)",
+        "closed_loop_vector": {
+          "legal_exemption_strategy": "SYSTEMIC_REGULATORY_EVASION",
+          "fintech_instantiation": "Befreiung von Interchange-Deckeln (z. B. EU IFR 2015/751: 0,20% Debit / 0,30% Credit), da formell kein 'Interbankenentgelt' anfällt; Händlerentgelte (MDR) von 3-4% werden autonom diktiert",
+          "streaming_instantiation": "Befreiung von zwingenden Vergütungs-Pools und Verwertungs-Standards; Durchsetzung von Gratis-Streaming-Rechten über Direkt-AGB ohne gesetzliche Verwertungsgesellschaftsbindung"
+        },
+        "open_loop_vector": {
+          "legal_exemption_strategy": "STATUTORY_CONSTRAINT_BINDING",
+          "fintech_instantiation": "Strikt an gesetzliche Fee-Caps (IFR Art. 3, 4, 5) und Net-Compensation-Regeln gebunden",
+          "streaming_instantiation": "Strikte B2B-Katalogverträge mit Verwertungsgesellschaften/Labels erzwingen Mindest-Pool-Ausschüttungen und verbieten willkürliches Gratis-Streaming"
+        }
+      },
+      {
+        "axis_id": "DIM_4_SYNALLAGMA_DISTRIBUTION",
+        "axis_label": "Synallagma & Entgeltung des Zwischenhändlers",
+        "closed_loop_vector": {
+          "intermediary_status": "INTERMEDIARY_BYPASSED (Compensation = 0)",
+          "economic_consequence": "Die Plattform eliminiert die Marge des Zwischenhändlers vollständig; der tatsächliche Endkunde/Anbieter (Artist/Händler) trägt die volle asymmetrische Last ohne Verhandlungsmacht",
+          "potestative_degree": "MAXIMAL (Einseitige AGB-Hoheit)"
+        },
+        "open_loop_vector": {
+          "intermediary_status": "INTERMEDIARY_MANDATORY (Compensation > 0)",
+          "economic_consequence": "Zwischenhändler (Acquirer / Label) ziehen vertraglich garantierte Mindestmargen ab; der End-Anbieter kann dennoch leer ausgehen, ist jedoch an die kollektive Kaskade gebunden",
+          "potestative_degree": "MODERIERT (Bilaterale Oligopol-Verhandlung)"
+        }
+      }
+    ]
+  },
+  "formal_logical_equivalence": {
+    "theorem": "Closed-Loop-Systeme transformieren eine multilaterale Treuhand- und Regulierungskaskade in ein bilaterales Adhäsionsdiktat.",
+    "algebraic_mapping": {
+      "operator_closed": "f: P_Platform × P_EndUser -> Terms(P_Platform)",
+      "operator_open": "g: P_Network × P_Intermediary × P_EndUser -> Terms(Statutory_Regulations)",
+      "identity_proof": "Amex / (Visa + Mastercard) ≡ SoundCloud / (Spotify + AppleMusic)"
+    }
+  }
+}
