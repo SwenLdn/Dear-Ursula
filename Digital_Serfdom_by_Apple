@@ -1,0 +1,60 @@
+import numpy as np
+import pandas as pd
+
+class DigitalFeudalismStateSpaceModel:
+    """
+    Formalizes the structural asymmetry of the provided legal clause.
+    Models the relation between the Sovereign Platform (Apple) and the User (Serf).
+    """
+    def __init__(self):
+        # Define asymmetric dimensions of the legal matrix
+        self.metrics = {
+            "Platform_Sovereignty_Rights": {
+                "Access_Private_Data": 1.0,      # Unrestricted access "without liability"
+                "Unilateral_Censorship": 1.0,    # Right to screen, modify, move, remove
+                "Vague_Objectionable_Clause": 1.0 # "Otherwise objectionable" in sole discretion
+            },
+            "Platform_Systemic_Duties": {
+                "Duty_To_Protect_User": 0.0,     # "Not responsible or liable in any way"
+                "Duty_To_Screen_Others": 0.0,    # "No duty to screen such Content"
+                "Fiduciary_Care_Garantenstellung": 0.0
+            },
+            "User_Systemic_Duties": {
+                "Complete_Compliance_Enforcement": 1.0,
+                "Assumption_Of_All_Risk": 1.0
+            }
+        }
+
+    def calculate_feudal_asymmetry_index(self) -> dict:
+        # Compute the cumulative vectors
+        control_platform = sum(self.metrics["Platform_Sovereignty_Rights"].values())
+        duty_platform = sum(self.metrics["Platform_Systemic_Duties"].values())
+        duty_user = sum(self.metrics["User_Systemic_Duties"].values())
+        
+        # Synallagma Ratio (Expected: 1.0 in a perfectly balanced mutual contract)
+        # If Platform Duty is 0, the reciprocal exchange is broken mathematically
+        synallagma_factor = duty_platform / max(duty_user, 1e-9)
+        
+        # Power Imbalance index: Control of Platform vs. reciprocal Duties
+        power_imbalance = control_platform - duty_platform
+        
+        # Status Evaluation
+        is_potestative_nullum = self.metrics["Platform_Sovereignty_Rights"]["Vague_Objectionable_Clause"] == 1.0
+        
+        return {
+            "Platform_Control_Power": control_platform,
+            "Platform_Duty_Liability": duty_platform,
+            "User_Duty_Load": duty_user,
+            "Synallagma_Factor_Do_Ut_Des": synallagma_factor,
+            "Power_Imbalance_Index": power_imbalance,
+            "Potestative_Condition_Triggered": is_potestative_nullum,
+            "Systemic_Status": "DIGITAL_SERFDOM_VERIFIED 🔒" if power_imbalance >= 3.0 and synallagma_factor == 0.0 else "BALANCED_CONTRACT"
+        }
+
+# --- Initialization & Evaluation of the Audit Model ---
+feudal_model = DigitalFeudalismStateSpaceModel()
+audit_report = feudal_model.calculate_feudal_asymmetry_index()
+
+df_feudal_report = pd.DataFrame([audit_report])
+print("=== MATHEMATICAL AUDIT: ASYMMETRIC STATE-SPACE ANALYSIS ===")
+display(df_feudal_report.T)
