@@ -1,0 +1,82 @@
+import random
+import string
+
+class DynamicAsymmetricNoiseModel:
+    def __init__(self):
+        self.base_alphabet = list(string.ascii_uppercase)
+        self.punctuation = [".", "?", "!", ","]
+        
+    def generate_dynamic_rules(self, active_case_letters: list, noise_level: float) -> dict:
+        """
+        Generiert dynamische Normalisierungs- und Transformationsregeln.
+        active_case_letters: Buchstaben, bei denen Groß-/Kleinschreibung unterschieden wird.
+        noise_level: Wahrscheinlichkeit, mit der redundante Rauschzeichen eingestreut werden.
+        """
+        # Dynamischer Aufbau des Zeichensatzes
+        current_alphabet = []
+        for char in self.base_alphabet:
+            current_alphabet.append(char) # Standardmäßig Großbuchstabe
+            if char.lower() in active_case_letters:
+                current_alphabet.append(char.lower()) # Kleinbuchstabe als separates Token hinzufügen
+                
+        # Mische Sonderzeichen und Zahlen dynamisch hinzu
+        current_alphabet += self.punctuation + ["&"] + [str(i) for i in range(10)]
+        
+        # Generiere eine flüchtige, einmalige Permutation
+        shuffled = current_alphabet.copy()
+        random.shuffle(shuffled)
+        mapping = dict(zip(current_alphabet, shuffled))
+        
+        return {
+            "alphabet": current_alphabet,
+            "mapping": mapping,
+            "noise_level": noise_level,
+            "active_case_letters": active_case_letters
+        }
+        
+    def transform_text(self, text: str, rules: dict) -> str:
+        mapping = rules["mapping"]
+        noise_level = rules["noise_level"]
+        active_case = rules["active_case_letters"]
+        
+        transformed = []
+        for char in text:
+            # 1. Dynamisches Slicing (Unterscheide Case nur bei den definierten Case-Buchstaben)
+            if char.isalpha():
+                if char.lower() in active_case:
+                    char_key = char # Behalte Original-Case (z.B. 'a' oder 'A')
+                else:
+                    char_key = char.upper() # Standardisiere alle anderen auf Großbuchstaben
+            else:
+                char_key = char
+                
+            # 2. Zeichen-Mapping
+            if char_key in mapping:
+                transformed.append(mapping[char_key])
+                
+            # 3. Injiziere synthetisches Rauschen (Punctuation Chaffing)
+            if random.random() < noise_level:
+                random_noise_char = random.choice(list(mapping.values()))
+                transformed.append(random_noise_char)
+                
+        return "".join(transformed)
+
+# --- Simulation des dynamischen Rausch-Austauschs ---
+simulator = DynamicAsymmetricNoiseModel()
+
+# Szenario: Heute unterscheiden wir nur 'a', 'b', 'c', 'd', 'e' im Case, der Rest ist flach + 15% Rauschen
+dynamic_rules_1 = simulator.generate_dynamic_rules(active_case_letters=['a', 'b', 'c', 'd', 'e'], noise_level=0.15)
+
+text_german = "Sie selbst und jene Zeit sind längst begraben."
+text_english_mix = "They themselves and that time are gone forever!"
+
+encoded_german = simulator.transform_text(text_german, dynamic_rules_1)
+encoded_mix = simulator.transform_text(text_english_mix, dynamic_rules_1)
+
+print("=== DYNAMISCHES RAUSCH- & ENTROPIE-MODELL (DAP-SD v2) ===")
+print(f"Aktive Case-Buchstaben: {dynamic_rules_1['active_case_letters']}")
+print(f"Alphabet-Größe heute: {len(dynamic_rules_1['alphabet'])} Zeichen (Zerstört statische NLP-Normalisierung)\n")
+print(f"Original Deutsch: {text_german}")
+print(f"Chiffrat Deutsch: {encoded_german}\n")
+print(f"Original Englisch (Sprachmix im selben Stream): {text_english_mix}")
+print(f"Chiffrat Englisch: {encoded_mix}")
