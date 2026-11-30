@@ -1,0 +1,54 @@
+import random
+import string
+
+# 1. Definition des 42-Zeichen-Alphabets:
+# 26 Buchstaben (A-Z) + '&' (27) + 10 Ziffern 0-9 (37) + '.?!' (40) + ',ß' (42)
+alphabet_42 = (
+    list(string.ascii_uppercase)  # 26: A-Z
+    + ["&"]                       # +1: &
+    + [str(i) for i in range(10)]  # +10: 0-9
+    + [".", "?", "!"]             # +3: . ? !
+    + [",", "ß"]                   # +2: , ß
+)
+
+# 2. Zufälliges Mapping erstellen (Permutation des 42er-Alphabets)
+shuffled = alphabet_42.copy()
+# random.seed(42)  # Optional: Seed einkommentieren für reproduzierbare Ergebnisse
+random.shuffle(shuffled)
+char_mapping = dict(zip(alphabet_42, shuffled))
+
+# 3. Der Ausgangstext
+text = (
+    "Sie selbst und jene Zeit sind längst begraben; vergebens auch habe ich seitdem "
+    "jenen Blättern nachgeforscht, und ich kann daher um so weniger weder die Wahrheit "
+    "der Tatsachen verbürgen, als, wenn jemand sie bestreiten wollte, dafür aufstehen; "
+    "nur so viel kann ich versichern, daß ich sie seit jenerZeit, obgleich sie durch "
+    "keinen äußeren Anlaß in mir aufs neue belebt wurden, niemals aus dem Gedächtnis verloren habe."
+)
+
+# 4. Transformations-Funktion
+def encode_message(input_text, mapping, drop_unmapped=True):
+    encoded = []
+    for char in input_text:
+        # Großschreibung anwenden (außer 'ß', da standardmäßiges upper() zu 'SS' expandieren würde)
+        char_norm = "ß" if char == "ß" else char.upper()
+        if char_norm in mapping:
+            encoded.append(mapping[char_norm])
+        else:
+            # Zeichen nicht im 42er-Satz (z. B. Leerzeichen, Semikolon, Umlaute Ä/Ö/Ü)
+            if not drop_unmapped:
+                encoded.append(char)  # als Klartext belassen / nicht kodiert
+            # wenn drop_unmapped=True: wird es ignoriert (ausgelassen)
+    return "".join(encoded)
+
+# --- Ausgabe ---
+print(f"Alphabet-Größe: {len(alphabet_42)} Zeichen")
+print("\n--- Auszug aus dem Mapping (Erste 10 Paare) ---")
+for k in alphabet_42[:10]:
+    print(f"'{k}' -> '{char_mapping[k]}'")
+
+print("\n=== Variante 1: Unbekannte Zeichen & Leerzeichen ignoriert/ausgelassen ===")
+print(encode_message(text, char_mapping, drop_unmapped=True))
+
+print("\n=== Variante 2: Unbekannte Zeichen & Leerzeichen unkodiert beibehalten ===")
+print(encode_message(text, char_mapping, drop_unmapped=False))
