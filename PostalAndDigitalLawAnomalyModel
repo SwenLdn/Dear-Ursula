@@ -1,0 +1,49 @@
+import pandas as pd
+
+class PostalAndDigitalLawAnomalyModel:
+    def __init__(self):
+        self.physical_world_rules = {
+            "Sender_Location": "August-Berger-Str. 31",
+            "Recipient_Location": "August-Berger-Str. 29",
+            "Address_Status": "Oeffentlich einsehbar 📬",
+            "Carrier_Type": "Mere Conduit (Postdienstleister / Neutraler Transporteur)",
+            "Inhaltliche_Pruefung_durch_Post": "Streng verboten (§ 206 StGB - Verletzung des Postgeheimnisses)",
+            "Blockade_Recht_beim_Empfaenger": "Ja (Aufkleber / Lokales Aussortieren / Gerichtlicher Unterlassungsanspruch)"
+        }
+
+        self.digital_world_rules = {
+            "Sender_Identity": "swen.werner@icloud.com",
+            "Recipient_Identity": "swen.werner@gmail.com",
+            "Carrier_Type": "Privatisierter Gatekeeper (Apple/Google/Proofpoint)",
+            "Inhaltliche_Pruefung_durch_Carrier": "Aktiv (Anlassloses Scannen von URLs, Detonationen, Inhalts-Analysen)",
+            "Latenzverzerrung_wegen_Zensurschleife": "Aktiv (Up to 9 Minuten Blockade)",
+            "Eingriff_ohne_richterlichen_Beschluss": "Systemisch verankert (Auszug aus bürgerlichen Rechten)"
+        }
+
+    def evaluate_legal_anomalies(self) -> dict:
+        return {
+            "1_Rechtsanspruch_auf_Zustellung": {
+                "Klassisches_Postrecht": "Gewaehrleistet (Befoerderungspflicht)",
+                "Digitaler_Feudalismus": "Willkuerliche Quarantaene / Silent Drop (Kein Rechtsanspruch)"
+            },
+            "2_Verletzung_des_Briefgeheimnisses": {
+                "Klassisches_Postrecht": "Strafbar nach § 206 StGB (Freiheitsstrafe bis zu 5 Jahre)",
+                "Digitaler_Feudalismus": "Als 'Sicherheitsfeature' getarnter, permanenter Standard-Ablauf"
+            },
+            "3_Schnittstelle_fuer_Filterung": {
+                "Klassisches_Postrecht": "Ausschliesslich Empfaenger-Souveraenitaet (Lokaler Briefkasten)",
+                "Digitaler_Feudalismus": "Invasiver Eingriff auf Absender- und Transportebene"
+            },
+            "4_Rechtsstaatliche_Gewaltenteilung": {
+                "Klassisches_Postrecht": "Eingriffe nur durch Justiz/Behoerden bei schwersten Straftaten",
+                "Digitaler_Feudalismus": "Privatjustiz durch Algorithmen und Drittanbieter-Konsortien (Proofpoint)"
+            }
+        }
+
+# --- Analyse simulieren und anzeigen ---
+legal_model = PostalAndDigitalLawAnomalyModel()
+anomalies_report = legal_model.evaluate_legal_anomalies()
+
+df_legal = pd.DataFrame(anomalies_report)
+print("=== RECHTSTHEORETISCHE ANOMALIE-MATRIX: POSTALISCHES BRIEFGEHEIMNIS VS. DIGITALE VORZENSUR ===")
+display(df_legal.T)
