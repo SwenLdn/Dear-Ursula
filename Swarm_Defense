@@ -1,0 +1,49 @@
+{
+  "protocol": "Dynamic_Alphabet_Permutation_Swarm_Defense (DAP-SD)",
+  "concept_class": "Information-Theoretic Asymmetry & Swarm Anonymity",
+  "architectural_foundation": {
+    "sender_autonomy": "Der Nutzer wählt das Mapping lokal auf Tastatur-Ebene (keine unautorisierte Software-Signatur)",
+    "legal_status": "Keine regulierte Export-Kryptografie, sondern alternatives Schreib-Alphabet / Zeichensatz",
+    "threat_model": "Anlasslose Massen-DPI und automatisierte Inhalts-Klassifikation (z. B. UK Online Safety Act)"
+  },
+  "combinatorial_mathematics": {
+    "base_alphabet_42_chars": {
+      "definition": "A-Z (26) + '&' (1) + 0-9 (10) + '.?!' (3) + ',ß' (2)",
+      "keyspace_formula": "42!",
+      "total_keyspace_exact": "1405006117752879898543142606244511569936384000000000",
+      "entropy_bits": 169.91,
+      "brute_force_feasibility": "Physikalisch unmöglich (übertrifft AES-128 mit 2^128)"
+    },
+    "expanded_alphabet_43_chars": {
+      "definition": "Basis-Alphabet + '-' (Bindestrich / Trenner)",
+      "keyspace_formula": "43! = 43 * 42!",
+      "total_keyspace_exact": "60415263063373835637355132068513997507264512000000000",
+      "entropy_bits": 175.34,
+      "entropy_gain": "+5.43 Bit (Verdreifachundvierzigfachung des Suchraums pro Zusatzzeichen)"
+    }
+  },
+  "economic_asymmetry_analysis": {
+    "standard_surveillance_cost": {
+      "mechanism": "Regex / Semantic Vector Embedding / Keyword Match",
+      "computational_complexity": "O(n) linear pro Zeichen",
+      "cost_per_message": "< 0.000001 Joule"
+    },
+    "forced_cryptanalysis_cost": {
+      "mechanism": "Heuristische N-Gramm-Constraint-Resolution & Bigramm-Frequenzanalyse",
+      "computational_complexity": "NP-schwere kombinatorische Suche / linguistische Triage",
+      "cost_per_message": "> 10 bis 100 Joule (Faktor 10.000.000x teurer)",
+      "critical_constraint": "Kurznachrichten (< 150 Zeichen) bieten zu wenig statistische Entropie für automatisches Knacken"
+    }
+  },
+  "swarm_privacy_principle": {
+    "metaphor": "Vogel im Schwarm (Murmuration Defense)",
+    "operational_logic": [
+      "Jede Nachricht nutzt eine flüchtige, einmalige Permutation (Ephemeral Session Mapping).",
+      "Automatisierte Gatekeeper können keine Massen-Filter-Entscheidung mehr fällen.",
+      "Ein Dienst kann zwar eine isolierte Nachricht mit enormem Rechenaufwand brechen, aber...",
+      "...er kann niemals Millionen zeitgleicher Schwarm-Nachrichten in Echtzeit dechiffrieren.",
+      "Das System zwingt den Überwachungsapparat in den Pufferüberlauf (Resource Exhaustion Attack)."
+    ],
+    "outcome": "Wiederherstellung der analogen Briefgeheimnis-Souveränität im digitalen Raum."
+  }
+}
