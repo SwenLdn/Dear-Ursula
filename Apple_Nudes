@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "audit_title": "Transparenz- und Offenlegungs-Audit: Apple Sensitive Content Warning & Communication Safety",
+  "audit_date": "2026-12-06",
+  "subject": {
+    "vendor": "Apple Inc.",
+    "features": [
+      "Sensitive Content Warning",
+      "Communication Safety"
+    ],
+    "framework": "SensitiveContentAnalysis",
+    "claimed_mechanism": "on-device machine learning",
+    "detected_categories": [
+      "nudity",
+      "gore and violence"
+    ],
+    "verifiability_status": "unverifiable_due_to_missing_technical_disclosure"
+  },
+  "legal_and_epistemic_premise": {
+    "disclosure_duty_vs_black_box": "Sobald ein Anbieter behauptet, seine Software müsse zum Schutz vor Schäden eingreifen, trifft ihn die Pflicht, dem Nutzer die bekannten Faktoren offenzulegen, wie die Nutzung schädlich sein soll – genau das unterbleibt jedoch.",
+    "inference_reality": "Bei der Ausführung (Inference) führt ein ML-Modell kein Raten durch, sondern eine deterministische Matrix-Multiplikation auf Basis gelernter Gewichte.",
+    "safety_immunization_thesis": {
+      "concept": "Safety als Immunisierung gegen Kritik",
+      "mechanism": "Online-Regulierungen schieben ein Trojanisches Pferd in Anwendungen, indem sie rechtsstaatliche Prinzipien gegen öffentlichkeitswirksame Sicherheitsversprechen ('photo-op about safety') eintauschen.",
+      "consequence": "Weil niemand gegen das erklärte Schutzziel (wie Kinderschutz oder Sicherheit) auftreten will, werden die konkreten rechtlichen Mängel dahinter gar nicht erst geprüft."
+    }
+  },
+  "key_findings": [
+    {
+      "id": 1,
+      "title": "Keine Spezifikation im Platform Security Guide",
+      "summary": "Während Apple im Platform Security Guide kryptografische Protokolle wie AirDrop oder FaceTime detailliert beschreibt, liefert eine Suche auf support.apple.com/guide/security/ zu Sensitive Content Warning oder Communication Safety keine technische Architektur-Dokumentation.",
+      "privacy_page_reference": "Apple Privacy verweist dort nur pauschal auf On-Device-Verarbeitung ohne technische Modellangaben."
+    },
+    {
+      "id": 2,
+      "title": "Reine Wrapper-API ohne CoreML-Einblick",
+      "summary": "Laut Apple Developer Documentation und dem vollständigen SDK-Auszug auf OneStack (iOS SDK 27.1) exponiert das Framework SensitiveContentAnalysis exakt 7 öffentliche Typen ohne Referenz auf CoreML, Modellnamen, Architekturtyp oder Konfidenzwerte.",
+      "public_sdk_types": [
+        "SCSensitivityAnalysis",
+        "SCSensitivityAnalysis.ContentType",
+        "SCSensitivityAnalysisPolicy",
+        "SCSensitivityAnalyzer",
+        "SCSensitivityAnalyzer.VideoAnalysisHandler",
+        "SCVideoStreamAnalyzer",
+        "SCVideoStreamAnalyzer.StreamDirection"
+      ],
+      "developer_interface": "Entwickler rufen lediglich analyzeImage(_:) auf und erhalten ein binäres bzw. kategoriales Ergebnis (isSensitive).",
+      "missing_disclosures": [
+        "Modellklasse / Architekturtyp (z. B. CNN vs. Vision Transformer)",
+        "Modellname und Trainingsgrundlage",
+        "Konfidenzwerte und Schwellenwerte"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Verbot der Ergebnis-Übertragung & fehlende Algorithmus-Details",
+      "summary": "Wie die technische SDK-Analyse SafeMediaKit dokumentiert, erhalten Apps weder Zugriff auf einen CoreML-Klassifikator noch dürfen sie die Information, ob ein Bild oder Video geflaggt wurde, vom Gerät übertragen.",
+      "telemetry_documentation": "Apples Rechtsdokument „Kommunikationssicherheit verbessern“ beschreibt ausschließlich aggregierte Differential-Privacy-Telemetrie (z. B. Prozentsatz erkannter Medien, Klickhäufigkeit auf Hilfe-Schaltflächen) ohne jede Modell- oder Algorithmusangabe."
+    }
+  ],
+  "sources": [
+    {
+      "title": "About Sensitive Content Warning on Apple devices",
+      "url": "https://support.apple.com/en-us/105071"
+    },
+    {
+      "title": "About Communication Safety on your child's Apple device",
+      "url": "https://support.apple.com/en-gb/105069"
+    },
+    {
+      "title": "Sensitive Content Analysis | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/sensitivecontentanalysis"
+    },
+    {
+      "title": "SCSensitivityAnalyzer | Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/sensitivecontentanalysis/scsensitivityanalyzer"
+    },
+    {
+      "title": "SensitiveContentAnalysis iOS SDK 27.1 API reference",
+      "url": "https://onestack.dev/ios-reference/SensitiveContentAnalysis"
+    },
+    {
+      "title": "SafeMediaKit",
+      "url": "https://github.com/SardorbekR/SafeMediaKit"
+    },
+    {
+      "title": "Legal – „Kommunikationssicherheit verbessern“ & Datenschutz",
+      "url": "https://www.apple.com/de/legal/privacy/data/de/improve-communication-safety/"
+    },
+    {
+      "title": "Privacy – Control – Apple",
+      "url": "https://www.apple.com/privacy/control/"
+    }
+  ]
+}
