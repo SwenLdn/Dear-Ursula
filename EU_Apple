@@ -1,0 +1,44 @@
+{
+  "title": "„Form over Substance“-Bürokratie der EU - Beispiel Apple",
+  "url": "https://www.linkedin.com/pulse/form-over-substance-b%25C3%25BCrokratie-der-eu-beispiel-apple-swen-werner-vbfwe/",
+  "author": {
+    "name": "Swen Werner",
+    "role": "Bevollmächtigter ouroboros13.io"
+  },
+  "date": "2026-12-06",
+  "date_display": "6. Dezember 2026",
+  "reference_url": "https://regulatoryinfo.apple.com/en/eurocompliance",
+  "cited_document": {
+    "title": "EU-Konformitätserklärung",
+    "issuer": "Apple Inc",
+    "declaration_text": "Wir, Apple Inc, erklären in alleiniger Verantwortung, dass das oben genannte Produkt nachfolgenden Richtlinien entspricht:",
+    "directives": [
+      "2011/65/EU as amended by 2015/863/EU",
+      "2009/125/EC",
+      "2014/53/EU",
+      "2019/882/EU",
+      "2025/40/EU"
+    ],
+    "assessment_procedure": {
+      "directive": "2019/882/EU",
+      "description": "The conformity assessment procedure as detailed in Annex IV"
+    }
+  },
+  "legal_references": [
+    "§ 19 FuAG",
+    "§ 19 Abs. 2 FuAG",
+    "Richtlinie 2014/53/EU, Art. 18 Abs. 2 (RED)",
+    "Blue Guide der EU-Kommission",
+    "Portal Your Europe",
+    "Bundesnetzagentur-Statistik 2025 (IBF Solutions)"
+  ],
+  "content": [
+    "Zur Einfuhr von Produkten in den EU Binnenmarkt ist ein Hersteller wie Apple verpflichtet, eine Konformitätserklärung abzugeben. Bei Apple sieht das wie folgt aus:",
+    "Was ist daran falsch? Nun ja, ganz simpel. Diese EU-Konformitätserklärung behauptet deutschsprachig verfasst zu sein, ist sie aber nicht. Apple übersetzt lediglich die Überschriften und Unterpunkte, aber nicht den eigentlichen Inhalt der in jedem Unterpunkt aufgeführt ist. Dies verletzt die Vorgabe zur vollständigen Übersetzung in die Amtssprache des Bestimmungslandes (z. B. nach § 19 FuAG / Art. 18 RED).",
+    "Liebe European Commission : das zeigt mal wieder was eure Regulierung wert ist nämlich gar nichts! Es findet keine ausreichende Überwachung statt und keine ausreichende Sanktionen bei Fehlverhalten weil ihr nur verworrene Regeln schreibt die ihr selbst nicht mehr überblicken könnt.",
+    "Laut EUR-Lex (Richtlinie 2014/53/EU, Art. 18 Abs. 2), dem Blue Guide der EU-Kommission und dem Portal Your Europe muss der gesamte Text der EU-Konformitätserklärung – einschließlich der verlinkten Volltext-Erklärung bei vereinfachter Beifügung nach § 19 Abs. 2 FuAG – in der Sprache des jeweiligen Mitgliedstaats vorliegen.",
+    "Massenhafte formale Mängel in der Praxis: Laut einer Auswertung der Bundesnetzagentur-Statistik 2025 (IBF Solutions) verhängte die Behörde Sanktionen und Vertriebsverbote in Millionenhöhe, wobei fehlende oder fehlerhafte Konformitätserklärungen sowie fehlende deutsche Unterlagen zu den häufigsten Beanstandungen zählten.",
+    "Das der Apple Product Compliance Manager das nicht merkt zeigt, daß er seinen Job nicht macht. Wofür bezahlt ihr ihn? Dafür daß er eine schönen Unterschrift hat. Sonst gar nichts.",
+    "Daß eine Firma wie Apple die mit standardisieren Dokumenten arbeitet das nun seit Jahrzehnten so falsch macht und keiner merkt es bei den Milliarden-Umsätzen zeigt wie wenig Rechtsstaatlichkeit in der EU steckt."
+  ]
+}
