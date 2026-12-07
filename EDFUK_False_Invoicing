@@ -1,0 +1,69 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+class UtilityAuditModel:
+    def __init__(self):
+        # Vertragsspezifische Parameter & Stammdaten
+        self.client_name = "Swen Werner"
+        self.supply_address = "Flat 3, 62 Perham Road, London, W14 9SS"
+        self.meter_serial = "20M1135979"
+        self.rate_per_kwh = 0.26595  # 26.595p/kWh
+        self.standing_charge_rate = 0.42915  # 42.915p/day
+
+    def load_invoice_data(self) -> pd.DataFrame:
+        # Datenstruktur der beiden streitbefangenen Rechnungsperioden
+        records = [
+            {
+                "period_start": "2026-10-13",
+                "period_end": "2026-11-12",
+                "start_reading": 29040.5960,
+                "end_reading": 29040.5960,
+                "reading_type": "Smart Meter (True)",
+                "days": 31,
+                "electricity_charge_billed": 0.00,
+                "standing_charge_billed": 13.30
+            },
+            {
+                "period_start": "2026-11-13",
+                "period_end": "2026-12-06",
+                "start_reading": 29040.5960,
+                "end_reading": 29040.0000, # Künstliche Herabsenkung
+                "reading_type": "Fabricated Customer Reading",
+                "days": 24,
+                "electricity_charge_billed": -0.16,
+                "standing_charge_billed": 10.30
+            }
+        ]
+        return pd.DataFrame(records)
+
+    def audit_anomalies(self, df: pd.DataFrame) -> dict:
+        # Mathematischer Nachweis des physikalischen Rückwärtslaufs
+        inv1 = df.iloc[0]
+        inv2 = df.iloc[1]
+        
+        meter_delta = inv2["end_reading"] - inv1["end_reading"]
+        is_physically_impossible = meter_delta < 0
+        
+        # Zukünftiger Erpressungs-Schaden (Re-charging Delta)
+        re_charge_kwh = abs(meter_delta)
+        extortion_financial_impact = re_charge_kwh * self.rate_per_kwh
+        
+        return {
+            "True_Smart_Meter_Level": inv1["end_reading"],
+            "Falsified_Rollback_Level": inv2["end_reading"],
+            "Meter_Running_Backwards_Delta_kWh": meter_delta,
+            "System_Falsification_Detected": is_physically_impossible,
+            "Next_Bill_Extortion_Recharge_GBP": round(extortion_financial_impact, 4),
+            "Required_Refund_Correction_GBP": round(inv2["electricity_charge_billed"], 2)
+        }
+
+audit_system = UtilityAuditModel()
+df_invoices = audit_system.load_invoice_data()
+audit_report = audit_system.audit_anomalies(df_invoices)
+
+print(f"=== SYSTEM-AUDIT: {audit_system.client_name.upper()} VS EDF UK ===")
+print(f"Smart Meter Serial: {audit_system.meter_serial}")
+print(f"System Falsification Detected: {audit_report['System_Falsification_Detected']}")
+print(f"Physically Impossible Meter Delta: {audit_report['Meter_Running_Backwards_Delta_kWh']} kWh")
+print(f"Extortion Recharge Exposure on Next Bill: £{audit_report['Next_Bill_Extortion_Recharge_GBP']}")
