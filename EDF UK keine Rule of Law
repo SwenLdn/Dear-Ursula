@@ -1,0 +1,15 @@
+### ⚖️ Das Systemische Unrecht: Verfall der Datenintegrität & Rule of Law (EDF UK)
+
+Der Kern dieses Audits liegt nicht im finanziellen Schadensvolumen von £0.1585, sondern in der **vollständigen Abwesenheit systemischer Kontrollen** in den Datenbankstrukturen eines kritischen Infrastrukturanbieters.
+
+#### 1. Der systemische Zirkelschluss (Falschbehauptung als Systemeingabe)
+* **Die Anomalie:** Obwohl ein zertifiziertes Smart Meter aktiv ist, erlaubt das Abrechnungs-Backend von EDF die manuelle Eingabe eines niedrigeren Zählerstands unter dem Label *"Customer Reading"*.
+* **Der physikalische Widerspruch:** Smart Meter sind gesetzlich geeichte, unidirektionale Register. Sie können sich physikalisch nicht rückwärts bewegen ($29040.5960 \rightarrow 29040.0000$).
+* **Das Versagen der Validierung:** Dass ein IT-System solche unmöglichen Zustände ohne sofortigen System-Stopp (Hard-Lock) akzeptiert und daraus Rechnungen generiert, zeigt, dass **keine Datenkonsistenzprüfung** stattfindet.
+
+#### 2. Das institutionelle Schweigen ("Correction without Admission")
+* **Die Reversierung (Jean / EDF):** Die Stornierung der Rechnung korrigiert das *Symptom*, kaschiert aber die *Ursache*. 
+* **Die Vertuschung des Registers:** EDF weigert sich zuzugeben, dass der manipulierte Wert überhaupt im historischen Ledger existiert. Es gibt keine Bestätigung darüber, ob die korrupten Datenpunkte physisch gelöscht oder lediglich durch eine neue Buchung "überschrieben" wurden.
+
+#### 3. Der Verfall der Rechtsstaatlichkeit (Rule of Law in UK)
+In einem funktionierenden Rechtssystem müssen Verträge und Abrechnungen auf beidseitig verbindlichen, unverfälschbaren Messdaten beruhen. Wenn Konzerne willkürlich fiktive Kundendaten erfinden dürfen, um Abrechnungsfehler im Backend geräuschlos glattzubügeln, ist die vertragliche Symmetrie aufgehoben. Dies zeigt die Verrohung der regulatorischen Aufsicht (Ofgem) und den Verlust verlässlicher rechtlicher Standards.
