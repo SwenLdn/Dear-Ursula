@@ -1,0 +1,84 @@
+{
+  "document_type": "Sustainability_Claim_Audit",
+  "email_metadata": {
+    "message_id": "<202612111405.32759208267@smtp-relay.mailin.fr>",
+    "sender": {
+      "name": "refurbed",
+      "email": "peter@m.refurbed.com"
+    },
+    "recipient_first_name": "Swen",
+    "date_raw": "11 December 2026 at 15:05",
+    "date_iso": "2026-12-11T15:05:00"
+  },
+  "raw_claim_content": {
+    "intro": "Here are the resources you helped to save, Swen:",
+    "metrics": [
+      {
+        "value": 53.9,
+        "unit": "kg",
+        "metric_name": "CO2 avoided"
+      },
+      {
+        "value": 20365,
+        "unit": "L",
+        "metric_name": "virtual water saved"
+      },
+      {
+        "value": 145.1,
+        "unit": "g",
+        "metric_name": "e-waste prevented"
+      }
+    ],
+    "outro": "You are part of a circular economy. We hope to see you in a next time!",
+    "methodology_reference_verbatim": "This savings are compared to new purchases, based on environmental data from a calculation model developed by Fraunhofer Institute, according to ISO 14040/44."
+  },
+  "technical_and_methodological_analysis": {
+    "overall_assessment": "Technisch und methodisch betrachtet liegt eine irreführende Verkürzung in der Aussage des Anbieters vor.",
+    "iso_standards_relationship": {
+      "ISO_14040_14044": {
+        "role": "Allgemeine Rahmennormen für Ökobilanzen (Life Cycle Assessment, LCA)",
+        "scope": "Definieren übergeordnete Struktur (Ziel und Untersuchungsrahmen, Sachbilanz, Wirkungsabschätzung, Auswertung) und gelten grundsätzlich für alle Umweltwirkungskategorien (Treibhausgasemissionen sowie Wasser-Indikatoren innerhalb einer umfassenden Ökobilanz)."
+      },
+      "ISO_14046": {
+        "role": "Spezifische Norm für eigenständige Wasser-Fußabdrücke (Water Footprint)",
+        "scope": "Baut explizit auf ISO 14040/44 auf und verschärft die Anforderungen: Untersagt das unkommentierte Zusammenwerfen verschiedener Wasserwirkungen (reale Wasserknappheit vs. theoretische Verschmutzung/Grauwasser) zu einer einzigen pauschalen Zahl ohne klare Deklaration."
+      }
+    },
+    "identified_deficiencies": [
+      {
+        "id": 1,
+        "title": "Verstoß gegen das Transparenz- und Deklarationsgebot bei externer Kommunikation",
+        "referenced_clauses": [
+          "ISO 14044 Abschnitt 5.2 (vergleichende Aussagen gegenüber der Öffentlichkeit)",
+          "ISO 14046"
+        ],
+        "finding": "Bei öffentlichen Werbeaussagen müssen Berechnungsmethodik, Annahmen und Systemgrenzen klar offengelegt werden. Ein unkommentierter Wert von '20,365 L virtual water saved' ohne Hinweis darauf, dass es sich überwiegend um theoretisches Grauwasser (Verdünnungsvolumen) und nicht um physisch entnommenes Wasser handelt, verletzt das Transparenzprinzip."
+      },
+      {
+        "id": 2,
+        "title": "Vermischung der Methodiken hinter einer Sammel-Referenz",
+        "referenced_standards": [
+          "ISO 14040/44",
+          "ISO 14067",
+          "ISO 14046 (z. B. AWARE-Methode)",
+          "Water Footprint Network (Hoekstra)"
+        ],
+        "finding": "Während '53.9 kg CO2 avoided' dem standardisierten Carbon-Footprint-Ansatz (ISO 14067 auf Basis von ISO 14040/44) folgt, stammt 'Virtual Water' aus der Methodik des Water Footprint Network (Hoekstra) und nicht aus der klassischen ISO-Wirkungsabschätzung (wie AWARE in m³ Welt-Äq.). Die pauschale Berufung auf 'ISO 14040/44' erweckt den falschen Eindruck identischer physikalischer Bilanzierungslogik."
+      }
+    ],
+    "metric_audit_matrix": [
+      {
+        "metric_in_email": "53.9 kg CO2 avoided",
+        "actual_methodological_basis": "Klassische Treibhausgas-Bilanzierung (GWP100) im Rahmen einer Ökobilanz nach ISO 14040/44 bzw. ISO 14067.",
+        "claim_validity_status": "Methodisch gedeckt",
+        "evaluation_detail": "Direkte und vorgelagerte Emissionen werden real bilanziert."
+      },
+      {
+        "metric_in_email": "20,365 L virtual water saved",
+        "actual_methodological_basis": "Virtual-Water-Konzept (inkl. theoretischem Grauwasser/Verdünnungsvolumen), das über die rein physische Sachbilanz hinausgeht und für isolierte Wasser-Aussagen den Kriterien der ISO 14046 unterläge.",
+        "claim_validity_status": "Irreführend / unvollständig",
+        "evaluation_detail": "Eine theoretische Rechengröße wird ohne methodische Erläuterung unter dem Deckmantel von ISO 14040/44 als vermeintlich realer physischer Verbrauch präsentiert."
+      }
+    ]
+  }
+}
