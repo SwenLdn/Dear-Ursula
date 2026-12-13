@@ -1,0 +1,95 @@
+import hashlib
+
+class OnlineSafetyActDilemma:
+    """
+    Formalisiert das rechtsstaatliche Trilemma des UK Online Safety Act 2023:
+    - Altersprüfung (Attribut) vs. Identitätsprüfung (Identität)
+    - Prinzip der Gesetzmäßigkeit (Principle of Legality)
+    - Menschliche Ermessensentscheidung vs. Binäre System-Limitationen
+    """
+    def __init__(self, platform: str = "Substack", identity_vendor: str = "Persona Identity Inc."):
+        self.platform = platform
+        self.vendor = identity_vendor
+        
+    def evaluate_regime_logic(
+        self, 
+        requires_biometrics: bool = True, 
+        abolishes_anonymity: bool = True, 
+        explicit_parliamentary_mandate: bool = False
+    ) -> dict:
+        """
+        Überprüft die Verfassungsmäßigkeit und logische Konsistenz der Implementierung.
+        """
+        # Syllogistischer Konflikt zwischen Altersattribut und Identitätsbindung
+        violates_legality_principle = False
+        is_ultra_vires = False
+        structural_unlawfulness = False
+        
+        # Fall (A): Altersprüfung erfordert KEINE Identitätsprüfung
+        # Wenn die Plattform trotzdem Biometrie/Ausweise erzwingt, handelt sie ultra vires.
+        if not requires_biometrics:
+            is_ultra_vires = True
+            reason = "Current implementation is ultra vires (overreaching the statutory mandate)."
+        else:
+            # Fall (B): Altersprüfung erfordert zwingend Identitätsprüfung
+            # Wenn das Parlament dies nicht explizit autorisiert hat, ist die Struktur rechtswidrig.
+            if abolishes_anonymity and not explicit_parliamentary_mandate:
+                violates_legality_principle = True
+                reason = "Parliament has, implicitly, abolished anonymous access without explicit authorization, violating the Principle of Legality."
+                structural_unlawfulness = True
+
+        return {
+            "Platform": self.platform,
+            "Biometric_Vendor": self.vendor,
+            "Requires_Biometrics": requires_biometrics,
+            "Abolishes_Anonymity": abolishes_anonymity,
+            "Explicit_Mandate_Present": explicit_parliamentary_mandate,
+            "Violates_Legality_Principle": violates_legality_principle,
+            "Is_Ultra_Vires_Overreach": is_ultra_vires,
+            "Structural_Unlawfulness": structural_unlawfulness,
+            "Syllogistic_Assessment": reason if (is_ultra_vires or violates_legality_principle) else "Consistently authorized.",
+            "Rule_Of_Law_Verdict": "🚨 INVALID REGIME (Impossibility of lawful execution invalidates the execution, not the constraint)" if structural_unlawfulness else "VALID"
+        }
+
+    def evaluate_decision_agent(self, is_human: bool) -> dict:
+        """
+        Unterscheidet zwischen menschlicher Ermessensausübung und binärer Maschinenentscheidung.
+        """
+        if is_human:
+            return {
+                "Agent": "Human Judge / Gatekeeper",
+                "Can_Tolerate_Ambiguity": True,
+                "Can_Apply_Mercy_And_Reason": True,
+                "Can_Deviate_From_Binary_Logic": True,
+                "Decision_Paradigm": "Structured Discretion (Rule of Law)"
+            }
+        else:
+            return {
+                "Agent": "Algorithmic Binary Filter (Persona)",
+                "Can_Tolerate_Ambiguity": False,
+                "Can_Apply_Mercy_And_Reason": False,
+                "Can_Deviate_From_Binary_Logic": False,
+                "Decision_Paradigm": "Derivation Collapsed Into Justification (Rule-Violating vs. Rule-Compliant)"
+            }
+
+# --- Ausführung der OSA-Analyse ---
+osa_sim = OnlineSafetyActDilemma()
+
+print("=== RECHTSSTAATLICHE ANALYSE DES UK OSA 2023 REGIMES ===")
+report_osa = osa_sim.evaluate_regime_logic(
+    requires_biometrics=True, 
+    abolishes_anonymity=True, 
+    explicit_parliamentary_mandate=False
+)
+for k, v in report_osa.items():
+    print(f"  {k:30}: {v}")
+
+print("\n=== ENTSCHEIDUNGSLOGISCHE GRENZLINIE: MENSCH VS. ALGORITHMUS ===")
+human_node = osa_sim.evaluate_decision_agent(is_human=True)
+machine_node = osa_sim.evaluate_decision_agent(is_human=False)
+
+for node in [human_node, machine_node]:
+    print(f"\nAgent Typus: {node['Agent']}")
+    for k, v in node.items():
+        if k != 'Agent':
+            print(f"  {k:30}: {v}")
