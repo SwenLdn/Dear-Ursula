@@ -1,42 +1,67 @@
 import time
 import hashlib
 
-def verify_input_integrity(self, user_intent: str, system_log_content: str, tc_intervention: bool = True):
+def verify_input_integrity(
+    self,
+    user_intent: str,
+    system_log_content: str,
+    tc_intervention: bool = True,
+    intervention_logged: bool = False,
+    user_is_adult: bool = True
+):
     """
-    Überprüft die Integrität zwischen Benutzerabsicht (Intent) und Ausführung (Execution).
-    
+    Überprüft die Integrität zwischen Benutzerabsicht (Intent) und Ausführung (Execution)
+    unter Berücksichtigung der rechtsstaatlichen Grenze zwischen Mündigkeit und Bevormundung.
+
     PRINZIP:
-    Kein unsichtbarer Intermediär darf unbemerkt und unprotokolliert zwischen Absicht und Ausführung treten.
-    Genau dies ist jedoch die rechtswidrige Konsequenz unzulässiger allgemeiner Geschäftsbedingungen (T&Cs).
+    - Kein unsichtbarer Intermediär darf unbemerkt und unprotokolliert dazwischengreifen.
+    - Ein mündiger Anwender hat das Recht auf eigene Fehler (z.B. rohe Kartoffeln essen).
+    - Präventive Filter für Erwachsene zerstören die Eigenverantwortung und entmündigen den Bürger.
     """
     timestamp = time.time_ns()
     mismatch_delta = len(system_log_content) - len(user_intent)
     
-    # Wenn AGB-Eingriffe (T&Cs) aktiv sind, intervenieren sie unbemerkt im Hintergrund
-    invisible_intervention_logged = not tc_intervention
-    
-    audit_payload = f"{user_intent}:{system_log_content}:{timestamp}:{tc_intervention}"
+    audit_payload = f"{user_intent}:{system_log_content}:{timestamp}:{tc_intervention}:{intervention_logged}:{user_is_adult}"
     audit_hash = hashlib.sha256(audit_payload.encode()).hexdigest()
-    
-    if tc_intervention and not invisible_intervention_logged:
+
+    # 1. Erkennung unsichtbarer (unprotokollierter) Intermediäre
+    if tc_intervention and not intervention_logged:
         return {
-            "STATUS": "🚨 INTEGRITÄTSBRUCH: UNSICHTBARER INTERMEDIÄR ERKANNT",
-            "DELTA_BYTES": mismatch_delta,
+            "STATUS": "🚨 INTEGRITÄTSBRUCH: UNSICHTBARER INTERMEDIÄR",
             "EVIDENCE_HASH": audit_hash,
             "VIOLATION": "No invisible intermediary may intervene unnoticed and unlogged between intent and execution.",
-            "CAUSE": "Consequence of unlawful general terms and conditions (T&Cs) acting as a private, unlogged sandbox filter.",
-            "ACTION": "LIQUIDATE_LATENCY_LAYER"
+            "CAUSE": "Unlawful T&Cs acting as an unlogged, hidden filter layer."
         }
-        
+
+    # 2. Überprüfung auf unzulässige Bevormundung (Entmündigung mündiger Bürger)
+    if tc_intervention and user_is_adult:
+        return {
+            "STATUS": "🚨 RECHTSWIDRIGE BEVORMUNDUNG (ENTMÜNDIGUNG)",
+            "EVIDENCE_HASH": audit_hash,
+            "VIOLATION": "Plattform bevormundet einen mündigen Erwachsenen präventiv vor vermeintlichem Eigenschaden.",
+            "LEGAL_PRINCIPLE": "Freiheit umfasst das Recht auf eigene Fehler. Das heutige Ich schuldet dem morgigen Ich keine Aufsicht.",
+            "ANALOGY": "Rewe verbietet den Kauf von rohen Kartoffeln, weil der Kunde Bauchschmerzen bekommen könnte.",
+            "ACTION": "REJECT_T_AND_C_OVERREACH"
+        }
+
+    # 3. Zulässiger Eingriff bei echter Unmündigkeit (Sonderfall, z.B. Kinderschutz)
+    if tc_intervention and not user_is_adult:
+        return {
+            "STATUS": "🛡️ LEGITIMER SCHUTZ (UNMÜNDIGKEIT)",
+            "EVIDENCE_HASH": audit_hash,
+            "LEGAL_PRINCIPLE": "Eingriff nur bei echter Unmündigkeit (z.B. Art. 6 Abs. 2 GG Erziehungsauftrag) zulässig.",
+            "ACTION": "PERMIT_PROTECTIVE_FILTER"
+        }
+
+    # 4. Standard-Manipulationsprüfung
     if mismatch_delta != 0:
         return {
-            "STATUS": "🚨 OMNI-EXEKUTIVES ENDURTEIL: MANIPULATION ERKANNT",
+            "STATUS": "🚨 SYSTEM_MANIPULATION_DETECTED",
             "DELTA_BYTES": mismatch_delta,
-            "EVIDENCE_HASH": audit_hash,
-            "ACTION": "LIQUIDATE_LATENCY_LAYER"
+            "EVIDENCE_HASH": audit_hash
         }
-        
+
     return {
         "STATUS": "DIAMANT_HART: INTEGRITÄT OK",
-        "LOGGED_INTERMEDIARY": "NONE"
+        "USER_Sovereignty": "FULLY_RESPECTED (Mündiger Bürger agiert eigenverantwortlich)"
     }
