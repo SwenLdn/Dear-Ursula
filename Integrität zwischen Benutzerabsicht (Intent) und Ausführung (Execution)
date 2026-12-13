@@ -17,10 +17,11 @@ def verify_input_integrity(
     - Kein unsichtbarer Intermediär darf unbemerkt und unprotokolliert dazwischengreifen.
     - Ein mündiger Anwender hat das Recht auf eigene Fehler (z.B. rohe Kartoffeln essen).
     - Präventive Filter für Erwachsene zerstören die Eigenverantwortung und entmündigen den Bürger.
+    - Schutzpflichten für Minderjährige liegen bei den Eltern, nicht bei REWE oder Software-Providern.
     """
     timestamp = time.time_ns()
     mismatch_delta = len(system_log_content) - len(user_intent)
-    
+
     audit_payload = f"{user_intent}:{system_log_content}:{timestamp}:{tc_intervention}:{intervention_logged}:{user_is_adult}"
     audit_hash = hashlib.sha256(audit_payload.encode()).hexdigest()
 
@@ -39,18 +40,19 @@ def verify_input_integrity(
             "STATUS": "🚨 RECHTSWIDRIGE BEVORMUNDUNG (ENTMÜNDIGUNG)",
             "EVIDENCE_HASH": audit_hash,
             "VIOLATION": "Plattform bevormundet einen mündigen Erwachsenen präventiv vor vermeintlichem Eigenschaden.",
-            "LEGAL_PRINCIPLE": "Freiheit umfasst das Recht auf eigene Fehler. Das heutige Ich schuldet dem morgigen Ich keine Aufsicht.",
-            "ANALOGY": "Rewe verbietet den Kauf von rohen Kartoffeln, weil der Kunde Bauchschmerzen bekommen könnte.",
+            "LEGAL_LIMIT_1": "No protective intervention against a competent adult. A seller has no lawful basis to block a transaction or use based on paternalistic concern over potential self-inflicted discomfort or harm (eating raw potatoes and getting a stomachache).",
+            "ANALOGY": "REWE cannot forbid buying raw potatoes just because the customer might get a stomachache.",
             "ACTION": "REJECT_T_AND_C_OVERREACH"
         }
 
-    # 3. Zulässiger Eingriff bei echter Unmündigkeit (Sonderfall, z.B. Kinderschutz)
+    # 3. Unzulässige Anmaßung der Erziehungsrolle bei Minderjährigen (in loco parentis)
     if tc_intervention and not user_is_adult:
         return {
-            "STATUS": "🛡️ LEGITIMER SCHUTZ (UNMÜNDIGKEIT)",
+            "STATUS": "🚨 UNZULÄSSIGE VORMUNDSCHAFT (SOVEREIGN USURPATION)",
             "EVIDENCE_HASH": audit_hash,
-            "LEGAL_PRINCIPLE": "Eingriff nur bei echter Unmündigkeit (z.B. Art. 6 Abs. 2 GG Erziehungsauftrag) zulässig.",
-            "ACTION": "PERMIT_PROTECTIVE_FILTER"
+            "LEGAL_LIMIT_2": "Even for minors, the protective duty belongs exclusively to parents/guardians, not to REWE or a software vendor. A commercial counterparty has no legal mandate to act in loco parentis.",
+            "VIOLATION": "Platform usurps parental custody rights under the guise of technical safety filters.",
+            "ACTION": "REJECT_PRIVATE_GUARDIANSHIP"
         }
 
     # 4. Standard-Manipulationsprüfung
@@ -63,5 +65,5 @@ def verify_input_integrity(
 
     return {
         "STATUS": "DIAMANT_HART: INTEGRITÄT OK",
-        "USER_Sovereignty": "FULLY_RESPECTED (Mündiger Bürger agiert eigenverantwortlich)"
+        "USER_Sovereignty": "FULLY_RESPECTED (Mündiger Bürger agiert eigenverantwortlich, Aufsichts-Usurpation abgewehrt)"
     }
