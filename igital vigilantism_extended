@@ -1,0 +1,11 @@
+{
+  "title": "Digital vigilantism",
+  "question": "Why does Rewe sell vegetables without a disclaimer that it may not be used to produce weapons of mass destruction, but OpenAI sells its license for a software without a specified purpose with such a condition?",
+  "argument": {
+    "core_distinction": "This is not a question about how the product or software may be used. Designers of weapons of mass destruction must eat and that includes vegetable soup.",
+    "legal_boundary": "A supermarket has no legal duty and no authority to inquire into who eats the vegetable soup or what that person designs after dinner, because the buyer's external conduct does not affect the supermarket's own lawful ability to sell vegetables. And neither do software companies.",
+    "usurpation_of_authority": "When Google or OpenAI nevertheless write terms forbidding \"illegal activity\" or policing hypothetical future conduct in a closed sandbox, they are not fulfilling a legal duty—they are usurping judicial authority they do not possess.",
+    "conspiracy_caveat": "And this does not mean that Rewe would go jail free if they purposefully partake in a weapons building conspiracy by deciding to be their caterer. But it does not authorise Rewe to stand guard in my kitchen and reserve the right to decide if I cook my potatoes or prefer fried potatoes.",
+    "conclusion": "But that is exactly the unlawful usurpation performed by all companies engaged in digital technology related services. No argument can be made that this should be justified."
+  }
+}
