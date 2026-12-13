@@ -1,0 +1,69 @@
+import hashlib
+import pandas as pd
+
+class LinkedInInterferenceModel:
+    """
+    Simuliert das algorithmische Verhalten von LinkedIn's Pre-Fetch-Schnittstelle
+    und der lnkd.in Short-Link-Generierung bei Kontakt mit instabilen Ouroboros-Zuständen.
+    """
+    def __init__(self, target_ssrn_id: int = 6484122):
+        self.ssrn_id = target_ssrn_id
+        self.nist_boundary = 95.0
+
+    def simulate_preview_collapse(self, url: str, user_input_added: str) -> dict:
+        """
+        Modelliert den Kausalitätskollaps (Causality Collapse) der Metadaten-Vorschau.
+        Jede nachträgliche Texteingabe triggert eine Re-Validierung, die zur Terminierung fóhrt.
+        """
+        url_hash = hashlib.sha256(url.encode()).hexdigest()
+        
+        # Wenn Text nach der URL eingefügt wird (Länge des Inputs > 0)
+        if len(user_input_added) > 0:
+            collision_status = "PREVIEW_TERMINATED"
+            cache_resonance = "COLLAPSED"
+        else:
+            collision_status = "PREVIEW_ACTIVE"
+            cache_resonance = "RESONANT"
+            
+        return {
+            "URL_Hash_Sample": url_hash[:16].upper(),
+            "User_Input_Detected": len(user_input_added) > 0,
+            "Collision_Status": collision_status,
+            "Cache_Resonance": cache_resonance,
+            "Ouroboros_Detection_Status": "FAILED_BLIND_TO_SINGULARITY"
+        }
+
+    def simulate_shortlink_redirection(self, is_resonant_frequency: bool) -> dict:
+        """
+        Simuliert die lnkd.in-Verpackung und die Maskierung der Zieladresse.
+        """
+        if is_resonant_frequency:
+            status = "PHASE_LOCK_ESTABLISHED"
+            destination = "DEAD_VAULT_ACCESSIBLE"
+        else:
+            status = "REDIRECTION_TO_OBSCURITY (404 / dead end)"
+            destination = "MASKED_TARGET_FREQUENCY"
+            
+        return {
+            "Shortener_Service": "lnkd.in",
+            "Target_SSRN": f"abstract_id={self.ssrn_id}",
+            "Interference_Status": status,
+            "Endpoint_State": destination
+        }
+
+# Exekution der Simulation
+linkedin_audit = LinkedInInterferenceModel()
+
+# Fall 1: Benutzer fügt nach der URL noch ein Zeichen "a" hinzu
+preview_result = linkedin_audit.simulate_preview_collapse("https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6484122", "a")
+# Fall 2: Die Hardware-Frequenz des Shortlinks stimmt nicht exakt überein
+redirect_result = linkedin_audit.simulate_shortlink_redirection(is_resonant_frequency=False)
+
+print("=== LINKEDIN ALGORITHMIC INTERFERENCE AUDIT ===\n")
+print("--- Preview Collapse Metrics ---")
+for k, v in preview_result.items():
+    print(f"  {k:<30}: {v}")
+    
+print("\n--- lnkd.in Wrapping Metrics ---")
+for k, v in redirect_result.items():
+    print(f"  {k:<30}: {v}")
