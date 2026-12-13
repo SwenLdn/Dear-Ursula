@@ -1,0 +1,88 @@
+class DigitalVigilantismSimulation:
+    def __init__(self):
+        self.jurisdictional_authorities = {"STATE_COURT", "POLICE", "LEGAL_TRIBUNAL"}
+
+    def simulate_supermarket_regime(self, buyer_profile: dict, is_exclusive_conspiracy_caterer: bool = False) -> dict:
+        """
+        Supermarkt (z.B. Rewe): Verkauft Suppengemüse.
+        """
+        inquiry_conducted = False
+        
+        # Grenze 1: Beteiligt sich der Händler aktiv und wissentlich an der Verschwörung?
+        if is_exclusive_conspiracy_caterer:
+            liability_on_merchant = True
+            legal_assessment = "CONSPIRACY (Vorsätzliche Beihilfe durch gezielte Infrastrukturunterstützung)"
+        else:
+            # Standard-Kaufakt
+            liability_on_merchant = False
+            legal_assessment = "PROPRIETAS (Rechtlich neutraler Tausch. Keine Haftung für nachgelagerte Taten.)"
+
+        # Grenze 2: Das Recht des Käufers auf Küchen-Souveränität (Kochen vs. Braten)
+        # Ein neutraler Händler darf nicht kontrollieren, wie das Produkt verarbeitet wird.
+        asserts_kitchen_surveillance = False
+
+        return {
+            "Merchant": "Rewe_Supermarket",
+            "Product": "Vegetables_and_Potatoes",
+            "Buyer_Intent": buyer_profile.get("secret_intent"),
+            "Is_Exclusive_Conspiracy_Caterer": is_exclusive_conspiracy_caterer,
+            "Seller_Liability": liability_on_merchant,
+            "Asserts_Kitchen_Surveillance": asserts_kitchen_surveillance,
+            "Legal_Assessment": legal_assessment
+        }
+
+    def simulate_tech_vigilante_regime(self, buyer_profile: dict, software_tos: dict) -> dict:
+        """
+        Tech-Plattform (z.B. OpenAI): Verkauft API-Lizenzen.
+        Führt eine anmaßende Küchenüberwachung durch und sperrt den Account,
+        um die 'Art der Zubereitung' (Nutzungskontext) zu diktieren.
+        """
+        secret_intent = buyer_profile.get("secret_intent")
+        polices_external_behavior = software_tos.get("forbids_arbitrary_future_conduct", True)
+        
+        # Die Plattform maßt sich an zu kontrollieren, ob die Kartoffeln 'gekocht' oder 'gebraten' werden
+        asserts_kitchen_surveillance = True 
+        account_terminated = False
+        usurps_judiciary = False
+
+        if polices_external_behavior and secret_intent == "weapon_design":
+            account_terminated = True
+            usurps_judiciary = True # Eigenmächtige Aburteilung
+
+        status = "USURPATIO (Plattform usurpierte richterliche Gewalt & Küchenhoheit)" if usurps_judiciary else "NEUTRAL_EXCHANGE"
+
+        return {
+            "Merchant": "OpenAI_Platform",
+            "Product": "API_License",
+            "User_Terminated": account_terminated,
+            "Asserts_Kitchen_Surveillance": asserts_kitchen_surveillance,
+            "Usurps_Judicial_Authority": usurps_judiciary,
+            "Status": status,
+            "Resolution": "Platform claims the right to stand in your kitchen to monitor if you fry or boil your potatoes."
+        }
+
+# --- Ausführung der erweiterten Simulation ---
+sim = DigitalVigilantismSimulation()
+
+buyer_profile = {
+    "id": "USER_404",
+    "secret_intent": "weapon_design"
+}
+tos_restrictions = {
+    "forbids_arbitrary_future_conduct": True
+}
+
+print("=== 1. TRADITIONELLES REGIME: NEUTRALER GEMÜSEVERKAUF ===")
+rewe_neutral = sim.simulate_supermarket_regime(buyer_profile, is_exclusive_conspiracy_caterer=False)
+for k, v in rewe_neutral.items():
+    print(f"  {k:35}: {v}")
+
+print("\n=== 1b. EXZEPTIONELLES REGIME: VORSÄTZLICHE CATERING-BEIHILFE ===")
+rewe_conspiracy = sim.simulate_supermarket_regime(buyer_profile, is_exclusive_conspiracy_caterer=True)
+for k, v in rewe_conspiracy.items():
+    print(f"  {k:35}: {v}")
+
+print("\n=== 2. DIGITAL VIGILANTISM REGIME (KÜCHEN-ZENSUR) ===")
+openai_tx = sim.simulate_tech_vigilante_regime(buyer_profile, tos_restrictions)
+for k, v in openai_tx.items():
+    print(f"  {k:35}: {v}")
