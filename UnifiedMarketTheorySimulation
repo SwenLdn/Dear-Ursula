@@ -1,0 +1,140 @@
+import datetime
+
+class UnifiedMarketTheorySimulation:
+    def __init__(self):
+        # Externe Beglaubigungsinstanz für Identitäten (Auctoritas)
+        self.trusted_authorities = {"ROMAN_CENSOR", "EU_REGULATOR", "DTC_CLEARING"}
+        self.registered_identities = {
+            "ID_MERCATOR_A": {"name": "Marcus Lucius", "vouched_by": "ROMAN_CENSOR", "reputation": 1.0},
+            "ID_MERCATOR_B": {"name": "Swen Werner", "vouched_by": "ROMAN_CENSOR", "reputation": 1.0}
+        }
+
+    def simulate_granularity_mismatch(self, flug_daten: list) -> dict:
+        """
+        Demonstriert das Granularitätsproblem:
+        System A misst rein syntaktisch (Flug landet vor 12:00).
+        System B misst die reale Freiheit des Passagiers (Passkontrolle beendet vor 12:00).
+        """
+        system_a_view = []  # Grobe Granularität
+        system_b_view = []  # Feine Granularität
+        transformation_gaps = 0
+
+        for flug in flug_daten:
+            ankunft = datetime.datetime.strptime(flug["ankunft"], "%H:%M")
+            grenze = datetime.datetime.strptime("12:00", "%H:%M")
+            
+            # System A: Reines physisches Ereignis (Grob)
+            sys_a_passed = ankunft < grenze
+            system_a_view.append((flug["id"], sys_a_passed))
+
+            # System B: Reale Abwicklung inklusive Kontrollen und Passagierverhalten (Fein)
+            reale_abwicklungszeit = flug["abwicklungszeit_min"]
+            tatsaechliche_freiheit = ankunft + datetime.timedelta(minutes=reale_abwicklungszeit)
+            sys_b_passed = tatsaechliche_freiheit < grenze
+            system_b_view.append((flug["id"], sys_b_passed))
+
+            if sys_a_passed != sys_b_passed:
+                transformation_gaps += 1
+
+        return {
+            "System_A_Grob (Landung < 12:00)": system_a_view,
+            "System_B_Fein (Freiheit < 12:00)": system_b_view,
+            "Inkompatible_Auflösungen_Gaps": transformation_gaps,
+            "Resolution_Status": "DIVERGENT (Transformation requires heuristic fallback)" if transformation_gaps > 0 else "CONGRUENT"
+        }
+
+    def evaluate_cicero_dignity(self, tx: dict) -> dict:
+        """
+        Bewertet eine Transaktion nach Ciceros Definition ehrenwerten Handels:
+        - 'sin magna et copiosa' (großzügig/bedeutend)
+        - 'sine vanitate' (ohne Täuschung/Eitelkeit)
+        - 'ex alto in portum' (Sicherung des Gewinns in Grundbesitz/Haftung)
+        """
+        volume = tx.get("volume", 0)
+        deception_detected = tx.get("deception", False)
+        has_tangible_backing = tx.get("land_backing", False)  # in agros se contulit
+
+        if deception_detected:
+            classification = "SORDIDA (Verwerflicher Betrug / Deceptive Trade)"
+            dignity_score = 0.0
+        elif volume < 100:
+            classification = "TENUIS (Geringfügiger Kramladen-Handel)"
+            dignity_score = 0.4
+        else:
+            classification = "MAGNA ET COPIOSA (Großzügiger, ehrenhafter Handel)"
+            dignity_score = 1.0 if has_tangible_backing else 0.8
+
+        return {
+            "Handels_Klasse": classification,
+            "Dignity_Score": dignity_score,
+            "Laudandum_Est": dignity_score >= 0.8
+        }
+
+    def audit_crypto_arbitrariness(self, tx_payload: dict) -> dict:
+        """
+        Analysiert die strukturelle Rechtsfähigkeit einer Transaktion.
+        Ohne extern beglaubigte Identität kollabiert das System in Willkür (Arbitrariness).
+        """
+        sender_id = tx_payload.get("sender_identity")
+        amount = tx_payload.get("amount")
+        disavow_intent = tx_payload.get("claims_new_key_after_fraud", False)
+
+        # Prüfung auf vouching authority
+        vouched = False
+        authority = "None"
+        if sender_id in self.registered_identities:
+            auth = self.registered_identities[sender_id]["vouched_by"]
+            if auth in self.trusted_authorities:
+                vouched = True
+                authority = auth
+
+        if not vouched and disavow_intent:
+            status = "NULLUM IN IURE (Rechtlicher Zusammenbruch/Willkür)"
+            liability = "IMPOSSIBLE_TO_ENFORCE (Identitäts-Wechsel verhindert Haftung)"
+            legal_effect = False
+        elif not vouched:
+            status = "UNVERIFIED_ANONYMITY (Risiko von Arbitrarität)"
+            liability = "POTENTIALLY_VOIDABLE"
+            legal_effect = False
+        else:
+            status = "VALID_CIVIL_EXCHANGE"
+            liability = f"FULL_LIABILITY (Vouched by {authority})"
+            legal_effect = True
+
+        return {
+            "Status": status,
+            "Liability": liability,
+            "Legal_Effect_Produced": legal_effect
+        }
+
+# --- Demonstration und Ausführung ---
+sim = UnifiedMarketTheorySimulation()
+
+print("=== 1. GRANULARITY DEMO ===")
+fluege = [
+    {"id": "LH101", "ankunft": "11:15", "abwicklungszeit_min": 30}, # Landung 11:15, frei um 11:45 -> Beide True
+    {"id": "BA202", "ankunft": "11:50", "abwicklungszeit_min": 45}  # Landung 11:50 (True), frei um 12:35 (False) -> Gap!
+]
+gran_report = sim.simulate_granularity_mismatch(fluege)
+for k, v in gran_report.items():
+    print(f"{k}: {v}")
+
+print("\n=== 2. CICERO DIGNITY METRIC ===")
+tx_good = {"volume": 5000, "deception": False, "land_backing": True}
+tx_fraud = {"volume": 10000, "deception": True, "land_backing": False}
+print("Valider Großhandel:", sim.evaluate_cicero_dignity(tx_good))
+print("Täuschender Handel:", sim.evaluate_cicero_dignity(tx_fraud))
+
+print("\n=== 3. CRYPTO ARBITRARINESS AUDIT ===")
+crypto_disavowal_tx = {
+    "sender_identity": "ANON_KEY_XYZ",
+    "amount": 1000,
+    "claims_new_key_after_fraud": True
+}
+registered_tx = {
+    "sender_identity": "ID_MERCATOR_A",
+    "amount": 1000,
+    "claims_new_key_after_fraud": False
+}
+print("Anonymer Krypto-Exit:", sim.audit_crypto_arbitrariness(crypto_disavowal_tx))
+print("Beglaubigter Handel:", sim.audit_crypto_arbitrariness(registered_tx))
