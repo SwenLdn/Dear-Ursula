@@ -1,0 +1,77 @@
+class ConstitutionalDeclineModel:
+    """
+    Modelliert den Konflikt zwischen dem 'Rule of Vibes' (Platitüden-Verfassungsrecht)
+    und dem strukturellen, rechtsstaatlichen Verfassungsprinzip (Structural Rule of Law).
+    """
+    def __init__(self):
+        self.committee_date = "2025-12-10"
+        self.source = "Swen Werner, Bevollmächtigter ouroboros13.io"
+
+    def evaluate_committee_logic(self, mode: str) -> dict:
+        if mode == "vibes_and_platitudes":
+            return {
+                "Approach": "Rule of Vibes & Sermonizing",
+                "Definition": "A culture in which everyone acts within the law and can rely on others.",
+                "Focus_Areas": ["Happy families", "Being decisively innovative", "Unconditional law enforcement without state limits"],
+                "Structural_Scrutiny": "NONE (Ignores Henry VIII clauses, delegated legislation, and surveillance)",
+                "Decline_Indicator": "HIGH (Reframes real constitutional disagreement as mere confusion)"
+            }
+        elif mode == "structural_rule_of_law":
+            return {
+                "Approach": "Constitutional Integrity & Limits on Power",
+                "Definition": "The state must act only within the law, with clear limits, safeguards, and subject to judicial scrutiny.",
+                "Focus_Areas": ["Separation of powers", "Explicit parliamentary authorization", "Proportionality stricto sensu"],
+                "Structural_Scrutiny": "CRITICAL (Analyzes delegated powers, surveillance, and private-public paradoxes)",
+                "Decline_Indicator": "LOW (Protects minority rights and anonymity against executive overreach)"
+            }
+        else:
+            raise ValueError("Unknown mode")
+
+    def simulate_online_safety_act_paradox(self) -> dict:
+        """
+        Modelliert das im Text beschriebene strukturelle Paradoxon des Online Safety Acts:
+        Plattformen werden je nach Nützlichkeit als 'öffentlich' oder 'privat' deklariert.
+        """
+        public_space_for_surveillance = True
+        private_service_for_responsibility = True
+
+        # Das logische Paradoxon
+        paradox_detected = public_space_for_surveillance and private_service_for_responsibility
+        
+        consequences = []
+        if paradox_detected:
+            consequences.append("Censorship duties imposed without democratic accountability.")
+            consequences.append("Public-space restrictions applied without constitutional public-space rights (e.g., anonymous access).")
+            consequences.append("Identification logic enforced without constitutional safeguards.")
+
+        return {
+            "Legislation": "Online Safety Act (OSA)",
+            "Public_Space_Classification (for safety/monitoring)": public_space_for_surveillance,
+            "Private_Service_Classification (for liability shield)": private_service_for_responsibility,
+            "Structural_Paradox_Active": paradox_detected,
+            "Constitutional_Consequences": consequences,
+            "Verdict": "🚨 DEEP CONSTITUTIONAL DEGRADATION (Private actors enforce police-state logic)"
+        }
+
+# --- Ausführung des Verfassungsmodells ---
+model = ConstitutionalDeclineModel()
+
+print("=== VERGLEICH DER VERFASSUNGSRECHTLICHEN PARADIGMEN ===")
+vibes = model.evaluate_committee_logic("vibes_and_platitudes")
+structural = model.evaluate_committee_logic("structural_rule_of_law")
+
+for key, val in vibes.items():
+    print(f"[VIBES] {key:25}: {val}")
+print("-" * 80)
+for key, val in structural.items():
+    print(f"[LAW]   {key:25}: {val}")
+
+print("\n=== PARADOXON DES ONLINE SAFETY ACTS (OSA) ===")
+osa_paradox = model.simulate_online_safety_act_paradox()
+for key, val in osa_paradox.items():
+    if isinstance(val, list):
+        print(f"  {key}:")
+        for item in val:
+            print(f"    - {item}")
+    else:
+        print(f"  {key:50}: {val}")
