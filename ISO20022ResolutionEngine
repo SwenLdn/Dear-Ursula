@@ -1,0 +1,89 @@
+import datetime
+
+class ISO20022ResolutionEngine:
+    def __init__(self):
+        # Definiertes Schema für pacs.008 (Beispiel)
+        self.allowed_business_dictionary = {"InstdAmt", "Cdtr", "Dbtr", "ReqdExctnDt"}
+
+    def validate_schema(self, xml_payload: dict) -> dict:
+        """
+        1. Missing Dictionary & Schema Resolution
+        Prüft, ob alle semantischen Felder im XSD-Wörterbuch existieren.
+        """
+        errors = []
+        for tag in xml_payload.keys():
+            if tag not in self.allowed_business_dictionary:
+                errors.append(f"XSD_SEMANTIC_FAIL: Unerwartetes oder undefiniertes Feld '{tag}'")
+        
+        is_valid = len(errors) == 0
+        return {
+            "XML_Syntax": "WELL_FORMED_DOM_TREE",
+            "XSD_Semantic_Valid": is_valid,
+            "Validation_Errors": errors
+        }
+
+    def reconcile_temporal_clash(self, crest_date_str: str, dtc_date_str: str) -> dict:
+        """
+        2. Temporal Resolution Mismatches
+        Simuliert den Zeitzonen- und Feiertagslag zwischen verschiedenen Handelsplätzen (z. B. London vs. New York).
+        """
+        d1 = datetime.datetime.strptime(crest_date_str, "%Y-%m-%d")
+        d2 = datetime.datetime.strptime(dtc_date_str, "%Y-%m-%d")
+        
+        delta_hours = abs((d2 - d1).total_seconds()) / 3600.0
+        reconciliation_break = d1 != d2
+        
+        return {
+            "CREST_Local_Business_Day": crest_date_str,
+            "DTC_Local_Business_Day": dtc_date_str,
+            "Lag_Hours": delta_hours,
+            "Reconciliation_Break": reconciliation_break,
+            "Ledger_Status": "OUT_OF_SYNC_BREAK" if reconciliation_break else "RECONCILED"
+        }
+
+    def calculate_scaling_drift(self, precise_units: int, scaling_factor: float) -> dict:
+        """
+        3. Instrument Classification & Numerical Scaling Drift
+        Simuliert den Genauigkeitsverlust bei der Konvertierung zwischen präziser Ganzzahl- und Gleitkommadarstellung.
+        """
+        float_representation = precise_units * scaling_factor
+        truncated_back = int(float_representation / scaling_factor)
+        discrepancy_delta = precise_units - truncated_back
+        
+        return {
+            "Precise_Units": precise_units,
+            "Scaled_Float": float_representation,
+            "Reconverted_Units": truncated_back,
+            "Discrepancy_Delta": discrepancy_delta,
+            "Integrity_Status": "DRIFT_DETECTED" if discrepancy_delta != 0 else "INTEGRITY_OK"
+        }
+
+# --- Simulation der Resolution-Engine ---
+engine = ISO20022ResolutionEngine()
+
+# 1. Test: Semantische Validierung (XSD-Schema-Fehler)
+incoming_msg = {
+    "InstdAmt": 150000.0,
+    "Cdtr": "DEUT01XX",
+    "[ukm:InForceDates]": "2026-05-21"  # Fremdes Gesetzgebungstag-Feld
+}
+schema_report = engine.validate_schema(incoming_msg)
+
+# 2. Test: Temporaler Abgleich (CREST ex-date Donnerstag vs. DTC ex-date Freitag)
+temporal_report = engine.reconcile_temporal_clash("2026-05-21", "2026-05-22")
+
+# 3. Test: Numerischer Drift
+numerical_report = engine.calculate_scaling_drift(10000001, 1e-6)
+
+# --- Ausgabe ---
+print("=== 1. SCHEMA & DICTIONARY RESOLUTION ===")
+for k, v in schema_report.items():
+    print(f"{k:25}: {v}")
+
+print("\n=== 2. TEMPORAL RESOLUTION RECONCILIATION ===")
+for k, v in temporal_report.items():
+    print(f"{k:25}: {v}")
+
+print("\n=== 3. NUMERICAL SCALING DRIFT ===")
+for k, v in numerical_report.items():
+    print(f"{k:25}: {v}")
