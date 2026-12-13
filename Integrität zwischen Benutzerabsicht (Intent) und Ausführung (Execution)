@@ -1,0 +1,42 @@
+import time
+import hashlib
+
+def verify_input_integrity(self, user_intent: str, system_log_content: str, tc_intervention: bool = True):
+    """
+    Überprüft die Integrität zwischen Benutzerabsicht (Intent) und Ausführung (Execution).
+    
+    PRINZIP:
+    Kein unsichtbarer Intermediär darf unbemerkt und unprotokolliert zwischen Absicht und Ausführung treten.
+    Genau dies ist jedoch die rechtswidrige Konsequenz unzulässiger allgemeiner Geschäftsbedingungen (T&Cs).
+    """
+    timestamp = time.time_ns()
+    mismatch_delta = len(system_log_content) - len(user_intent)
+    
+    # Wenn AGB-Eingriffe (T&Cs) aktiv sind, intervenieren sie unbemerkt im Hintergrund
+    invisible_intervention_logged = not tc_intervention
+    
+    audit_payload = f"{user_intent}:{system_log_content}:{timestamp}:{tc_intervention}"
+    audit_hash = hashlib.sha256(audit_payload.encode()).hexdigest()
+    
+    if tc_intervention and not invisible_intervention_logged:
+        return {
+            "STATUS": "🚨 INTEGRITÄTSBRUCH: UNSICHTBARER INTERMEDIÄR ERKANNT",
+            "DELTA_BYTES": mismatch_delta,
+            "EVIDENCE_HASH": audit_hash,
+            "VIOLATION": "No invisible intermediary may intervene unnoticed and unlogged between intent and execution.",
+            "CAUSE": "Consequence of unlawful general terms and conditions (T&Cs) acting as a private, unlogged sandbox filter.",
+            "ACTION": "LIQUIDATE_LATENCY_LAYER"
+        }
+        
+    if mismatch_delta != 0:
+        return {
+            "STATUS": "🚨 OMNI-EXEKUTIVES ENDURTEIL: MANIPULATION ERKANNT",
+            "DELTA_BYTES": mismatch_delta,
+            "EVIDENCE_HASH": audit_hash,
+            "ACTION": "LIQUIDATE_LATENCY_LAYER"
+        }
+        
+    return {
+        "STATUS": "DIAMANT_HART: INTEGRITÄT OK",
+        "LOGGED_INTERMEDIARY": "NONE"
+    }
