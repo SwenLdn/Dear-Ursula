@@ -1,0 +1,75 @@
+class PropertyTransitionModel:
+    """
+    Modelliert den Unterschied zwischen dem rechtsstaatlichen Eigentumsübergang
+    (Traditio) und der modernen Plattform-Inversion durch ex-post Nutzungsregeln.
+    """
+    def __init__(self, 
+                 system_type: str = "classic_traditio",  # 'classic_traditio' oder 'manorial_platform_control'
+                 has_paid: bool = True):
+        self.system_type = system_type
+        self.has_paid = has_paid
+
+    def execute_transaction(self, client_behavior_after_purchase: str) -> dict:
+        """
+        Führt die Transaktion aus und bewertet das Ausmaß der ex-post Verhaltenskontrolle.
+        """
+        if not self.has_paid:
+            return {
+                "Transaktionsstatus": "Fehlgeschlagen",
+                "Eigentumsübergang": "Nein (Keine Zahlung)",
+                "Ex_Post_Kontrolle": "N/A",
+                "Rechtliche_Kategorie": "Keine Erfüllung"
+            }
+
+        if self.system_type == "classic_traditio":
+            ownership_transferred = True
+            risk_owner = "Käufer (Periculum est emptoris)"
+            ex_post_monitoring = "Verboten. Der Bäcker darf dem Käufer nicht hinterherlaufen (Nutzungsautonomie)."
+            behavior_enforcement = "Keine. Der Käufer darf den Kuchen essen, wie, wann und wo er will."
+            legal_nature = "Vollständiger Eigentumserwerb (Freies Eigentumsrecht)"
+            system_verdict = "Echter Markt: Transaktion beendet und abgeschlossen."
+        else:
+            # Moderne Plattform-Strukturen (Zahlungsdienstleister, App-Stores, SaaS-Plattformen)
+            ownership_transferred = False # De facto kein echtes Eigentum, sondern revocable license
+            risk_owner = "Käufer trägt finanzielle Last, behält aber kein autonomes Nutzungsrecht"
+            ex_post_monitoring = "Aktiv (Permanente Überwachung der Nutzungsregeln / ToS)"
+            
+            if client_behavior_after_purchase == "unorthodox_usage_or_opinion":
+                behavior_enforcement = "Konto-Sperrung, Transaktions-Veto, Entzug des Zugangs"
+                system_verdict = "Manoriale Willkür: Kauf wird ex-post in eine widerrufene Erlaubnis verwandelt."
+            else:
+                behavior_enforcement = "Geduldet unter Vorbehalt"
+                system_verdict = "Prekäre Duldung: System behält sich das Recht vor, die Regeln jederzeit einseitig zu ändern."
+                
+            legal_nature = "Schein-Kauf (SaaS-Lizenzvertrag / Lizenzierte Nutzungs-Erlaubnis)"
+
+        return {
+            "System": "Klassischer Sachkauf (Bäcker-Prinzip)" if self.system_type == "classic_traditio" else "Plattform/Zahlungsdienstleister (SaaS/ToS)",
+            "Eigentumsübergang_Vollzogen": ownership_transferred,
+            "Risikoträger": risk_owner,
+            "Ex_Post_Verhaltenskontrolle": ex_post_monitoring,
+            "Reaktion_auf_Verhalten": behavior_enforcement,
+            "Rechtliche_Klassifikation": legal_nature,
+            "Systemisches_Fazit": system_verdict
+        }
+
+# --- Simulation der unterschiedlichen Eigentumsregime ---
+print("=== SIMULATION: EIGENTUMSÜBERGANG (TRADITIO) VS. PLATTFORM-DAUERKONTROLLE ===\n")
+
+# Szenario 1: Der klassische Bäcker-Kauf (Traditio)
+baker_model = PropertyTransitionModel(system_type="classic_traditio", has_paid=True)
+result_baker = baker_model.execute_transaction(client_behavior_after_purchase="unorthodox_usage_or_opinion")
+
+print("1. KLASSISCHE TRADITIO (Das Bäcker-Prinzip):")
+for k, v in result_baker.items():
+    print(f"  {k:30}: {v}")
+
+print("\n" + "="*90 + "\n")
+
+# Szenario 2: Die moderne Plattform-Dauerkontrolle (ToS-Regime)
+platform_model = PropertyTransitionModel(system_type="manorial_platform_control", has_paid=True)
+result_platform = platform_model.execute_transaction(client_behavior_after_purchase="unorthodox_usage_or_opinion")
+
+print("2. PLATFORM/MANORIAL CONTROL (ToS-Inversion):")
+for k, v in result_platform.items():
+    print(f"  {k:30}: {v}")
