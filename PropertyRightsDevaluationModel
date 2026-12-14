@@ -1,0 +1,55 @@
+class PropertyRightsDevaluationModel:
+    """
+    Simuliert das Auseinanderklaffen von formellem Eigentumsrecht (de jure)
+    und tatsächlicher Verfügungsgewalt (de facto) unter dem Einfluss von Brücken-Monopolen.
+    """
+    def __init__(self, 
+                 bridge_control_level: float = 0.0,       # 0.0 (offene Straße) bis 1.0 (totale Brückenzensur)
+                 behavioral_conformity_score: float = 1.0): # Konformität des Bürgers mit den ToS (0.0 bis 1.0)
+        self.bridge_control_level = bridge_control_level
+        self.behavioral_conformity_score = behavioral_conformity_score
+
+    def evaluate_property_substance(self) -> dict:
+        # Formelles Recht (De Jure Eigentum bleibt immer gewahrt)
+        de_jure_ownership = 1.0 
+        
+        # Reale Verfügungsgewalt (De Facto Kontrolle)
+        # Wenn die Brücke kontrolliert wird und der Bürger unkonform ist, sinkt der Zugriff rapide
+        de_facto_utility = de_jure_ownership * (1.0 - (self.bridge_control_level * (1.0 - self.behavioral_conformity_score)))
+        if self.bridge_control_level > 0.8 and self.behavioral_conformity_score < 0.5:
+            de_facto_utility = 0.0  # Kompletter Ausschluss
+
+        # Warum traditionelle Klagen scheitern:
+        # Gerichte prüfen nur die formelle Enteignung (Eigentums-Titel entzogen? Nein.)
+        traditional_legal_remedy_success = "Erfolglos (Richter stellt fest: 'Sie besitzen Ihr Geld ja noch, es gibt keine Enteignung. Nur Ihr Vertrag wurde gekündigt.')" if self.bridge_control_level > 0.5 else "Erfolgreich"
+
+        property_integrity_status = "Klassisches Eigentum (Substanzstark)"
+        if self.bridge_control_level > 0.7:
+            property_integrity_status = "Flacher Begriff (Shallow Property Right / Illusion)"
+
+        return {
+            "Formelles Eigentum (De Jure)": f"{de_jure_ownership * 100:.0f}% (Unberührt auf dem Papier)",
+            "Reale Nutzungsfähigkeit (De Facto)": f"{de_facto_utility * 100:.0f}%",
+            "Brücken-Sperrmacht (Bottleneck Control)": f"{self.bridge_control_level * 100:.0f}%",
+            "Verhaltenstoleranz": f"{self.behavioral_conformity_score * 100:.0f}%",
+            "Eigentums-Integrität": property_integrity_status,
+            "Traditionelles Rechtsmittel vor Gericht": traditional_legal_remedy_success,
+            "Dystopischer Effekt": "Keine Enteignung nötig. Wer die Brücke kontrolliert, kontrolliert die Ausübung des Rechts." if de_facto_utility == 0.0 else "Eigentum ist funktional aktiv."
+        }
+
+# --- Simulation des schleichenden Eigentumsverlusts ---
+print("=== SIMULATION: ENTEIGNUNG VS. ENTZUG DER AUSÜBUNGSMACHT ===\n")
+
+scenarios = [
+    ("1. Klassischer Sachbesitz (Bäcker-Kuchen)", 0.0, 1.0),
+    ("2. Konformer Digitalbürger (Geld auf digitalem Konto, brave Nutzung)", 0.9, 1.0),
+    ("3. Unkonformer Digitalbürger (Konto eingefroren wegen politischer Abweichung)", 0.9, 0.2)
+]
+
+for name, bridge_ctrl, conformity in scenarios:
+    sim = PropertyRightsDevaluationModel(bridge_control_level=bridge_ctrl, behavioral_conformity_score=conformity)
+    res = sim.evaluate_property_substance()
+    print(f"--- {name} ---")
+    for k, v in res.items():
+        print(f"  {k:45}: {v}")
+    print("\n" + "-"*95 + "\n")
