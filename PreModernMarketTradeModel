@@ -1,0 +1,85 @@
+class PreModernMarketTradeModel:
+    """
+    Formalisiert den pre-modernen Markt als physischen Spot-Markt (Direktkauf)
+    im Vergleich zum Werkvertrag sowie die Infrastruktur der Absicherung.
+    """
+    def __init__(self, 
+                 trade_type: str = "spot_market",  # 'spot_market' (IKEA-Prinzip) oder 'work_contract' (Werkvertrag/Artisan)
+                 region: str = "europe",            # 'europe' (Brücken/Pässe/Zölle) oder 'near_east' (Karawanserai/Khan)
+                 has_paid_protection_fee: bool = True):
+        self.trade_type = trade_type
+        self.region = region
+        self.has_paid_protection_fee = has_paid_protection_fee
+
+    def evaluate_contract_and_risk(self, product_ready_at_hand: bool) -> dict:
+        """
+        Bestimmt das vertragsrechtliche Regime, den Zeitpunkt des Eigentumsübergangs (traditio)
+        und das Transportrisiko (periculum est emptoris).
+        """
+        if self.trade_type == "spot_market":
+            if not product_ready_at_hand:
+                raise ValueError("Ein Spot-Markt erfordert zwingend physisch präsente Ware vor Ort!")
+            
+            legal_regime = "Traditio (Unmittelbare Übergabe gegen Geld)"
+            risk_owner = "Käufer (Periculum est emptoris ab Übergabe)"
+            relationship_nature = "Transaktional (Keine langfristige Bindung)"
+            analogy = "IKEA-Prinzip (Direktmitnahme auf eigene Verantwortung)"
+        else: # work_contract / locatio conductio operis / Istisna
+            legal_regime = "Locatio conductio operis / Istisna (Werkvertrag)"
+            risk_owner = "Produzent/Handwerker (Bis zur finalen Abnahme und Installation vor Ort)"
+            relationship_nature = "Persönliches Vertrauensverhältnis & Werksschöpfung"
+            analogy = "Auftragsfertigung einer Küche mit späterer Montage"
+
+        return {
+            "Vertragstyp": "Spot-Markt (Ware gegen Geld)" if self.trade_type == "spot_market" else "Werkvertrag (Dienstleistung/Herstellung)",
+            "Rechtliches_Regime": legal_regime,
+            "Risikoübergang_Transport": risk_owner,
+            "Beziehungstyp": relationship_nature,
+            "Analogie": analogy
+        }
+
+    def evaluate_infrastructure_and_security(self) -> dict:
+        """
+        Simuliert die logistische und fiskalische Absicherung durch die Landesherren.
+        """
+        if self.region == "europe":
+            infrastructure = "Bottlenecks (Brücken, Furt, Bergpässe, Stadttore)"
+            protection_mechanism = "Geleitrecht (Sicherheit auf Straßen gegen Wegezoll)"
+            fiscal_entity = "Territorialherr / Grafschaft"
+            security_level = "Hoch (Begrenzt auf Hauptverkehrswege)" if self.has_paid_protection_fee else "Vollkommen schutzlos (Vogelfrei/Raubritter)"
+        else: # near_east
+            infrastructure = "Karawanserai (Khan / Wakala) im Abstand einer Tagesreise (~30-40 km)"
+            protection_mechanism = "Mikro-Festung (Verriegeltes Tor, Stallung unten, Quartiere oben)"
+            fiscal_entity = "Ruler / Gouverneur / Fromme Stiftung (Waqf)"
+            security_level = "Hoch (Schutz innerhalb der Festungsmauern)" if self.has_paid_protection_fee else "Extrem gefährlich (Aride Wüstenzonen / Nomadenüberfälle)"
+
+        return {
+            "Region": "Europa (Wasserweg- & Pass-Zentriert)" if self.region == "europe" else "Naher Osten (Aride Langstrecken-Oasen)",
+            "Sicherungsinfrastruktur": infrastructure,
+            "Schutzmechanismus": protection_mechanism,
+            "Fiskalische_Instanz": fiscal_entity,
+            "Sicherheitsstatus": security_level
+        }
+
+# --- Simulation ausführen ---
+print("=== SIMULATION: PRE-MODERNE MARKT- & VERTRAGSDYNAMIKEN ===\n")
+
+# Szenario A: Europäischer Spot-Markt-Kauf mit entrichtetem Zoll
+seller_europe = PreModernMarketTradeModel(trade_type="spot_market", region="europe", has_paid_protection_fee=True)
+contract_a = seller_europe.evaluate_contract_and_risk(product_ready_at_hand=True)
+security_a = seller_europe.evaluate_infrastructure_and_security()
+
+print("SZENARIO A: Kauf auf einem europäischen Spot-Markt (z. B. Köln):")
+for k, v in {**contract_a, **security_a}.items():
+    print(f"  {k:30}: {v}")
+
+print("\n" + "="*60 + "\n")
+
+# Szenario B: Orientalischer Werkvertrag (Istisna) im Fernhandel ohne Karawanserai-Gebühr
+seller_east = PreModernMarketTradeModel(trade_type="work_contract", region="near_east", has_paid_protection_fee=False)
+contract_b = seller_east.evaluate_contract_and_risk(product_ready_at_hand=False)
+security_b = seller_east.evaluate_infrastructure_and_security()
+
+print("SZENARIO B: Werkvertrag & Karawanen-Logistik im Nahen Osten (z. B. Seidenstraße):")
+for k, v in {**contract_b, **security_b}.items():
+    print(f"  {k:30}: {v}")
