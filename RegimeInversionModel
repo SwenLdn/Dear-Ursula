@@ -1,0 +1,63 @@
+class RegimeInversionModel:
+    """
+    Simuliert die Transformation eines Marktsystems unter dem Einfluss von
+    regulatorischem Vorab-Überwachungsdruck (z. B. AI Act, DSA, automatisierte Zensur).
+    """
+    def __init__(self, 
+                 oversight_pressure: float = 0.0,  # Skala von 0.0 (keine) bis 1.0 (extrem)
+                 delegated_liability: bool = False): # Falls True, haftet die Plattform für jeden Nutzerfehler ex-ante
+        self.oversight_pressure = oversight_pressure
+        self.delegated_liability = delegated_liability
+
+    def evaluate_system_state(self) -> dict:
+        # Bestimmung der Rolle der Plattformbetreiber / Intermediäre
+        if self.oversight_pressure < 0.3 and not self.delegated_liability:
+            actor_role = "Neutraler Marktplatz-Koordinator (Infrastructure Provider)"
+            camp_guard_index = self.oversight_pressure * 0.1
+            rule_of_law_integrity = 1.0 - camp_guard_index
+            market_freedom = 0.95
+            systemic_corruption_level = "Minimal (Gesunde Rechtsstaatlichkeit)"
+            consequence = "Rechtsfrieden herrscht: Verstöße werden ex-post gerichtlich verfolgt (Traditio gewahrt)."
+        elif self.oversight_pressure >= 0.3 and not self.delegated_liability:
+            actor_role = "Überforderter Hilfspolizist (Präventive Filterung)"
+            camp_guard_index = self.oversight_pressure * 0.5
+            rule_of_law_integrity = 1.0 - camp_guard_index
+            market_freedom = 0.6
+            systemic_corruption_level = "Moderat (Überregulierung engt Spielräume ein)"
+            consequence = "Plattformen beginnen, unklare Fälle vorsorglich zu sperren, um regulatorischem Ärger auszuweichen."
+        else: 
+            # Hoher Druck und delegierte Haftung: Die Transformation in Lagerwächter erfolgt
+            actor_role = "Lagerwächter (Camp Guard - Radikale Ex-Ante-Zensur zur Selbsterhaltung)"
+            camp_guard_index = 0.9 + (self.oversight_pressure * 0.1)
+            rule_of_law_integrity = max(0.05, 1.0 - camp_guard_index)
+            market_freedom = max(0.0, 1.0 - (self.oversight_pressure * 1.2))
+            systemic_corruption_level = "KATASTROPHAL (Strukturelle Korrumpierung des Rechtsstaats)"
+            consequence = "Die Fiktion eines freien Marktes bricht zusammen. Bürger werden unter dem Deckmantel 'privater Autonomie' totalüberwacht."
+
+        return {
+            "Regulatorischer Druck (Oversight)": f"{self.oversight_pressure * 100:.0f}%",
+            "Delegierte Haftung": "AKTIV (Haftung für Nutzer)" if self.delegated_liability else "Inaktiv (Haftungsprivileg)",
+            "Rolle der Markt-Akteure": actor_role,
+            "Lagerwächter-Index (0-1)": round(camp_guard_index, 2),
+            "Rechtsstaatliche Integrität": f"{rule_of_law_integrity * 100:.1f}%",
+            "Verbleibende Markt-Freiheit": f"{market_freedom * 100:.1f}%",
+            "Systemischer Korruptionsgrad": systemic_corruption_level,
+            "Effekt": consequence
+        }
+
+# --- Simulation über verschiedene Kontrollregime ---
+print("=== SIMULATION: VOM FREIEN MARKT ZUM LAGER-SYSTEM ===\n")
+
+regimes = [
+    ("1. Klassischer Rechtsstaat (Ex-Post Justiz)", 0.1, False),
+    ("2. Moderner Präventionsstaat (Vorab-Prüfung)", 0.5, False),
+    ("3. Totalitäre Plattform-Inversion (Delegierte Haftung & AI-Zensur)", 0.9, True)
+]
+
+for name, pressure, liability in regimes:
+    sim = RegimeInversionModel(oversight_pressure=pressure, delegated_liability=liability)
+    res = sim.evaluate_system_state()
+    print(f"--- {name} ---")
+    for k, v in res.items():
+        print(f"  {k:35}: {v}")
+    print("\n" + "-"*85 + "\n")
