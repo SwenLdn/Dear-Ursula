@@ -1,0 +1,65 @@
+{
+  "institutional_comparison": [
+    {
+      "id": 1,
+      "institutional_layer": "Marktregal (Venue & Rules)",
+      "pre_modern_architecture": {
+        "concept": "Bounded Sonderrechtsraum",
+        "mechanism": "Territorial lord secures the outer perimeter (Geleit, bridges, caravanserais) and waives arbitrariness inside (pax forensis). Present goods change hands via immediate traditio (periculum est emptoris)."
+      },
+      "modern_digital_equivalent": {
+        "concept": "Platforms, Search & CDNs",
+        "mechanism": "Gatekeepers control the outer perimeter (indexing, routing, interstitial warnings, account access) under unilateral Terms of Service."
+      },
+      "structural_failure_mode": {
+        "concept": "Perimeter control without self-binding",
+        "mechanism": "Platforms keep full manorial discretion—rewriting rules mid-game or cutting off reach via de-indexing—while claiming to be neutral 'open markets.'"
+      }
+    },
+    {
+      "id": 2,
+      "institutional_layer": "Münzregal (Medium of Exchange)",
+      "pre_modern_architecture": {
+        "concept": "Coinage vs. Hacksilver",
+        "mechanism": "The ruler's stamp guarantees weight and fineness, absorbing assay costs so identity can recede behind verified money—backed by gate enforcement against fraud."
+      },
+      "modern_digital_equivalent": {
+        "concept": "Tokens & Wrapped Assets",
+        "mechanism": "Ledger entries and wrapped instruments claim to carry the liquidity and properties of underlying traditional assets across digital rails."
+      },
+      "structural_failure_mode": {
+        "concept": "Return to hacksilver & fragmentation",
+        "mechanism": "Wrapping a T-bill creates a distinct instrument on a different venue, fragmenting liquidity rather than extending it, while stripping away the bounded ex post enforcement that backed coined money."
+      }
+    },
+    {
+      "id": 3,
+      "institutional_layer": "Wappenregal (Identity & Standing)",
+      "pre_modern_architecture": {
+        "concept": "Heralds & Wappenschau",
+        "mechanism": "Standing cannot be self-issued; arms are anchored in recognized rolls (Wappenbrief) and unverified shields are rejected or broken through a visible, accountable procedure."
+      },
+      "modern_digital_equivalent": {
+        "concept": "Digital IDs, Filters & Self-Issued Keys",
+        "mechanism": "Either unanchored self-asserted credentials on-chain, or automated binary gates (such as biometric age/ID checks and opaque moderation)."
+      },
+      "structural_failure_mode": {
+        "concept": "Accountability vacuum",
+        "mechanism": "Either no external register exists to break forged claims, or private/automated filters collapse distinct categories (e.g., age vs. identity) into unappealable 0/1 blocks with no transparent due process."
+      }
+    }
+  ],
+  "core_asymmetry": {
+    "medieval_model": "In the medieval model, impersonal spot trade was only possible because authority bound itself inside the zone while remaining strong enough to police the gates.",
+    "modern_inversions": [
+      {
+        "model": "On-chain / 'decentralized' models",
+        "description": "Try to keep impersonal spot exchange while discarding the territorial perimeter and issuer guarantees—leaving participants with hacksilver (re-verifying wrappers, venue liquidity, and settlement friction) and no ex post gate enforcement."
+      },
+      {
+        "model": "Centralized platform models",
+        "description": "Keep total gate control and ex post seizure (de-indexing, shadow-banning, unilateral ToS blocks) while discarding pax forensis—turning the public square back into private manorial jurisdiction."
+      }
+    ]
+  }
+}
