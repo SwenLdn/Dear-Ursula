@@ -1,0 +1,62 @@
+class DystopianPatternModel:
+    """
+    Simuliert das Erkennen von historischen Machtmustern im Wandel der technologischen Gewänder
+    (Ablassbriefe vs. Predictive Analytics / Zensur vs. Begraben im Rauschen).
+    """
+    def __init__(self, 
+                 focus_on_visible_symbols: bool = True,  # Sucht der Beobachter nur nach Swastikas/Armbinden?
+                 usability_and_safety_focus: float = 1.0): # Grad der Verpackung in Komfort/Sicherheit (0.0 bis 1.0)
+        self.focus_on_visible_symbols = focus_on_visible_symbols
+        self.usability_and_safety_focus = usability_and_safety_focus
+
+    def simulate_dictatorship_detection(self) -> dict:
+        # Funktionale Äquivalente der Machtausübung
+        functional_equivalents = {
+            "Mittelalterliches Äquivalent": "Katholischer Ablasshandel (Kauf von Sündenfreiheit/Moral-Kredit)",
+            "Modernes Äquivalent": "Predictive Analytics / Carbon Footprint Scoring / ESG-Systeme",
+            "Zweck": "Privatisierung des Risikos, Konzentration von Macht & nachträgliche moralische Rechtfertigung"
+        }
+
+        # Wie tarnt sich die moderne Machtstruktur?
+        if self.usability_and_safety_focus > 0.7:
+            oppression_vector = "Eingebettet in Komfort, Gesundheit, Sicherheit und Optimierung"
+            censorship_method = "Bücher & Wahrheit werden in weißem Rauschen (Informationsflut) begraben"
+        else:
+            oppression_vector = "Physischer Zwang, sichtbare Gewalt, Verbote"
+            censorship_method = "Bücherverbrennung / Offene Zensur"
+
+        # Erkennungs-Wahrscheinlichkeit durch die Bevölkerung
+        if self.focus_on_visible_symbols:
+            # Wenn die Bevölkerung nur auf altbekannte Symbole starrt, bleibt die neue Struktur unsichtbar
+            detection_probability = 0.05
+            warning_status = "BLINDHEIT. Die Bevölkerung begrüßt das System wegen der Bequemlichkeit (Usability)."
+        else:
+            # Wenn strukturell gedacht wird, erkennt man das Muster hinter der Form
+            detection_probability = 0.90
+            warning_status = "GEFAHR ERKANNT. Die funktionale Äquivalenz zum Feudalismus wird durchschaut."
+
+        return {
+            "Historisches Muster-Paar": f"{functional_equivalents['Mittelalterliches Äquivalent']} ===> {functional_equivalents['Modernes Äquivalent']}",
+            "Gemeinsamer Macht-Zweck": functional_equivalents["Zweck"],
+            "Art der Unterdrückung": oppression_vector,
+            "Zensur-Typus": censorship_method,
+            "Fokus des Beobachters": "Nur historische Symbole (Swastika-Trugschluss)" if self.focus_on_visible_symbols else "Strukturelle Muster-Analyse",
+            "Erkennungs-Chance der Tyrannei": f"{detection_probability * 100:.1f}%",
+            "Systemischer Zustand": warning_status
+        }
+
+# --- Simulation ausführen ---
+print("=== RECHTSSIMULATION: DIE TROJANISCHE USABILITY-DIKTATUR ===\n")
+
+scenarios = [
+    ("Szenario 1: Der klassische Trugschluss (Bevölkerung sucht nur nach historischen Symbolen)", True, 0.95),
+    ("Szenario 2: Strukturelle Muster-Aufklärung (Abstraktion der Macht-Instrumente)", False, 0.95)
+]
+
+for name, symbol_focus, usability in scenarios:
+    sim = DystopianPatternModel(focus_on_visible_symbols=symbol_focus, usability_and_safety_focus=usability)
+    res = sim.simulate_dictatorship_detection()
+    print(f"--- {name} ---")
+    for k, v in res.items():
+        print(f"  {k:38}: {v}")
+    print("\n" + "-"*105 + "\n")
