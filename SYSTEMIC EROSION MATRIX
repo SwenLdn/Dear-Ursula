@@ -1,0 +1,39 @@
+import pandas as pd
+
+# Systemische Daten aus den verschiedenen Modellläufen konsolidieren
+systemic_matrix_data = [
+    {
+        "Modell / Dimension": "Urheberrechts-Erosion",
+        "Fokus-Indikator": "Wahrgenommene Autorenschaft (Mensch)",
+        "Wert / Metrik": erosion_results["Wahrgenommener Autorenschafts-Anteil (Mensch)"],
+        "Systemische Konsequenz": erosion_results["Systemischer Status"],
+        "Hebelwirkung": "Substituierung der Schöpfungshöhe durch Plattform-Signatur"
+    },
+    {
+        "Modell / Dimension": "Gesetzliche Inversion",
+        "Fokus-Indikator": "Risikoabwälzung auf Endnutzer",
+        "Wert / Metrik": results["Risikoabwälzung auf den Endnutzer"],
+        "Systemische Konsequenz": results["Systemische Konsequenz"],
+        "Hebelwirkung": "Haftungsvermeidung der Plattform bei erzwungenem Stigma"
+    },
+    {
+        "Modell / Dimension": "Asymmetrisches Vertrauen",
+        "Fokus-Indikator": "User-Verifizierbarkeit & Auditierbarkeit",
+        "Wert / Metrik": trust_results["Verifizierbarkeit & Auditierbarkeit durch den Nutzer"],
+        "Systemische Konsequenz": "0.0% Sovereign Trust State (Infrastruktur-Zwang)",
+        "Hebelwirkung": "Unsichtbare, steganografische Frequenz- und Pixelmarkierungen"
+    },
+    {
+        "Modell / Dimension": "Moralische Camouflage",
+        "Fokus-Indikator": "Regulatorische Akzeptanzquote (Blind-Spot)",
+        "Wert / Metrik": results_camouflage["Regulatorische Akzeptanzquote (Blind-Spot)"],
+        "Systemische Konsequenz": results_camouflage["Systemischer Charakter"],
+        "Hebelwirkung": "Verwendung von 'Civic Nouns' zur Immunisierung privater Macht"
+    }
+]
+
+# Erstellung des konsolidierten DataFrames
+df_systemic_matrix = pd.DataFrame(systemic_matrix_data)
+
+print("=== CONSOLIDATED AUDIT: SYSTEMIC EROSION MATRIX ===\n")
+display(df_systemic_matrix)
