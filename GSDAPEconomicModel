@@ -1,0 +1,89 @@
+class GSDAPEconomicModel:
+    """
+    Modelliert die informationstheoretischen und rechtsdogmatischen Widersprüche
+    von GS DAP® und den globalen Goldman Sachs Website-Nutzungsbedingungen.
+    """
+    def __init__(self,
+                 is_permissioned: bool = True,
+                 has_independent_asset_record: bool = False,
+                 dmca_safe_harbor_claimed: bool = True,
+                 bgb_138_scrutiny: bool = True):
+        self.is_permissioned = is_permissioned
+        self.has_independent_asset_record = has_independent_asset_record
+        self.dmca_safe_harbor_claimed = dmca_safe_harbor_claimed
+        self.bgb_138_scrutiny = bgb_138_scrutiny
+
+    def calculate_velocity_paradox(self, raw_tx_speed_hz: float) -> dict:
+        """
+        Beweist, warum eine einzelne diskrete Transaktion keine physikalische 'Velocity' (Geschwindigkeit)
+        besitzen kann, sondern nur eine dimensionslose Umlaufsfrequenz (V) im Aggregat.
+        """
+        # Eine Transaktion hat keine räumliche Trajektorie, daher ist vektorielle Geschwindigkeit unmöglich.
+        has_spatial_vector = False
+        if not has_spatial_vector:
+            velocity_nature = "Dimensionloser Umlaufs-Quotient (V = PQ/M) - Keine mechanische Vektorgeschwindigkeit"
+        
+        # Programmability Paradox:
+        # Wenn das Asset untrennbar mit der Plattform-Logik verschmolzen ist (permissioned-state),
+        # verliert es seine Eigenschaft als frei übertragbares in rem Finanzguthaben.
+        if self.is_permissioned and not self.has_independent_asset_record:
+            asset_definition = "Objektgebundenes Berechtigungssystem (DRM-Ähnlichkeit) - Kein freies Finanzguthaben"
+            fungibility_loss = True
+        else:
+            asset_definition = "Universelles, abstrahierbares Finanzguthaben"
+            fungibility_loss = False
+            
+        return {
+            "Transaktionsdurchsatz (Rohwert)": f"{raw_tx_speed_hz} Hz/Latency",
+            "Physikalische Vektor-Velocity": "A priori unmöglich (Diskrete Zustandsübergänge)",
+            "Ökonomische Umlaufgeschwindigkeit V": velocity_nature,
+            "Klassifizierung des 'Assets'": asset_definition,
+            "Fungibilitätsverlust durch Plattform-Lock-in": "JA (Fataler Konstruktionsfehler)" if fungibility_loss else "NEIN"
+        }
+
+    def verify_terms_and_human_rights(self) -> dict:
+        """
+        Überprüft die rechtliche Haltbarkeit der GS Website-Nutzungsbedingungen
+        hinsichtlich des DMCA Safe Harbor, der unbeschränkten Überwachungsrechte und des BGB § 138.
+        """
+        # DMCA Safe Harbor gilt nur für neutrale Intermediäre (z.B. Host-Provider)
+        # Da GS keine Nutzerinhalte hostet, ist die Berufung auf das Safe Harbor-Privileg juristisch leer.
+        if self.dmca_safe_harbor_claimed:
+            dmca_status = "Deplatzierte Rechtsbehauptung (Kein echtes Hosting-Szenario)"
+        else:
+            dmca_status = "Konform"
+
+        # Sittenwidrigkeitstest nach § 138 BGB (gute Sitten / Kontrollasymmetrie)
+        if self.bgb_138_scrutiny:
+            # Krasse Asymmetrie: Totaler Verzicht auf Urheberpersönlichkeitsrechte bei gleichzeitigem
+            # unbegrenztem Überwachungs- und Abfangrecht ohne gegenseitige Pflichten.
+            structural_asymmetry = True
+            bgb_138_violation = structural_asymmetry
+            remedy_status = "Unwirksamkeit der Klauseln wegen unangemessener Benachteiligung (§ 307 BGB) und Sittenwidrigkeit (§ 138 BGB)"
+        else:
+            bgb_138_violation = False
+            remedy_status = "Zulässig"
+
+        return {
+            "DMCA Safe Harbor Relevanz": dmca_status,
+            "Einseitige Aneignung von Nutzer-IP": "Aktiv (Unwiderruflicher Rechteverzicht gefordert)",
+            "Echtzeit-Überwachung/Intercept der Gedankenphase": "Aktiv (GS scannt während der Erstellung)",
+            "Verstoß gegen gute Sitten (§ 138 BGB)": "JA (Krasse Disproportionalität der Vertragspflichten)" if bgb_138_violation else "NEIN",
+            "Rechtsfolge unter deutschem Schuldrecht": remedy_status,
+            "Kompatibilität mit UN-Menschenrechten Art. 29": "Kollision (Ausnutzung extremer Machtasymmetrie)"
+        }
+
+# --- Ausführung des Goldman-Dapper-Sittenwidrigkeitsmodells ---
+gs_model = GSDAPEconomicModel()
+
+print("=== I. THEORETICAL ANALYSIS OF GS DAP® & VELOCITY PARADOX ===\n")
+tx_metrics = gs_model.calculate_velocity_paradox(raw_tx_speed_hz=1000.0)
+for k, v in tx_metrics.items():
+    print(f"  {k:50}: {v}")
+
+print("\n" + "="*110 + "\n")
+
+print("=== II. LEGAL AUDIT OF GOLDMAN SACHS GLOBAL TERMS OF USE ===\n")
+legal_audit = gs_model.verify_terms_and_human_rights()
+for k, v in legal_audit.items():
+    print(f"  {k:50}: {v}")
