@@ -1,0 +1,75 @@
+import pandas as pd
+import numpy as np
+
+class IWFAuditModel:
+    """
+    Modelliert die systemischen Rechts- und Verfassungskollisionen der IWF (iwf.org.uk)
+    unter Berücksichtigung von R v Bowden, dem E-Commerce-Verbot von Generalüberwachung,
+    dem EU-UK Trade and Cooperation Agreement (TCA) und den Brexit-Vorschriften (SI 2020/661).
+    """
+    def __init__(self):
+        self.has_statutory_powers = False
+        self.is_charity = True
+
+    def get_strict_liability_matrix(self) -> pd.DataFrame:
+        """
+        Analysiert das strafrechtliche Dilemma der proaktiven Bild- und Datensuche
+        unter dem Common Law (Strict Liability ohne Rechtfertigungsgrund).
+        """
+        data = [
+            {
+                "Strafrechtlicher_Aspekt": "Actus Reus (Tatbestand)",
+                "Norm_UK_Law": "Protection of Children Act 1978 / Criminal Justice Act 1988",
+                "IWF_Ermittlungspraxis": "Automatisierter Abruf, Herunterladen und Cachen von CSAM durch Web-Crawler.",
+                "Rechtliche_Kollision": "Das Herunterladen (making) und Speichern (possessing) erfüllt objektiv den Tatbestand. Absicht oder guter Zweck heben die Strafbarkeit im Common Law nicht auf."
+            },
+            {
+                "Strafrechtlicher_Aspekt": "Subjektives Element (Mens Rea)",
+                "Norm_UK_Law": "R v Bowden [2000] QB 1172 (Leitentscheidung)",
+                "IWF_Ermittlungspraxis": "Proaktive Suche und zielgerichtete Katalogisierung von kriminellen Hash-Werten.",
+                "Rechtliche_Kollision": "Vorsatz bezieht sich rein auf das bewusste Herunterladen der Daten. Eine gemeinnützige Absicht ist strafrechtlich irrelevant (no public interest defense)."
+            },
+            {
+                "Strafrechtlicher_Aspekt": "Zulässigkeit von Vorab-Freistellungen",
+                "Norm_UK_Law": "Vorbehalt des Gesetzes / Rule of Law",
+                "IWF_Ermittlungspraxis": "Informelle Memos und Zusagen der Nichtverfolgung durch NPCC/CPS.",
+                "Rechtliche_Kollision": "Exekutivorgane besitzen keine Befugnis zur gesetzgebenden Dispensation. Absprachen können materielle Straftatbestände im Common Law nicht legalisieren (Ultra Vires)."
+            }
+        ]
+        return pd.DataFrame(data)
+
+    def get_brexit_collision_model(self) -> pd.DataFrame:
+        """
+        Modelliert die drei konkreten Bruchlinien des Notice-and-Takedown-Regimes nach dem Brexit.
+        """
+        data = [
+            {
+                "Konfliktfeld": "1. Herkunftsland-Prinzip (Country of Origin)",
+                "Vorgabe_EU_RL": "Art. 3 E-Commerce-RL (Haftungsprivileg gilt synchron im EU-Binnenmarkt).",
+                "Brexit_UK_SI_2020_661": "UK schafft das Herkunftsland-Prinzip einseitig ab.",
+                "Systemischer_Bruch": "IWF agiert als Drittstaaten-Akteur ohne EU-Binnenmarkt-Zuständigkeit. EU-Hosting-Provider sind an UK-Aufforderungen nicht gebunden."
+            },
+            {
+                "Konfliktfeld": "2. Überwachungsverbot (Retained Law)",
+                "Vorgabe_EU_RL": "Art. 15 E-Commerce-RL (Verbot allgemeiner Überwachungspflichten).",
+                "Brexit_UK_SI_2020_661": "Transponiert in UK-Recht als Assimilated Law (Reg. 22 SI 2002/2013).",
+                "Systemischer_Bruch": "Das britische Recht verbietet weiterhin gesetzlich Generalüberwachung. Der proaktive Massen-Crawler der IWF steht im direkten Widerspruch zu dieser Gesetzesgrenze."
+            },
+            {
+                "Konfliktfeld": "3. Völkerrechtliches Abkommen (TCA)",
+                "Vorgabe_EU_RL": "Art. 202 Abs. 4 EU-UK Partnerschaftsabkommen (TCA).",
+                "Brexit_UK_SI_2020_661": "Verpflichtung beider Parteien, keine proaktiven Überwachungspflichten aufzuerlegen.",
+                "Systemischer_Bruch": "Die de facto Verpflichtung für Plattformen zur Integration der IWF-Hash-Listen über den Online Safety Act untergräbt die völkerrechtliche Schutzgarantie des TCA."
+            }
+        ]
+        return pd.DataFrame(data)
+
+# Modell instanziieren und simulieren
+iwf_model = IWFAuditModel()
+df_strict = iwf_model.get_strict_liability_matrix()
+df_brexit = iwf_model.get_brexit_collision_model()
+
+print("=== I. STRICT LIABILITY ANALYSIS (UK CRIMINAL LAW) ===")
+display(df_strict)
+print("\n=== II. POST-BREXIT REGULATORY COLLISION (TCA & ASSIMILATED LAW) ===")
+display(df_brexit)
