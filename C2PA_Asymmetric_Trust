@@ -1,0 +1,52 @@
+class AsymmetricTrustModel:
+    """
+    Modelliert das Vertrauensverhältnis und die informationelle Asymmetrie zwischen
+    dem Nutzer und dem Pipeline-Monopolisten bei der Generierung digitaler Medien.
+    """
+    def __init__(self,
+                 c2pa_metadata_stripped: bool = True,
+                 has_hidden_pixel_watermark: bool = True,
+                 has_statistical_signature: bool = True):
+        self.c2pa_metadata_stripped = c2pa_metadata_stripped
+        self.has_hidden_pixel_watermark = has_hidden_pixel_watermark
+        self.has_statistical_signature = has_statistical_signature
+
+    def evaluate_auditability(self) -> dict:
+        # 1. Scheinbare Freiheit (Metadaten-Bereinigung)
+        if self.c2pa_metadata_stripped:
+            visible_trace = "Entfernt (C2PA-Stempel im Header gelöscht)"
+            user_trust_illusion = "Scheinbare Souveränität (Nutzer glaubt, die Datei sei sauber)"
+        else:
+            visible_trace = "Vorhanden (C2PA-Header blockiert die stumme traditio)"
+            user_trust_illusion = "Sichtbares Stigma"
+
+        # 2. Unsichtbare, nicht-auditierbare Kontrollstrukturen
+        # Steganografie im Pixelraum oder latente Frequenzverschiebungen
+        steganographic_payload = 1.0 if self.has_hidden_pixel_watermark else 0.0
+        statistical_payload = 1.0 if self.has_statistical_signature else 0.0
+        
+        undetectable_markers = steganographic_payload * 0.5 + statistical_payload * 0.5
+        
+        # Kann der Nutzer das Werk unabhängig verifizieren?
+        user_inspectability = 1.0 - undetectable_markers
+        
+        # System-Integritäts-Faktor (Vertrauensniveau in den Dateiaustausch)
+        systemic_trust_score = 1.0 if (self.c2pa_metadata_stripped and undetectable_markers == 0) else 0.0
+
+        return {
+            "Sichtbare Metadaten-Trassen (C2PA-Header)": visible_trace,
+            "Sichtbares Vertrauensgefühl des Nutzers": user_trust_illusion,
+            "Unsichtbare Pixel-Wasserzeichen (Steganografie)": "AKTIV (Nicht-auditierbar im Bildrauschen)" if self.has_hidden_pixel_watermark else "Nein",
+            "Statistische Frequenz-Signaturen": "AKTIV (Tiefenstruktur des Diffusionsmodells)" if self.has_statistical_signature else "Nein",
+            "Verifizierbarkeit & Auditierbarkeit durch den Nutzer": f"{user_inspectability * 100:.1f}% (Vollständiger Kontrollverlust)",
+            "Sicherheit vor nachträglicher De-Anonymisierung": "0.0% (Anbieter kann Urheberschaft jederzeit rekonstruieren)",
+            "Systemisches Vertrauensniveau (Sovereign Trust State)": f"{systemic_trust_score * 100:.1f}% (Infrastruktur-Zwang)"
+        }
+
+# --- Ausführung der Vertrauens-Simulation ---
+trust_audit = AsymmetricTrustModel()
+trust_results = trust_audit.evaluate_auditability()
+
+print("=== CORE AUDIT: ASYMMETRIC PIPELINE TRUST & CONTROL ===\n")
+for k, v in trust_results.items():
+    print(f"  {k:56}: {v}")
