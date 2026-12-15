@@ -1,0 +1,73 @@
+class UberEconomicModel:
+    """
+    Modelliert die mikroökonomische Struktur von Uber:
+    Verhaltens-Routing, Privates Pax Forensis, und die fundamentale Disruption durch autonome Flotten.
+    """
+    def __init__(self, 
+                 open_protocol: bool = False,            # Wenn True, gäbe es Hunderte konkurrierende Ubers
+                 human_coordination_friction: float = 0.8, # Das Vertrauensproblem zwischen Fremden (0.0 bis 1.0)
+                 autonomous_vehicles_active: bool = False): # Wenn True, entfällt der Faktor Mensch
+        self.open_protocol = open_protocol
+        self.human_coordination_friction = human_coordination_friction
+        self.autonomous_vehicles_active = autonomous_vehicles_active
+
+    def evaluate_business_model(self) -> dict:
+        # 1. Tech-Wert vs. Closed Protocol Moat
+        if self.open_protocol:
+            reproducibility = "Hoch (Offener, portabler Stack)"
+            substitutability = "Unbegrenzt (Vollkommener Wettbewerb)"
+            monopoly_rent_markup = 0.0  # Margen kollabieren gegen Null
+            business_type = "Commodity Software-Infrastruktur"
+        else:
+            reproducibility = "Künstlich eingeschränkt (Walled Garden)"
+            substitutability = "Null (Take it or leave it-Netzwerkeffekt)"
+            monopoly_rent_markup = 0.35  # Hohe Abschöpfung durch geschlossenes Protokoll
+            business_type = "Closed Behavior-Routing Operator"
+
+        # 2. Privates Pax Forensis (Ersatz für Vertrauensarchitektur)
+        # Uber löst das Problem, dass Fremde ohne Vertrag keine Transaktion eingehen können
+        if self.human_coordination_friction > 0.5 and not self.autonomous_vehicles_active:
+            coordination_value = self.human_coordination_friction * 100
+            pax_forensis_substitute = "JA (Privates Protokoll ersetzt den staatlichen Ordnungsrahmen)"
+        else:
+            coordination_value = 10.0  # Keine nennenswerte Reibung mehr
+            pax_forensis_substitute = "NEIN (Koordination ist technologisiert oder obsolet)"
+
+        # 3. Der autonome Kollaps (AV Impact)
+        if self.autonomous_vehicles_active:
+            # Sobald der Fahrer wegfällt, wird es zum kapitalintensiven Asset-Management-Geschäft
+            binding_constraint = "Physisches Flottenmanagement (Depots, Fahrzeuge, Bilanzrisiken)"
+            behavior_routing_leverage = "Nahezu Null (Software-Intermediär verliert Leverage)"
+            value_proposition_status = "Kollabiert (Wert wandert zu Bilanz- und Asset-Haltern)"
+        else:
+            binding_constraint = "Verhaltenssteuerung & Netzwerkeffekt-Lock-In"
+            behavior_routing_leverage = "Extrem hoch (Monopolisiert den Zugang zum Fahrer/Kunden)"
+            value_proposition_status = "Maximal profitabel durch Abschöpfung der Koordinationsrente"
+
+        return {
+            "Plattform-Protokolltyp": "Open Interoperable Protocol" if self.open_protocol else "Closed Proprietary Network",
+            "Substituierbarkeit des Dienstes": substitutability,
+            "Kategorie des Geschäftsmodells": business_type,
+            "Privates Pax Forensis aktiv": pax_forensis_substitute,
+            "Koordinationsrente (Wertschöpfung)": f"{coordination_value:.1f} MUSD/Einheit",
+            "Bruchstelle Autonome Flotte (AV)": "AKTIV" if self.autonomous_vehicles_active else "INAKTIV",
+            "Dominanter Engpass (Constraint)": binding_constraint,
+            "Werthebel des Behavior-Routings": behavior_routing_leverage,
+            "Zustand der Value Proposition": value_proposition_status
+        }
+
+# --- Simulation Szenario 1: Heutiges Uber (Closed Behavior-Routing) ---
+print("=== SZENARIO 1: DAS HEUTIGE UBER (CLOSED BEHAVIOR-ROUTING) ===\n")
+uber_current = UberEconomicModel(open_protocol=False, autonomous_vehicles_active=False)
+res_current = uber_current.evaluate_business_model()
+for k, v in res_current.items():
+    print(f"  {k:42}: {v}")
+
+print("\n" + "="*95 + "\n")
+
+# --- Simulation Szenario 2: Autonomer Kollaps (Driverless Fleet) ---
+print("=== SZENARIO 2: DER AUTONOME KOLLAPS (AV DISRUPTION) ===\n")
+uber_autonomous = UberEconomicModel(open_protocol=False, autonomous_vehicles_active=True)
+res_autonomous = uber_autonomous.evaluate_business_model()
+for k, v in res_autonomous.items():
+    print(f"  {k:42}: {v}")
