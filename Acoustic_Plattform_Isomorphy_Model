@@ -1,0 +1,67 @@
+import numpy as np
+import pandas as pd
+
+class AcousticPlattformIsomorphyModel:
+    """
+    Simuliert die Isomorphie zwischen akustischen Messungen und Plattform-Regulierungen.
+    Modelliert den Unterschied zwischen dynamischen, pfadabhängigen Skalen und
+    starren, gedächtnislosen digitalen Rastern.
+    """
+    def __init__(self, steps: int = 5):
+        # Simulation einer realen Zustandsverschiebung (1a, 1b, 1c, 2 -> 1a, 1d, 2.3)
+        self.steps = steps
+        self.physical_states = ["1a", "1b", "1c", "2", "1d", "2.3"]
+        
+    def simulate_physical_coupling(self) -> list:
+        """
+        Im analogen/akustischen System ist die Auflösung gekoppelt an die tatsächliche Energie.
+        Die Skala verschiebt sich hysterisch mit der Vorgeschichte (Pfadabhängigkeit).
+        """
+        history = []
+        current_energy = 1.0
+        for i in range(self.steps):
+            # Pfadabhängige Verschiebung: Jeder Schritt beeinflusst den nächsten (Hysterese)
+            current_energy *= 0.85 + (0.05 * i)
+            resolution_step = f"1a_coupled_{current_energy:.2f}" if current_energy > 0.7 else f"2.3_coupled_{current_energy:.2f}"
+            history.append({
+                "Schritt": i + 1,
+                "Realer Systemzustand": self.physical_states[min(i, len(self.physical_states)-1)],
+                "Dynamische Skalenauflösung": resolution_step,
+                "Charakteristik": "Lebendig & Pfadabhängig (Echtheit)"
+            })
+        return history
+
+    def simulate_digital_classification_grid(self) -> list:
+        """
+        Im digitalen System/Plattform-Filter wird ein starres, gedächtnisloses Raster
+        über das Signal gelegt. Messverschiebungen werden als fixe Klassen fingiert.
+        """
+        grid_history = []
+        for i in range(self.steps):
+            # Das starre Raster erzwingt eine Komparator-Entscheidung (0 oder 1 / Mensch oder Maschine)
+            raw_state = self.physical_states[min(i, len(self.physical_states)-1)]
+            # Binärer Quantisierungs-Schnitt ohne Rücksicht auf die Verschiebung der Messgrundlage
+            quantized_class = "Klasse 1 (Mensch)" if "1" in raw_state else "Klasse 2 (Maschine / Signiert)"
+            
+            grid_history.append({
+                "Schritt": i + 1,
+                "Realer Systemzustand": raw_state,
+                "Starr quantisierter Wert": quantized_class,
+                "Systemische Konsequenz": "Künstliche Gleichförmigkeit (Vertuschung der Verschiebung)"
+            })
+        return grid_history
+
+# --- Simulation ausführen ---
+isomorphy_sim = AcousticPlattformIsomorphyModel(steps=6)
+physical_log = isomorphy_sim.simulate_physical_coupling()
+digital_log = isomorphy_sim.simulate_digital_classification_grid()
+
+# Darstellung der Ergebnisse
+df_physical = pd.DataFrame(physical_log)
+df_digital = pd.DataFrame(digital_log)
+
+print("=== ANALOGE SYSTEM-KOPPLUNG: DYNAMISCHE SKALA (AKUSTIK/REALE TRADITIO) ===")
+display(df_physical)
+
+print("\n=== DIGITALES KLASSIFIKATIONSRASTER: INVARIANTE FIKTION (PLATTLORM/C2PA) ===")
+display(df_digital)
