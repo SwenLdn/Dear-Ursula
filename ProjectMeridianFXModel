@@ -1,0 +1,117 @@
+class ProjectMeridianFXModel:
+    """
+    Modelliert die informationstheoretischen Schwachstellen, den Liquiditäts-Impact 
+    und die finalen systemischen Risiken der drei Modellvarianten von Project Meridian FX.
+    """
+    def __init__(self,
+                 has_native_multilateral_ledger: bool = False,
+                 so_keys_stored_locally: bool = True,
+                 prefunding_required_offchain: bool = True):
+        self.has_native_multilateral_ledger = has_native_multilateral_ledger
+        self.so_keys_stored_locally = so_keys_stored_locally
+        self.prefunding_required_offchain = prefunding_required_offchain
+
+    def simulate_italian_model(self, message_standardized: bool) -> dict:
+        """
+        Modelliert das Hash-Matching-Verfahren (Banca d'Italia).
+        Zeigt, dass ein isolierter Hash ohne On-Chain-Validierungslogik nur eine Annahme ('Assumption') darstellt.
+        """
+        if not message_standardized:
+            coordination_success = False
+            hash_collision_risk = "HOCH (Brüchige Normalisierung von Timestamps und Dezimalstellen)"
+        else:
+            coordination_success = True
+            hash_collision_risk = "Gering"
+            
+        # Ein Hash beweist ex-post nur Existenz, nicht den Inhalt oder die regulatorische Konformität.
+        atomicity_guaranteed = False
+        return {
+            "Modell-Typ": "Italienisches Modell (Hash Matching)",
+            "Kryptografischer Verifizierungsgrad": "Mittelmäßig (Nur Hash-Präsenz, kein Inhaltsnachweis)",
+            "Echte Atomarität erzielt": "NEIN" if not atomicity_guaranteed else "JA",
+            "Koordinations-Erfolg": "Erfolgreich" if coordination_success else "Gescheitert (Format-Diskrepanz)",
+            "Schnittstellen-Fragilität": hash_collision_risk,
+            "Systemischer Status": "Distributed Assumption Technology (Glauben, nicht Wissen)"
+        }
+
+    def simulate_french_model(self) -> dict:
+        """
+        Modelliert das Hub-Modell (Banque de France).
+        Zeigt, dass synthetische Atomarität durch einen zentralen Koordinator (SO)
+        die eigentliche Dezentralität und Interoperabilität ad absurdum führt.
+        """
+        if self.prefunding_required_offchain:
+            finality_break = True
+            liquidity_lock = "Hoch (Fragmentierte Liquidität in isolierten Töpfen)"
+        else:
+            finality_break = False
+            liquidity_lock = "Optimal"
+            
+        return {
+            "Modell-Typ": "Französisches Modell (Hub-Zentralisierung)",
+            "Echte kryptografische Atomarität": "NEIN (Synthetische Orchestrierung durch Intermediär)",
+            "Bruch der Transaktions-Kontinuität": "JA (Off-chain Blockade während RTGS-Prüfung)" if finality_break else "NEIN",
+            "Liquiditäts-Ineffizienz": liquidity_lock,
+            "Plattform-Autonomie": "Zerstört (Ersatz einer DLT durch eine andere proprietäre Plattform)"
+        }
+
+    def simulate_german_model(self) -> dict:
+        """
+        Modelliert die Trigger-Lösung (Deutsche Bundesbank).
+        Reduziert das DLT-Netzwerk auf ein passives Logbuch ohne konsensbasierten State-Machine-Zustand.
+        """
+        return {
+            "Modell-Typ": "Deutsches Modell (Trigger/API-Schnittstelle)",
+            "DLT-Funktion": "Passives, nachgelagertes Logbuch (Keine aktive State Machine)",
+            "Synchronisierter Status über DLT-Grenzen": "Nicht vorhanden (Reine API-Endpunkte)",
+            "Reconciliation-Aufwand für Banken": "Extrem hoch (Hybrid-Tech-Stack erforderlich)",
+            "DLT-Sinnhaftigkeit": "Niedrig (Klassische Datenbanken oder SWIFT-Netze wären effizienter)"
+        }
+
+    def evaluate_security_vulnerabilities(self) -> dict:
+        """
+        Berechnet das Sicherheitsrisiko lokaler Key-Speicherung an den Synchronisation-Operator (SO) Nodes.
+        """
+        if self.so_keys_stored_locally:
+            integrity_collapse = True
+            spoofing_vectors = "Einfach (Gehackter SO-Knoten kann beliebige gefälschte Hashes signieren)"
+            consensus_usefulness = "BFT-Konsens über wertlose, manipulierbare Umschläge"
+        else:
+            integrity_collapse = False
+            spoofing_vectors = "Abgesichert"
+            consensus_usefulness = "Standard"
+            
+        return {
+            "Lokale Aufbewahrung von Signaturschlüsseln": "JA (Kritischer Architekturfehler)",
+            "Kollaps der Ledger-Integrität bei Node-Breach": "JA (System kann Betrug nicht von Fakten unterscheiden)" if integrity_collapse else "NEIN",
+            "Angriffsvektoren (Spoofing)": spoofing_vectors,
+            "Sinnhaftigkeit des QBFT-Konsenses": consensus_usefulness
+        }
+
+# --- Ausführung der Meridian-FX-Simulation ---
+print("=== I. SIMULATION OF THE THREE BIS MERIDIAN FX ARCHETYPES ===\n")
+meridian = ProjectMeridianFXModel()
+
+# 1. Italienisches Modell (Szenario: Nicht-standardisierte Nachricht)
+italy_res = meridian.simulate_italian_model(message_standardized=False)
+for k, v in italy_res.items():
+    print(f"  {k:55}: {v}")
+print()
+
+# 2. Französisches Modell
+france_res = meridian.simulate_french_model()
+for k, v in france_res.items():
+    print(f"  {k:55}: {v}")
+print()
+
+# 3. Deutsches Modell
+germany_res = meridian.simulate_german_model()
+for k, v in germany_res.items():
+    print(f"  {k:55}: {v}")
+
+print("\n" + "="*110 + "\n")
+
+print("=== II. SECURITY & CRYPTOGRAPHIC DEPRIVATION AUDIT ===\n")
+security_audit = meridian.evaluate_security_vulnerabilities()
+for k, v in security_audit.items():
+    print(f"  {k:55}: {v}")
