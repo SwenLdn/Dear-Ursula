@@ -1,0 +1,141 @@
+class CoaseNatureOfFirmModel:
+    """
+    Modelliert die Entscheidungsgrenze eines Unternehmers zwischen Marktkoordination (Outsourcing)
+    und hierarchischer Organisation (In-house) basierend auf Coase (1937) und Knight (1921).
+    """
+    def __init__(self, 
+                 num_transactions: int = 100,
+                 base_transaction_cost: float = 10.0, # Kosten für Vertragssuche, Verhandlung, etc.
+                 managerial_inefficiency_factor: float = 0.05, # Interne Bürokratiekosten pro Mitarbeiter
+                 knightian_uncertainty: float = 0.5): # 0.0 (pures Risiko, kalkulierbar) bis 1.0 (totale Unsicherheit)
+        self.num_transactions = num_transactions
+        self.base_transaction_cost = base_transaction_cost
+        self.managerial_inefficiency_factor = managerial_inefficiency_factor
+        self.knightian_uncertainty = knightian_uncertainty
+
+    def calculate_organizational_boundaries(self) -> dict:
+        # Exogene Markttransaktionskosten steigen drastisch mit der Unsicherheit (schwer zu kontrahieren)
+        market_cost_per_tx = self.base_transaction_cost * (1.0 + self.knightian_uncertainty * 2.0)
+        total_market_costs = self.num_transactions * market_cost_per_tx
+        
+        # Interne Organisationskosten steigen nicht-linear mit der Firmengröße (Bürokratie, Fehler)
+        # Coases Antwort auf die Frage: Warum gibt es nicht nur eine einzige riesige Firma?
+        total_firm_costs = 0.0
+        for tx_idx in range(self.num_transactions):
+            # Jeder zusätzliche Mitarbeiter / jede interne Transaktion erhöht die Ineffizienz
+            total_firm_costs += self.base_transaction_cost * 0.4 + (tx_idx * self.managerial_inefficiency_factor * 5.0)
+            
+        # Optimaler Punkt, an dem die Grenzkosten der internen Organisation den Grenzkosten des Marktes entsprechen
+        optimal_internal_tx = 0
+        for tx_idx in range(self.num_transactions):
+            marginal_market = market_cost_per_tx
+            marginal_firm = self.base_transaction_cost * 0.4 + (tx_idx * self.managerial_inefficiency_factor * 5.0)
+            if marginal_firm <= marginal_market:
+                optimal_internal_tx += 1
+            else:
+                break
+                
+        return {
+            "Markttransaktionskosten pro Einheit": f"{market_cost_per_tx:.2f} €",
+            "Gesamtkosten reiner Marktbezug": f"{total_market_costs:.2f} €",
+            "Gesamtkosten reine interne Produktion": f"{total_firm_costs:.2f} €",
+            "Optimale Anzahl interner Transaktionen (Firma)": f"{optimal_internal_tx} von {self.num_transactions}",
+            "Anteil Outsourcing (Markt)": f"{self.num_transactions - optimal_internal_tx} von {self.num_transactions}",
+            "Coase-Paradoxon-Status": "Gleichgewicht gefunden" if 0 < optimal_internal_tx < self.num_transactions else "Extreme Markt- oder Planwirtschaft"
+        }
+
+
+class CoaseTheoremSimulation:
+    """
+    Simuliert das Problem der sozialen Kosten (Coase 1960). 
+    Eine Fabrik verschmutzt einen See. Es wird analysiert, ob Verhandlungen trotz Schadens
+    zu effizienten Ergebnissen führen, und wo das Theorem in der Praxis scheitert.
+    """
+    def __init__(self, 
+                 factory_profit: float = 1000.0,      # Gewinn der Fabrik durch Produktion
+                 cleanup_cost: float = 400.0,         # Filterkosten für die Fabrik
+                 lake_owner_damage: float = 600.0,    # Schaden des See-Besitzers durch Verschmutzung
+                 transaction_costs: float = 50.0,     # Verhandlungs-/Anwaltskosten
+                 strategic_holdout_factor: float = 0.0 # Wahrscheinlichkeit irrationaler/strategischer Blockaden
+                ):
+        self.factory_profit = factory_profit
+        self.cleanup_cost = cleanup_cost
+        self.lake_owner_damage = lake_owner_damage
+        self.transaction_costs = transaction_costs
+        self.strategic_holdout_factor = strategic_holdout_factor
+
+    def simulate_negotiation(self, initial_rights_to_factory: bool = True) -> dict:
+        """
+        Simuliert die Verhandlung unter verschiedenen Eigentumsallokationen.
+        """
+        negotiation_successful = False
+        actual_pollution_mitigated = False
+        compensation_paid = 0.0
+        
+        # Das ökonomisch effiziente Ergebnis: Die Vermeidung von Schaden kostet 400, 
+        # der Schaden beträgt 600. Es ist immer effizienter zu filtern!
+        efficient_outcome_achieved = False
+        
+        if initial_rights_to_factory:
+            # Szenario A: Die Fabrik darf verschmutzen. 
+            # Der See-Eigentümer muss die Fabrik bestechen, um den Filter einzubauen.
+            max_bribe_lake_owner_willing_to_pay = self.lake_owner_damage - self.transaction_costs
+            min_bribe_factory_willing_to_accept = self.cleanup_cost + self.transaction_costs
+            
+            if max_bribe_lake_owner_willing_to_pay > min_bribe_factory_willing_to_accept:
+                if self.strategic_holdout_factor < 0.5:
+                    negotiation_successful = True
+                    actual_pollution_mitigated = True
+                    # Der Preis pendelt sich in der Mitte ein
+                    compensation_paid = (max_bribe_lake_owner_willing_to_pay + min_bribe_factory_willing_to_accept) / 2.0
+                    efficient_outcome_achieved = True
+        else:
+            # Szenario B: Der See-Eigentümer hat das Recht auf sauberes Wasser.
+            # Die Fabrik muss entweder den Filter einbauen (400) oder den Eigentümer entschädigen (600).
+            # Da Filtern billiger ist, wird die Fabrik den Filter einbauen, ohne zu verhandeln.
+            negotiation_successful = True
+            actual_pollution_mitigated = True
+            compensation_paid = 0.0
+            efficient_outcome_achieved = True
+            
+        # Falls Transaktionskosten oder strategische Blockaden die Verhandlung zerstören
+        if self.transaction_costs >= (self.lake_owner_damage - self.cleanup_cost):
+            negotiation_successful = False
+            actual_pollution_mitigated = False if initial_rights_to_factory else True
+            efficient_outcome_achieved = False if initial_rights_to_factory else True
+            
+        return {
+            "Rechte liegen bei": "Fabrik" if initial_rights_to_factory else "See-Eigentümer",
+            "Effizienter Zustand erreicht?": "JA (Vermeidungskosten < Schaden)" if efficient_outcome_achieved else "NEIN (Marktversagen/Ineffizienz)",
+            "Verhandlung erfolgreich?": "JA" if negotiation_successful else "NEIN",
+            "Verschmutzung gefiltert?": "JA" if actual_pollution_mitigated else "NEIN (See ist verschmutzt)",
+            "Gezahlte Entschädigung / Bestechung": f"{compensation_paid:.2f} €",
+            "Transaktionskosten": f"{self.transaction_costs:.2f} €",
+            "Pigou-Alternative (Steuer)": "Erfordert Staat, verhindert aber das Verhandlungsproblem bei hohem Rauschen."
+        }
+
+# --- Simulation Ausführen ---
+print("=== SIMULATION 1: COASE (1937) GRENZEN DER FIRMA ===\n")
+firm_simulation = CoaseNatureOfFirmModel(num_transactions=50, base_transaction_cost=15.0, knightian_uncertainty=0.8)
+firm_res = firm_simulation.calculate_organizational_boundaries()
+for k, v in firm_res.items():
+    print(f"  {k:52}: {v}")
+
+print("\n" + "="*110 + "\n")
+
+print("=== SIMULATION 2: COASE (1960) SOZIALE KOSTEN & VERHANDLUNGS-COLLAPSE ===\n")
+
+# Fall 1: Idealer Coase-Markt (geringe Transaktionskosten)
+coase_ideal = CoaseTheoremSimulation(transaction_costs=20.0, strategic_holdout_factor=0.1)
+res_ideal = coase_ideal.simulate_negotiation(initial_rights_to_factory=True)
+
+# Fall 2: Realer Markt mit hohen Transaktionskosten (Vertragsverfassung, Gerichtsunsicherheit)
+coase_real = CoaseTheoremSimulation(transaction_costs=250.0, strategic_holdout_factor=0.8)
+res_real = coase_real.simulate_negotiation(initial_rights_to_factory=True)
+
+print("--- Fall A: Ideale Coase-Welt (Geringe Reibung) ---")
+for k, v in res_ideal.items():
+    print(f"  {k:45}: {v}")
+print("\n--- Fall B: Reale Welt (Hohe Transaktionskosten & Blockaden) ---")
+for k, v in res_real.items():
+    print(f"  {k:45}: {v}")
