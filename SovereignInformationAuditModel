@@ -1,0 +1,71 @@
+import pandas as pd
+import numpy as np
+
+class SovereignInformationAuditModel:
+    """
+    Modelliert den informationstheoretischen und rechtsphilosophischen Konflikt
+    zwischen proprietärer Plattformüberwachung und analoger Offline-Souveränität.
+    """
+    def __init__(self):
+        self.platform_name = "Apple Music / Platform"
+        self.p_field = (1 << 256) - (1 << 32) - 977
+
+    def get_asymmetric_fabrication_matrix(self) -> pd.DataFrame:
+        """
+        Strukturiert die Phasen der algorithmischen Tatsachen-Fabrikation
+        und der unzulässigen AGB-Kompetenzanmaßung.
+        """
+        data = [
+            {
+                "Systemphase": "1. Algorithmische Fehler-Injektion",
+                "Technischer_Prozess": "Fehlerhaftes IP-Geotargeting (z. B. Düsseldorf-Metadaten statt tatsächlichem Ort).",
+                "Rechtsphilosophischer_Befund": "Kategoriefehler: Ein rein statistisches Rauschen des Algorithmus wird unkorrigiert zur 'harten Tatsache' (Fact-Fabrication) im Datalake deklariert.",
+                "Souveränitäts-Erosion": "Minderung des Subjekts zum passiven Datenobjekt. Widerspruch wird mangels Transparenz verunmöglicht."
+            },
+            {
+                "Systemphase": "2. AGB-Scheinlegitimation (Putative Authority)",
+                "Technischer_Prozess": "Einholen einer pauschalen, unlesbaren Globaleinwilligung in abstrakten T&Cs.",
+                "Rechtsphilosophischer_Befund": "Vertragsrechtlicher Missbrauch: Die künstliche Generierung einer fiktiven Einverständnis-Befugnis ohne konkrete Zweckbestimmtheit oder echten Intent des Nutzers.",
+                "Souveränitäts-Erosion": "Aushöhlung des Prinzips der Gesetzmäßigkeit. Private Intermediäre etablieren quasi-hoheitliche Überwachungsrechte außerhalb verfassungsrechtlicher Kontrolle."
+            },
+            {
+                "Systemphase": "3. Psychologische Scheinerklärung (Tutelage)",
+                "Technischer_Prozess": "Nutzung pseudowissenschaftlicher Verhaltensmodelle zur Abmilderung von System-Friction (Kognitive Capture).",
+                "Rechtsphilosophischer_Befund": "Grobe Verletzung der Menschenwürde durch psychologische Bevormundung. Subjekte werden als mechanisch steuerbare Reaktionsvariablen behandelt.",
+                "Souveränitäts-Erosion": "Zerstörung der eigenverantwortlichen Willensbildung (Mündigkeit) unter dem Deckmantel paternalistischer Sorge."
+            }
+        ]
+        return pd.DataFrame(data)
+
+    def get_analog_refuge_entropy(self, offline_playback_count: int) -> dict:
+        """
+        Berechnet den informationstheoretischen Überwachungsgrad und die Kanalkapazität
+        der Plattform beim Übergang zum analogen CD-Rückzug (Dachboden-Szenario).
+        """
+        # Beim physischen Abspielen einer Offline-CD im geschlossenen Raum 
+        # fließen keinerlei Telemetriedaten an den Plattformbetreiber.
+        platform_received_bits = 0
+        platform_knowledge_entropy = 0.0
+        leakage_probability = 0.0
+
+        return {
+            "Medium": "Analoge Physische CD",
+            "Wiedergaben_Offline": offline_playback_count,
+            "An_Plattform_Uebertragene_Bits": platform_received_bits,
+            "Informationsgewinn_Plattform (Shannonsches I)": platform_knowledge_entropy,
+            "Sicherheits_Marge": "MAKELLOS (Vollständige informationelle Autarkie)",
+            "Wahrnehmbarkeit_fuer_Apple": "0.00% (Vollständiges Dunkelfeld)"
+        }
+
+# Audit-Modell instanziieren und simulieren
+s_audit = SovereignInformationAuditModel()
+df_asym = s_audit.get_asymmetric_fabrication_matrix()
+analog_res = s_audit.get_analog_refuge_entropy(offline_playback_count=100)
+
+print("=== I. MATRIX DER ALGORITHMISCHEN TATSACHEN-FABRIKATION ===")
+pd.set_option('display.max_colwidth', None)
+display(df_asym)
+
+print("\n=== II. INFORMATIONSTHEORETISCHE MESSUNG DES ANALOGEN RÜCKZUGS ===")
+for k, v in analog_res.items():
+    print(f"  {k:<50}: {v}")
