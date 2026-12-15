@@ -1,0 +1,58 @@
+class AIActC2PAModel:
+    """
+    Modelliert die regulatorischen und plattformbezogenen Konfliktlinien des C2PA-Einsatzes
+    unter besonderer Berücksichtigung des EU AI Act (Art. 50 Abs. 2 vs. Art. 50 Abs. 4).
+    """
+    def __init__(self,
+                 global_annual_revenue_usd: float = 307000000000.0, # Beispiel: Alphabet Jahresumsatz
+                 is_deepfake: bool = False,
+                 platform_extracts_metadata: bool = True):
+        self.global_annual_revenue_usd = global_annual_revenue_usd
+        self.is_deepfake = is_deepfake
+        self.platform_extracts_metadata = platform_extracts_metadata
+
+    def evaluate_ai_act_compliance(self) -> dict:
+        # 1. Anbieter-Ebene (Art. 50 Abs. 2 EU AI Act) - Gilt für Google, OpenAI, Adobe etc.
+        # Maximale Bußgelddrohung bei fehlender technischer Markierung künstlicher Medien seit August 2026
+        max_fine_percent_revenue = 0.03
+        fine_by_revenue = self.global_annual_revenue_usd * max_fine_percent_revenue
+        statutory_flat_fine = 15000000.0
+        effective_provider_risk = max(fine_by_revenue, statutory_flat_fine)
+        
+        # Das Einbetten der C2PA-Metadaten ist Googles ex-ante Selbstschutz-Schild
+        provider_motivation = f"Selbstschutz vor Bußgeld von {effective_provider_risk / 1e6:.1f} Mio. USD"
+
+        # 2. Nutzer-Ebene (Art. 50 Abs. 4 EU AI Act)
+        # Normale Grafiken oder harmlose Illustrationen sind für den Nutzer nicht kennzeichnungspflichtig.
+        if not self.is_deepfake:
+            user_legal_obligation = "KEINE KENNZEICHNUNGSPFLICHT (Privatnutzung oder offensichtliche Grafik)"
+            user_souverainty = 1.0
+        else:
+            user_legal_obligation = "Kennzeichnungspflichtig (Täuschend echter Deepfake)"
+            user_souverainty = 0.0
+
+        # 3. Plattform-Intermediär (z.B. LinkedIn - Freiwilliges Screening)
+        # LinkedIn liest den Metadaten-Stempel aus und pappt ungefragt das CR-Etikett drauf
+        if self.platform_extracts_metadata:
+            platform_branding_status = "CR-Badge wird ungefragt sichtbar aufgeklebt (Eingriff in Nutzer-Reputation)"
+            traditio_signal_loss = "Kollaps der stummen traditio - Datei fungiert als mitlaufender Kontroll-Container"
+        else:
+            platform_branding_status = "Neutral (Keine sichtbare Markierung)"
+            traditio_signal_loss = "Gewahrt (Keine unerwünschte Stigmatisierung)"
+
+        return {
+            "Anbieter-Bußgeldrisiko bei Verstößen (Art. 50 Abs. 2)": f"{effective_provider_risk / 1e6:.1f} MUSD",
+            "Google/Konzern-Motivation für C2PA-Injektion": provider_motivation,
+            "Gesetzliche Pflicht des Nutzers (Art. 50 Abs. 4)": user_legal_obligation,
+            "Nutzer-Souveränitätsfaktor (Grafik/Illustration)": f"{user_souverainty * 100:.1f}%",
+            "Plattform-Aktion (LinkedIn-Stall-Screening)": platform_branding_status,
+            "Erhalt der stummen Übertragbarkeit (traditio)": traditio_signal_loss,
+            "Rechtliche Bewertung des Plattform-Etiketts": "Rechtsgrundloses privates Sonderrecht (Maut-Verhalten)"
+        }
+
+# --- Ausführung der C2PA-AI-Act-Simulation ---
+print("=== LEGAL AUDIT: C2PA FINGERPRINTING & EU AI ACT COMPLIANCE ===\n")
+ai_act_model = AIActC2PAModel()
+audit_results = ai_act_model.evaluate_ai_act_compliance()
+for k, v in audit_results.items():
+    print(f"  {k:62}: {v}")
