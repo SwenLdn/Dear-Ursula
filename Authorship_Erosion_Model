@@ -1,0 +1,52 @@
+class StructuralAuthorshipErosionModel:
+    """
+    Modelliert den systematischen Verlust der menschlichen Autorschaft und
+    die Verschiebung der Definitionsmacht hin zum Infrastruktur-Anbieter.
+    """
+    def __init__(self,
+                 human_prompt_entropy: float = 0.85,  # Komplexität & Originalität des Gedankens (0-1)
+                 has_c2pa_google_signature: bool = True,
+                 platform_badge_active: bool = True):
+        self.human_prompt_entropy = human_prompt_entropy
+        self.has_c2pa_google_signature = has_c2pa_google_signature
+        self.platform_badge_active = platform_badge_active
+
+    def calculate_erosion(self) -> dict:
+        # 1. Ursprünglicher Urheber-Anteil (Geistige Schöpfungshöhe ex-ante)
+        original_authorship = self.human_prompt_entropy
+
+        # 2. Einfluss der Infrastruktur-Signatur (Google C2PA Core Generator Library)
+        if self.has_c2pa_google_signature:
+            metadata_dominance = 0.70  # Der technische Stempel dominiert die Dateistruktur
+            attributing_party = "Google LLC (Anmeldedaten für Inhalte)"
+        else:
+            metadata_dominance = 0.0
+            attributing_party = "Menschlicher Urheber"
+
+        # 3. Wahrnehmungsverschiebung durch Plattform-Badge (z.B. LinkedIn CR-Sticker)
+        if self.platform_badge_active:
+            perceived_human_share = original_authorship * (1.0 - metadata_dominance)
+            perceived_corporate_share = 1.0 - perceived_human_share
+            reversal_of_proof = "Aktiv (Nutzer muss beweisen, dass die Idee von ihm stammt, nicht von der KI)"
+        else:
+            perceived_human_share = original_authorship
+            perceived_corporate_share = 0.0
+            reversal_of_proof = "Inaktiv"
+
+        return {
+            "Schöpfungshöhe der menschlichen Idee": f"{original_authorship * 100:.1f}%",
+            "Primäre maschinenlesbare Signatur": attributing_party,
+            "Sichtbare Dominanz des Infrastruktur-Brands": f"{metadata_dominance * 100:.1f}%",
+            "Wahrgenommener Autorenschafts-Anteil (Mensch)": f"{perceived_human_share * 100:.1f}%",
+            "Wahrgenommener Autorenschafts-Anteil (Konzern)": f"{perceived_corporate_share * 100:.1f}%",
+            "Beweislastumkehr zu Lasten des Schöpfers": reversal_of_proof,
+            "Systemischer Status": "Strukturelle Enteignung (Die Signatur des Werkzeugs verdrängt den Denker)"
+        }
+
+# --- Simulation der Urheberrechts-Erosion ---
+erosion_model = StructuralAuthorshipErosionModel()
+erosion_results = erosion_model.calculate_erosion()
+
+print("=== CORE AUDIT: STRUCTURAL AUTHORSHIP EROSION SYSTEM ===\n")
+for k, v in erosion_results.items():
+    print(f"  {k:50}: {v}")
