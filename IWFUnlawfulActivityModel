@@ -1,0 +1,75 @@
+class IWFUnlawfulActivityModel:
+    """
+    Modelliert die straf- und verfassungsrechtliche Bewertung der proaktiven
+    Crawler-Aktivitaeten der Internet Watch Foundation (IWF) nach britischem und EU-Recht (Post-Brexit).
+    """
+    def __init__(self, 
+                 proactive_crawling_active: bool = True,
+                 has_statutory_powers: bool = False,       # IWF besitzt keine hoheitlichen PACE-Befugnisse
+                 country_of_origin_active: bool = False,   # Durch SI 2020/661 nach Brexit erloschen
+                 tca_compliance_required: bool = True):
+        self.proactive_crawling_active = proactive_crawling_active
+        self.has_statutory_powers = has_statutory_powers
+        self.country_of_origin_active = country_of_origin_active
+        self.tca_compliance_required = tca_compliance_required
+
+    def evaluate_criminal_liability(self) -> dict:
+        """
+        Prueft die objektive Strafbarkeit (Actus Reus) von automatisierten Downloads unzulaessigen Materials.
+        """
+        # Das Suchen, Herunterladen und Caching stellt objektiv den Tatbestand (making/possessing) dar
+        actus_reus_fulfilled = self.proactive_crawling_active
+        
+        # Ein oeffentliches Interesse oder eine gemeinnuetzige Absicht heilt den Tatbestand laut R v Bowden nicht
+        charity_intent_exempts = False
+        
+        # Existiert eine gesetzliche Rechtfertigung (z. B. Polizeibefugnis)?
+        justified_by_law = self.has_statutory_powers
+
+        liability_status = "STRIKTE STRAFBARKEIT (Unqualified Liability)"
+        if actus_reus_fulfilled and not justified_by_law:
+            liability_status = "KRIMINELLE HAFTUNG GEGEBEN (R v Bowden greift - Kein gesetzlicher Rechtfertigungsgrund)"
+        elif justified_by_law:
+            liability_status = "Gedeckt durch hoheitliche PACE-Befugnis"
+            
+        return {
+            "Objektiver Tatbestand (Actus Reus)": "JA (Durch automatisiertes Herunterladen & Speichern)" if actus_reus_fulfilled else "NEIN",
+            "Rechtfertigung durch gemeinnuetzigen Zweck": "NEIN (R v Bowden schliesst dies aus)",
+            "Hoheitliche Befugnisse vorhanden": "JA" if self.has_statutory_powers else "NEIN (Privater Akteur / Charity)",
+            "Rechtlicher Haftungsstatus": liability_status
+        }
+
+    def evaluate_brexit_and_tca_clash(self) -> dict:
+        """
+        Simuliert die Kollision der IWF-Praxis mit den Post-Brexit-Regularien.
+        """
+        # 1. Country of Origin Kollision
+        jurisdiction_scope = "Keine Jurisdiktionsmacht im EU-Raum (Drittstaaten-Status)" if not self.country_of_origin_active else "EU-Binnenmarkt-Kompetenz"
+        
+        # 2. Konflikt mit Reg. 22 SI 2002/2013 (Verbot allgemeiner Ueberwachungspflichten)
+        monitoring_obligation_violation = self.proactive_crawling_active # Proaktives Crawlen untergraebt das Verbot
+        
+        # 3. TCA Art. 202(4) Verstoesze
+        tca_breach = self.tca_compliance_required and self.proactive_crawling_active
+
+        return {
+            "EU-Binnenmarkt Herkunftslandprinzip (SI 2020/661)": "Abgeschafft (IWF agiert ohne EU-Ermaechtigung)",
+            "Jurisdiktionelle Reichweite fuer Notices": jurisdiction_scope,
+            "Verstosz gegen Verbot der Generalueberwachung (Reg. 22)": "JA (Systematisches, anlassloses Crawlen)" if monitoring_obligation_violation else "NEIN",
+            "Vaelkerrechtlicher Verstosz gegen EU-UK TCA (Art. 202)": "JA (Faktischer Filterzwang fuer Plattformen)" if tca_breach else "NEIN"
+        }
+
+# --- Ausfuehren der Rechtssimulation ---
+print("=== RECHTSSIMULATION: DIE DE FACTO STRAFBARKEIT & VERFASSUNGSKRISE DER IWF ===\n")
+
+iwf_model = IWFUnlawfulActivityModel()
+criminal_audit = iwf_model.evaluate_criminal_liability()
+brexit_audit = iwf_model.evaluate_brexit_and_tca_clash()
+
+print("--- I. Strafrechtliche Bewertung (Actus Reus vs. Statutory Powers) ---")
+for k, v in criminal_audit.items():
+    print(f"  {k:45}: {v}")
+
+print("\n--- II. Post-Brexit & Voelkerrechtliche Kollisionsmatrix (TCA & SI 2020/661) ---")
+for k, v in brexit_audit.items():
+    print(f"  {k:45}: {v}")
