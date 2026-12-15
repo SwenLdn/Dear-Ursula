@@ -1,0 +1,14 @@
+{
+  "sections": [
+    {
+      "id": 1,
+      "topic": "Algorithmic Data Distortion, Opacity, and Putative Legal Authority",
+      "content": "Once a week, I receive a breakdown from Apple Music showing the cities in which my music was streamed. Recently, Düsseldorf was listed, even though there was no one located in Düsseldorf. On the other hand, another city was missing. When you aren't Taylor Swift—which I am not—such errors stand out much more quickly. In the digital world, however, an algorithm turns errors into facts, and Apple, which operates the algorithm, fabricates legal competences out of them without me knowing what the algorithm does or why it does it, what Apple does with the data, whether it is even necessary to collect the data in this way rather than differently or not at all, or whether the listener even wants this. Nobody asked me, and nobody asked the listener. We cannot get out of this problem with current regulatory models because the knowledge and awareness of what is actually going on rests solely with Apple, and they influence market behavior in a way that is not recognizable. That must not be permitted under the rule of law, and simply saying, \"You, Apple, have to mention that in your terms and conditions,\" is no solution, because they certainly have some abstract notices and thus generate a putative legal authority that they ought not to possess."
+    },
+    {
+      "id": 2,
+      "topic": "Critique of Psychological Framing and Physical Media as True Freedom",
+      "content": "For a few years now, there has apparently been a trend back away from smartphones. Unscientific psychology immediately hijacked the topic, once again fantasizing explanatory models and pretending that anything psychologists have to say is somehow credible, correct, scientific, and compatible with the rule of law. It is always a patchwork of dogmatic nonsense. Psychology is a grave crime against all decency and morals and violates every fundamental principle for the protection of human dignity. Only one thing about this topic interests me: the ability to hide my consumption decisions from Apple. I found a stack of old CDs in the attic. I can listen to them once or a hundred times, and nobody has to know—not where I got them, not what I paid for them (if anything at all), and not what the experience was like; that will remain my secret forever. That is true freedom in the digital dystopia in which we live today."
+    }
+  ]
+}
