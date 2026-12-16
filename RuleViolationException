@@ -1,0 +1,112 @@
+import random
+from typing import List, Dict, Any
+
+class RuleViolationException(Exception):
+    """Wird ausgelöst, wenn ein Spieler gegen sein theoretisches Charakterblatt verstößt."""
+    pass
+
+class CharacterSheet:
+    """Definiert die formalen finanztheoretischen Einschränkungen eines Spielers."""
+    def __init__(self, name: str, risk_tolerance: float, max_leverage: float, allowed_protocols: List[str]):
+        self.name = name
+        self.risk_tolerance = risk_tolerance  # Max zulässige Volatilität pro Aktion
+        self.max_leverage = max_leverage      # Maximaler Hebelfaktor
+        self.allowed_protocols = allowed_protocols  # Erlaubte Rituale (z.B. FIFO, Post-Only)
+
+    def validate_action(self, leverage: float, protocol: str, risk_profile: float):
+        if leverage > self.max_leverage:
+            raise RuleViolationException(f"[Regelverstoß] Hebel {leverage} überschreitet maximalen Hebel {self.max_leverage}!")
+        if protocol not in self.allowed_protocols:
+            raise RuleViolationException(f"[Regelverstoß] Protokoll {protocol} entspricht nicht dem zugelassenen Regelwerk {self.allowed_protocols}!")
+        if risk_profile > self.risk_tolerance:
+            raise RuleViolationException(f"[Regelverstoß] Risiko-Index {risk_profile} ist zu hoch für {self.name}!")
+
+class MagicAmulet:
+    """Repräsentiert administrative Machtstrukturen (CEO/CFO)."""
+    def __init__(self, role_type: str, treasury_allowance: int):
+        self.role_type = role_type          # 'CEO' | 'CFO'
+        self.treasury_allowance = treasury_allowance
+        self.last_ritual_tick = -1
+
+    def perform_ritual(self, tick: int, compliance_check: bool) -> int:
+        if not compliance_check:
+            print(f"[Ritual-Fehler] Das administrative Ritual für {self.role_type} ist unvollständig! Keine Ressourcen-Freigabe.")
+            return 0
+        self.last_ritual_tick = tick
+        print(f"[Ritual-Erfolg] Das administrative Quartals-Ritual wurde vollzogen. Amulett {self.role_type} setzt {self.treasury_allowance} Einheiten frei!")
+        return self.treasury_allowance
+
+class CosplayGamemasterEngine:
+    """Der Gamemaster wirft kontinuierlich neue narrative Stories ein, die gelöst werden müssen."""
+    def __init__(self, player: CharacterSheet, amulet: MagicAmulet):
+        self.player = player
+        self.amulet = amulet
+        self.tick = 0
+        self.allocated_capital = 1000
+        self.score = 0
+        self.active = True
+
+    def handle_gamemaster_story(self, narrative_event: Dict[str, Any], action_leverage: float, action_protocol: str):
+        if not self.active:
+            print("Das Spiel ist bereits beendet.")
+            return
+
+        self.tick += 1
+        print(f"\n--- Tick {self.tick}: Gamemaster-Ereignis: {narrative_event['title']} ---")
+        print(f"Story: {narrative_event['description']}")
+
+        # Validierung des Charakterblatts (Cosplay-Constraint)
+        try:
+            self.player.validate_action(
+                leverage=action_leverage, 
+                protocol=action_protocol, 
+                risk_profile=narrative_event["risk_impact"]
+            )
+            print(f"[Erfolg] {self.player.name} agiert absolut regelkonform gemaess seines Charakterblatts.")
+        except RuleViolationException as e:
+            self.active = False
+            print(f"💀 Game Over! Der Gamemaster straft Sie ab: {e}")
+            return
+
+        # Ressourcen-Verwaltung über das magische Amulett
+        if self.tick % 2 == 0:
+            fresh_resources = self.amulet.perform_ritual(self.tick, compliance_check=True)
+            self.allocated_capital += fresh_resources
+
+        # Erfolgsauswertung
+        earned = int(100 * (1 / (1 + abs(action_leverage - 1.0))))
+        self.allocated_capital += earned
+        self.score += earned
+        print(f"Aktuelles Kapital: {self.allocated_capital} | Score: {self.score}")
+
+# --- Kosmischer Rollenspiel-Durchlauf ---
+player_sheet = CharacterSheet(
+    name="Sovereign_Trader_0x1",
+    risk_tolerance=0.75,
+    max_leverage=5.0,
+    allowed_protocols=["FIFO", "POST_ONLY"]
+)
+
+amulet_cfo = MagicAmulet(role_type="CFO", treasury_allowance=500)
+
+gm = CosplayGamemasterEngine(player=player_sheet, amulet=amulet_cfo)
+
+# Simuliere die vom Spielleiter erfundenen Wendungen
+stories = [
+    {
+        "title": "Liquiditäts-Tsunami im Puffer",
+        "description": "Ein asiatischer Arbitrage-Clan flutet die Spur 2 mit aggressivem Ask-Spam.",
+        "risk_impact": 0.3
+    },
+    {
+        "title": "Der Whistleblower des Königs",
+        "description": "Eine behördliche Prüfung des Registrierung-Protokolls steht an. Es herrscht Unruhe.",
+        "risk_impact": 0.9  # Zu hohes Risiko!
+    }
+]
+
+# Runde 1: Der Spieler reagiert konservativ mit Hebel 2.0
+gm.handle_gamemaster_story(stories[0], action_leverage=2.0, action_protocol="FIFO")
+
+# Runde 2: Der Spieler versucht eine unzulässige Aktion unter extremem Risiko
+gm.handle_gamemaster_story(stories[1], action_leverage=6.0, action_protocol="DARK_POOL")
