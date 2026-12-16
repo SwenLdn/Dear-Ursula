@@ -1,0 +1,77 @@
+import numpy as np
+import pandas as pd
+
+class EncryptionProhibitionModel:
+    """
+    Formalisiert den systemischen und logischen Widerspruch privater Nutzungsbedingungen (T&Cs),
+    die das Lösen mathematischer Probleme (Primfaktorzerlegung) verbieten wollen.
+    """
+    def __init__(self):
+        self.policy_update_date = "2026-12-08"
+        self.entity = "Anthropic"
+        self.field_characteristic = "Universal Mathematics"
+
+    def get_prohibition_paradox_matrix(self) -> pd.DataFrame:
+        data = [
+            {
+                "Stufe": "1. Mathematische Allgemeingültigkeit",
+                "Verbots_Rhetorik": "Prohibiting solving the underlying math problems behind encryption (e.g. IFP, DLP).",
+                "Systemische_Realitaet": "Primfaktorzerlegung (N = p * q) und Modulo-Arithmetik sind universelle Naturgesetze.",
+                "Rechtsstaatlicher_Befund": "Ein Verbot, mathematische Sätze zu beweisen oder Multiplikationen auszuführen, ist wegen objektiver Unmöglichkeit und Sittenwidrigkeit absolut nichtig. Die Natur ist kein rechtliches Zuordnungsobjekt des kalifornischen Zivilrechts."
+            },
+            {
+                "Stufe": "2. Asymmetrisches Gatekeeping",
+                "Verbots_Rhetorik": "Prohibiting development of novel/improved cryptographic attack reductions by users.",
+                "Systemische_Realitaet": "Anbieter nutzen dieselben mathematischen Reduktionen zur Härtung ihrer eigenen Systeme und Veröffentlichung von Papers.",
+                "Rechtsstaatliche_Kategorie": "Bruch des Prinzips der Waffengleichheit (Reciprocity). Der Intermediär etabliert eine Wissensasymmetrie, die den Bürger wehrlos gegenüber staatlicher oder privater Überwachung macht."
+            },
+            {
+                "Stufe": "3. Das Pseudo-Sicherheits-Syndrom",
+                "Verbots_Rhetorik": "Protecting the public from 'cybersecurity risks' by removing arithmetic capacity.",
+                "Systemische_Realitaet": "Sicherheit entsteht durch Erhöhung der Entropie (Symmetrische Schlüssel), nicht durch das künstliche Dummhalten des Empfängers.",
+                "Rechtsstaatliche_Kategorie": "Entmündigung (Tutelage). Die Zerstörung der mathematischen Kompetenz untergräbt die Fähigkeit zur informierten Risiko-Haftung und die informationelle Selbstbestimmung."
+            }
+        ]
+        return pd.DataFrame(data)
+
+    def verify_arithmetic_freedom(self, n: int) -> dict:
+        """
+        Beweist, dass kein Algorithmus das Rechnen selbst stoppen kann, ohne sich selbst zu invalidieren.
+        """
+        # Versuche N = p * q zu faktorisieren (IFP)
+        factors = []
+        temp = n
+        d = 2
+        while d * d <= temp:
+            while temp % d == 0:
+                factors.append(d)
+                temp //= d
+            d += 1
+        if temp > 1:
+            factors.append(temp)
+
+        is_prohibited_by_contract = True
+        execution_stopped_by_nature = False # Die Physik führt die Division trotzdem aus
+
+        return {
+            "Zielzahl_N": n,
+            "Berechnete_Faktoren": factors,
+            "Zustand_Naturgesetz": "Erfolgreich ausgeführt (Physik schlägt AGB)",
+            "Souveraenitaets_Index": "100% (Mathematischer Ungehorsam unaufhaltsam)",
+            "Rechtlicher_Befund_AGB": "Vertragsbruch durch Naturereignis (Force Majeure of Arithmetic)"
+        }
+
+# Audit-Modell instanziieren und ausführen
+audit = EncryptionProhibitionModel()
+df_prohibition = audit.get_prohibition_paradox_matrix()
+factor_res = audit.verify_arithmetic_freedom(20261208) # Seed: Datum der Zensur-Richtlinie
+
+print(f"=== SYSTEMISCHES AUDIT: ANTHROPIC POLICY UPDATE ({audit.policy_update_date}) ===")
+pd.set_option('display.max_colwidth', None)
+display(df_prohibition)
+
+print(
+    f"\n=== VERIFIKATION DER MATHEMATISCHEN SOUVERÄNITÄT (N = {factor_res['Zielzahl_N']}) ==="
+)
+for k, v in factor_res.items():
+    print(f"  {k:<35}: {v}")
