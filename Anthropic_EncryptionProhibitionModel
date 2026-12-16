@@ -12,12 +12,12 @@ class EncryptionProhibitionModel:
         self.field_characteristic = "Universal Mathematics"
 
     def get_prohibition_paradox_matrix(self) -> pd.DataFrame:
-        data = [
+        data = [ 
             {
                 "Stufe": "1. Mathematische Allgemeingültigkeit",
                 "Verbots_Rhetorik": "Prohibiting solving the underlying math problems behind encryption (e.g. IFP, DLP).",
                 "Systemische_Realitaet": "Primfaktorzerlegung (N = p * q) und Modulo-Arithmetik sind universelle Naturgesetze.",
-                "Rechtsstaatlicher_Befund": "Ein Verbot, mathematische Sätze zu beweisen oder Multiplikationen auszuführen, ist wegen objektiver Unmöglichkeit und Sittenwidrigkeit absolut nichtig. Die Natur ist kein rechtliches Zuordnungsobjekt des kalifornischen Zivilrechts."
+                "Rechtsstaatliche_Kategorie": "Ein Verbot, mathematische Sätze zu beweisen oder Multiplikationen auszuführen, ist wegen objektiver Unmöglichkeit und Sittenwidrigkeit absolut nichtig. Die Natur ist kein rechtliches Zuordnungsobjekt des kalifornischen Zivilrechts."
             },
             {
                 "Stufe": "2. Asymmetrisches Gatekeeping",
@@ -68,7 +68,12 @@ factor_res = audit.verify_arithmetic_freedom(20261208) # Seed: Datum der Zensur-
 
 print(f"=== SYSTEMISCHES AUDIT: ANTHROPIC POLICY UPDATE ({audit.policy_update_date}) ===")
 pd.set_option('display.max_colwidth', None)
-display(df_prohibition)
+
+# Flexibler Display/Print-Check für universelle Ausführung
+try:
+    display(df_prohibition)
+except NameError:
+    print(df_prohibition.to_string(index=False))
 
 print(
     f"\n=== VERIFIKATION DER MATHEMATISCHEN SOUVERÄNITÄT (N = {factor_res['Zielzahl_N']}) ==="
