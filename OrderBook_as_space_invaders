@@ -1,0 +1,187 @@
+import pandas as pd
+import numpy as np
+from dataclasses import dataclass
+from typing import List, Dict, Tuple, Optional
+
+@dataclass
+class DiscreteState:
+    entity_id: int
+    polarity: str           # 'ASK' (Alien) oder 'BID' (Defender)
+    price_row: float        # Diskretisierter Preislevel (p_i)
+    lane_col: int           # Diskrete Bahn / Spalte (x_j)
+    q_vis: int              # Sichtbare Schild-HP (Volumen-Peak)
+    q_hid: int              # Latente Reserve (Iceberg-Volumen)
+    tau: int                # Monotoner Zeitstempel (Zeitprioritaet)
+    phi_role: str           # 'ESCORT' | 'STANDARD' | 'CORE'
+    trigger_price: Optional[float] = None
+    status: str = "ACTIVE"  # 'ACTIVE' | 'DORMANT' | 'DESTROYED'
+
+class IsomorphicMicrostructureEngine:
+    """
+    Formale Implementierung der mathematischen Isomorphie-Spezifikation.
+    Verbindet ein diskretes Gitter mit lexikografischer Priorisierung (Preisprioritaet,
+    Formationsschutz, FIFO) und dynamischer Grenzpreisbildung (Free-Boundary-Problem).
+    """
+    def __init__(self, tick_size: float = 0.5):
+        self.tick_size = tick_size
+        self.system_time = 0
+        self.entities: Dict[int, DiscreteState] = {}
+        # Dynamische Randvariablen des Systems
+        self.best_bid: Optional[float] = None
+        self.best_ask: Optional[float] = None
+        
+    def register_entity(self, state: DiscreteState) -> int:
+        self.system_time += 1
+        state.tau = self.system_time
+        # Quantisierung des Preises (p_i = i * Delta_p)
+        state.price_row = round(round(state.price_row / self.tick_size) * self.tick_size, 6)
+        self.entities[state.entity_id] = state
+        self._update_market_boundaries()
+        return state.entity_id
+
+    def _get_sorted_active_asks(self) -> List[DiscreteState]:
+        """
+        Spezifiziert die Relation \prec fuer ASK-Zustandsvektoren:
+        1. Spatial Proximity (Niedrigerer Preis zuerst)
+        2. Structural Coupling (ESCORT vor STANDARD vor CORE)
+        3. Temporal Priority (Niedrigere Ankunftszeit/tau zuerst)
+        """
+        active_asks = [e for e in self.entities.values() if e.polarity == "ASK" and e.status == "ACTIVE"]
+        
+        role_weight = {"ESCORT": 0, "STANDARD": 1, "CORE": 2}
+        
+        # Lexikografische Sortierung gemaess der mathematischen Definition
+        active_asks.sort(key=lambda x: (
+            x.price_row, 
+            role_weight.get(x.phi_role, 1), 
+            x.tau
+        ))
+        return active_asks
+
+    def _update_market_boundaries(self) -> None:
+        """
+        Berechnet das freie Randwertproblem (Free-Boundary Problem):
+        Die Grenzwerte best_bid und best_ask spannen die dynamische Spanne (Spread) auf.
+        """
+        active_asks = [e.price_row for e in self.entities.values() if e.polarity == "ASK" and e.status == "ACTIVE"]
+        active_bids = [e.price_row for e in self.entities.values() if e.polarity == "BID" and e.status == "ACTIVE"]
+        
+        self.best_ask = min(active_asks) if active_asks else None
+        self.best_bid = max(active_bids) if active_bids else None
+
+    def trigger_checks(self) -> None:
+        """
+        Prueft die Stop-Schwellenwerte (Dormant -> Active transition) 
+        sobald das freie Randwert-Preisfeld die Schwelle schneidet.
+        """
+        if self.best_ask is None: 
+            return
+            
+        for entity in self.entities.values():
+            if entity.status == "DORMANT" and entity.trigger_price is not None:
+                # Stop-ASK wird getriggert, wenn das System-Preisfeld hoch genug steigt
+                if entity.polarity == "ASK" and self.best_ask >= entity.trigger_price:
+                    entity.status = "ACTIVE"
+                    self.system_time += 1
+                    entity.tau = self.system_time # Neuer Aktivierungs-Zeitstempel
+
+    def absorb_impulse(self, sweep_lanes: List[int], p_max: float, impulse_power: int) -> List[Dict]:
+        """
+        Simuliert die Absorption eines aufwaerts gerichteten Stoerimpulses (Aggressive Buy Order).
+        """
+        remaining_impulse = impulse_power
+        hit_log = []
+
+        while remaining_impulse > 0:
+            # 1. Sortierung anhand der exakten Relationen
+            candidates = self._get_sorted_active_asks()
+            # Filtern nach geometrischen Bahnen (Lanes) und maximaler Reichweite (Limit-Preis)
+            targets = [
+                c for c in candidates 
+                if c.lane_col in sweep_lanes and c.price_row <= p_max
+            ]
+
+            if not targets:
+                break  # Keine passenden Targets mehr im Reichweitenkorridor
+
+            target = targets[0]
+            damage = min(remaining_impulse, target.q_vis)
+            
+            target.q_vis -= damage
+            remaining_impulse -= damage
+            
+            hit_event = {
+                "Entity-ID": target.entity_id,
+                "Treffer-Ebene (Price)": target.price_row,
+                "Absorbierter Impuls": damage,
+                "Status": target.status
+            }
+
+            # Zustandsuebergang der latenten Reserven (Iceberg-Replenishment)
+            if target.q_vis == 0:
+                if target.q_hid > 0:
+                    # Wiederauffuellung aus latenter Reserve
+                    replenish = min(target.q_hid, 20) # 20 ist der modellierte Peak
+                    target.q_vis = replenish
+                    target.q_hid -= replenish
+                    
+                    # Zeit-Prioritaets-Reset: Der Zeitstempel tau wird auf das aktuelle Systemtick zurueckgesetzt
+                    self.system_time += 1
+                    target.tau = self.system_time
+                    hit_event["Status"] = f"REPLENISHED (tau reset to {target.tau})"
+                else:
+                    target.status = "DESTROYED"
+                    hit_event["Status"] = "DESTROYED"
+            
+            hit_log.append(hit_event)
+            
+            # Dynamische Neuberechnung der Systemgrenzen
+            self._update_market_boundaries()
+            # Pruefe, ob dadurch neue Entities aus dem Schlafmodus getriggert werden
+            self.trigger_checks()
+            
+        return hit_log
+
+    def get_state_dataframe(self) -> pd.DataFrame:
+        """Konvertiert den aktuellen Systemzustand zur auditierbaren Visualisierung in ein DataFrame."""
+        data = []
+        for e in self.entities.values():
+            data.append({
+                "ID": e.entity_id,
+                "Polaritaet": e.polarity,
+                "Preis-Gitter (p_i)": e.price_row,
+                "Spur (x_j)": e.lane_col,
+                "Schild-HP (Sichtbar)": e.q_vis,
+                "Reserve (Verdeckt)": e.q_hid,
+                "Zeitstempel (tau)": e.tau,
+                "Formation": e.phi_role,
+                "Status": e.status
+            })
+        return pd.DataFrame(data)
+
+# --- Mathematischer Verifikationslauf ---
+engine = IsomorphicMicrostructureEngine(tick_size=0.5)
+
+# 1. Erstelle eine komplexe geometrische Formation (Wedge mit Escort-Schutz an p=100.0)
+engine.register_entity(DiscreteState(1, "ASK", 100.0, lane_col=2, q_vis=10, q_hid=0, tau=0, phi_role="ESCORT"))
+engine.register_entity(DiscreteState(2, "ASK", 100.0, lane_col=2, q_vis=20, q_hid=0, tau=0, phi_role="CORE"))
+
+# 2. Erstelle ein Iceberg-Element (Latente Reserven an p=100.5)
+engine.register_entity(DiscreteState(3, "ASK", 100.5, lane_col=2, q_vis=15, q_hid=30, tau=0, phi_role="STANDARD"))
+
+# 3. Erstelle eine schlummernde Stop-Entity (Dormant Ambush an p=101.0, getriggert durch Durchbrechen der 100.5-Schranke)
+engine.register_entity(DiscreteState(4, "ASK", 101.0, lane_col=2, q_vis=15, q_hid=0, tau=0, phi_role="STANDARD", trigger_price=100.5, status="DORMANT"))
+
+print("=== INITIALLAGE DES GITTERS ===")
+display(engine.get_state_dataframe())
+
+# 4. Sende Impulssalve (Kauf-Sweep auf Spur 2, max_price=101.0, Impuls-Wucht=55)
+print("\n--- Impuls-Einschlag (Wucht = 55, Spur = 2) wird absorbiert... ---")
+logs = engine.absorb_impulse(sweep_lanes=[2], p_max=101.0, impulse_power=55)
+
+# Ergebnisauswertung des Phasenuebergangs
+print("\n=== PROTOKOLLIERTE DISKRETE COLLISION-EVENTS ===")
+display(pd.DataFrame(logs))
+
+print("\n=== NEUE GITTER-STRUKTUR NACH ABSORPTION ===")
+display(engine.get_state_dataframe())
