@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLOB // ARCADE MICROSTRUCTURE ENGINE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0B0E14',
+            panel: '#111622',
+            panelBorder: '#1E2638',
+            cyanPulse: '#00F0FF',
+            crimsonAsk: '#FF3366',
+            emeraldBar: '#00FF88',
+            amberWarn: '#FFB800',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background-color: #0B0E14;
+      color: #E2E8F0;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Custom Scrollbars for Terminal Precision */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0B0E14; }
+    ::-webkit-scrollbar-thumb { background: #1E2638; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #2E3A54; }
+
+    /* Subtle CRT / HUD Grid Glow */
+    .hud-glow-cyan { box-shadow: 0 0 12px rgba(0, 240, 255, 0.25); }
+    .hud-glow-emerald { box-shadow: 0 0 12px rgba(0, 255, 136, 0.25); }
+    .hud-glow-crimson { box-shadow: 0 0 12px rgba(255, 51, 102, 0.25); }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    .live-dot { animation: pulseDot 1.6s infinite; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-obsidian text-slate-200 selection:bg-cyanPulse selection:text-obsidian">
+
+  <!-- TOP HEADER & MICROSTRUCTURE ISOMORPHISM BAR -->
+  <header class="border-b border-panelBorder bg-panel/90 backdrop-blur px-4 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
+    <div class="flex items-center gap-3">
+      <div class="w-2.5 h-2.5 rounded-full bg-emeraldBar live-dot hud-glow-emerald"></div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="font-mono text-sm sm:text-base font-bold tracking-wider text-white">
+            CLOB <span class="text-cyanPulse">//</span> ARCADE MICROSTRUCTURE ENGINE
+          </h1>
+          <span class="hidden sm:inline-block font-mono text-[10px] px-2 py-0.5 rounded bg-cyanPulse/10 text-cyanPulse border border-cyanPulse/30">
+            ISOMORPHIC STATE v2.4
+          </span>
+        </div>
+        <p class="text-[11px] text-slate-400">
+          Echtzeit-Synchronisation: 16-Bit Shoot-’em-up Mechanik ↔ Diskretes Limit Order Book (CLOB)
+        </p>
+      </div>
+    </div>
+
+    <!-- Live Market Metrics Strip -->
+    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 font-mono text-xs">
+      <div class="bg-obsidian/90 border border-panelBorder rounded-lg px-2.5 py-1">
+        <div class="text-[10px] text-slate-400">PREIS-STANGE (LAST)</div>
+        <div id="metric-price-bar" class="text-emeraldBar font-bold text-sm">100.50</div>
+      </div>
+      <div class="bg-obsidian/90 border border-panelBorder rounded-lg px-2.5 py-1">
+        <div class="text-[10px] text-slate-400">BEST ASK (FRONT)</div>
+        <div id="metric-best-ask" class="text-crimsonAsk font-bold text-sm">101.00</div>
+      </div>
+      <div class="bg-obsidian/90 border border-panelBorder rounded-lg px-2.5 py-1">
+        <div class="text-[10px] text-slate-400">BEST BID (SUPPORT)</div>
+        <div id="metric-best-bid" class="text-cyanPulse font-bold text-sm">100.00</div>
+      </div>
+      <div class="bg-obsidian/90 border border-panelBorder rounded-lg px-2.5 py-1">
+        <div class="text-[10px] text-slate-400">SPREAD / TICKS</div>
+        <div id="metric-spread" class="text-slate-200 font-bold text-sm">1.00 (2)</div>
+      </div>
+      <div class="col-span-2 sm:col-span-1 bg-obsidian/90 border border-panelBorder rounded-lg px-2.5 py-1">
+        <div class="text-[10px] text-slate-400">GEHANDELTE LOTS</div>
+        <div id="metric-volume" class="text-amberWarn font-bold text-sm">0</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- INTERACTIVE CONCEPT MAPPING RIBBON -->
+  <div class="bg-obsidian border-b border-panelBorder px-4 py-2">
+    <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
+      <span class="text-slate-400 mr-1 uppercase tracking-wider text-[10px]">Struktur-Mapping:</span>
+      <button data-map="fifo" class="map-pill px-2.5 py-1 rounded-md bg-panel border border-panelBorder hover:border-cyanPulse/60 text-slate-300 transition">
+        [1] Spalten L→R = <span class="text-cyanPulse">FIFO-Zeitpriorität</span>
+      </button>
+      <button data-map="shield" class="map-pill px-2.5 py-1 rounded-md bg-panel border border-panelBorder hover:border-crimsonAsk/60 text-slate-300 transition">
+        [2] Schild-HP = <span class="text-crimsonAsk">Order-Volumen (Lots)</span>
+      </button>
+      <button data-map="iceberg" class="map-pill px-2.5 py-1 rounded-md bg-panel border border-panelBorder hover:border-amberWarn/60 text-slate-300 transition">
+        [3] Schild-Reload = <span class="text-amberWarn">Iceberg-Reserve + Reset</span>
+      </button>
+      <button data-map="formation" class="map-pill px-2.5 py-1 rounded-md bg-panel border border-panelBorder hover:border-purple-400/60 text-slate-300 transition">
+        [4] Eskorte/Kern = <span class="text-purple-400">Bedingte Ausführungsfolge</span>
+      </button>
+      <button data-map="bar" class="map-pill px-2.5 py-1 rounded-md bg-panel border border-panelBorder hover:border-emeraldBar/60 text-slate-300 transition">
+        [5] Laser-Stange = <span class="text-emeraldBar">Diskrete Preisbildung</span>
+      </button>
+    </div>
+    <div id="mapping-explanation" class="mt-1.5 text-xs text-slate-300 bg-panel/70 border border-panelBorder/80 rounded-md px-3 py-1.5 font-mono">
+      <span class="text-cyanPulse font-semibold">SYSTEM BEREIT:</span> Bewege das Käufer-Schiff (<span class="text-white">← / →</span> oder <span class="text-white">A / D</span>) und feuere (<span class="text-white">LEERTASTE</span> oder Button), um gegnerische Ask-Formationen abzutragen und die Preis-Stange nach oben zu verschieben.
+    </div>
+  </div>
+
+  <!-- MAIN SPLIT-SCREEN WORKSPACE -->
+  <main class="flex-1 grid grid-cols-1 xl:grid-cols-12 gap-3 p-3">
+
+    <!-- LEFT PANEL: ARCADE MARKET ARENA (6 COLS ON XL) -->
+    <section class="xl:col-span-6 flex flex-col bg-panel border border-panelBorder rounded-xl overflow-hidden">
+      <!-- Panel Top Bar -->
+      <div class="px-3.5 py-2 border-b border-panelBorder flex flex-wrap items-center justify-between gap-2 bg-obsidian/40">
+        <div class="flex items-center gap-2">
+          <span class="font-mono text-xs font-bold text-cyanPulse tracking-wider">01 // ARCADE MARKET ARENA</span>
+          <span class="font-mono text-[10px] text-slate-400">(16-BIT SHOOT-'EM-UP ENGINE)</span>
+        </div>
+        <div class="flex items-center gap-2 font-mono text-[10px]">
+          <span class="flex items-center gap-1 text-crimsonAsk"><span class="w-2 h-2 rounded-sm bg-crimsonAsk inline-block"></span>ASK-INVADER</span>
+          <span class="flex items-center gap-1 text-amberWarn"><span class="w-2 h-2 rounded-full border border-amberWarn inline-block"></span>ICEBERG</span>
+          <span class="flex items-center gap-1 text-slate-400"><span class="w-2 h-2 rounded-sm border border-dashed border-slate-400 inline-block"></span>STOP-DORMANT</span>
+        </div>
+      </div>
+
+      <!-- Canvas Container -->
+      <div class="relative flex-1 min-h-[420px] sm:min-h-[480px] bg-obsidian">
+        <canvas id="arcadeCanvas"></canvas>
+
+        <!-- Floating Notification Toast inside Canvas -->
+        <div id="canvasToast" class="pointer-events-none absolute top-3 right-3 font-mono text-[11px] px-2.5 py-1 rounded bg-obsidian/90 border border-emeraldBar/50 text-emeraldBar opacity-0 transition-opacity duration-300">
+          STOP-LIMIT TRIGGER AKTIVIERT!
+        </div>
+      </div>
+
+      <!-- Tactical Ship Power-Up & Market Action Controls -->
+      <div class="p-3 border-t border-panelBorder bg-obsidian/60 space-y-2.5">
+        <!-- Power-Up Selectors -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 font-mono text-xs">
+          <!-- Weapon Width (Sweep Lanes) -->
+          <div class="bg-panel border border-panelBorder rounded-lg p-2">
+            <div class="text-[10px] text-slate-400 mb-1 flex justify-between">
+              <span>BREITE (SWEEP LANES)</span>
+              <span id="lbl-width" class="text-cyanPulse font-bold">1 LANE</span>
+            </div>
+            <div class="grid grid-cols-3 gap-1">
+              <button onclick="setWeaponWidth(1)" id="btn-w-1" class="w-btn py-1 rounded bg-cyanPulse text-obsidian font-bold text-[11px]">1x</button>
+              <button onclick="setWeaponWidth(2)" id="btn-w-2" class="w-btn py-1 rounded bg-obsidian text-slate-300 hover:bg-slate-800 text-[11px]">2x</button>
+              <button onclick="setWeaponWidth(3)" id="btn-w-3" class="w-btn py-1 rounded bg-obsidian text-slate-300 hover:bg-slate-800 text-[11px]">3x</button>
+            </div>
+          </div>
+
+          <!-- Fire Power (Lot Size) -->
+          <div class="bg-panel border border-panelBorder rounded-lg p-2">
+            <div class="text-[10px] text-slate-400 mb-1 flex justify-between">
+              <span>FEUERKRAFT (LOTS/IMPULS)</span>
+              <span id="lbl-power" class="text-cyanPulse font-bold">15 LOTS</span>
+            </div>
+            <div class="grid grid-cols-3 gap-1">
+              <button onclick="setFirePower(15)" id="btn-p-15" class="p-btn py-1 rounded bg-cyanPulse text-obsidian font-bold text-[11px]">15</button>
+              <button onclick="setFirePower(30)" id="btn-p-30" class="p-btn py-1 rounded bg-obsidian text-slate-300 hover:bg-slate-800 text-[11px]">30</button>
+              <button onclick="setFirePower(50)" id="btn-p-50" class="p-btn py-1 rounded bg-obsidian text-slate-300 hover:bg-slate-800 text-[11px]">50</button>
+            </div>
+          </div>
+
+          <!-- Max Reach (Limit Price Ceiling) -->
+          <div class="bg-panel border border-panelBorder rounded-lg p-2">
+            <div class="text-[10px] text-slate-400 mb-1 flex justify-between">
+              <span>LIMIT-REICHWEITE (MAX $)</span>
+              <span id="lbl-reach" class="text-emeraldBar font-bold">103.50</span>
+            </div>
+            <div class="flex items-center gap-1.5 mt-1">
+              <button onclick="adjustMaxReach(-0.5)" class="px-2 py-0.5 rounded bg-obsidian border border-panelBorder hover:border-slate-500 text-slate-200 font-bold">-</button>
+              <div class="flex-1 text-center text-[11px] text-slate-300">TICK ±0.50</div>
+              <button onclick="adjustMaxReach(0.5)" class="px-2 py-0.5 rounded bg-obsidian border border-panelBorder hover:border-slate-500 text-slate-200 font-bold">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Action Buttons (Touch & Desktop friendly) -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 font-mono text-xs">
+          <button onclick="moveShip(-1)" class="p-2.5 rounded-lg bg-panel border border-panelBorder hover:border-cyanPulse text-slate-200 active:scale-95 transition flex items-center justify-center gap-1">
+            <span>◀</span> <span class="hidden sm:inline">LINKS</span>
+          </button>
+          <button onclick="moveShip(1)" class="p-2.5 rounded-lg bg-panel border border-panelBorder hover:border-cyanPulse text-slate-200 active:scale-95 transition flex items-center justify-center gap-1">
+            <span class="hidden sm:inline">RECHTS</span> <span>▶</span>
+          </button>
+          <button onclick="firePlayerSalvo()" class="col-span-2 sm:col-span-1 p-2.5 rounded-lg bg-cyanPulse text-obsidian font-bold hover:brightness-110 active:scale-95 transition hud-glow-cyan">
+            ⚡ FEUER-SALVE
+          </button>
+          <button onclick="spawnReinforcementWave()" class="p-2.5 rounded-lg bg-crimsonAsk/15 border border-crimsonAsk/50 text-crimsonAsk hover:bg-crimsonAsk/25 active:scale-95 transition">
+            + ASK-WELLE
+          </button>
+          <button onclick="resetSimulation()" class="p-2.5 rounded-lg bg-panel border border-panelBorder hover:border-slate-400 text-slate-300 active:scale-95 transition">
+            ↺ RESET
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL: SYNCHRONIZED CLOB & DATAFRAME STATE (6 COLS ON XL) -->
+    <section class="xl:col-span-6 flex flex-col gap-3">
+
+      <!-- TOP RIGHT: REAL-TIME LIMIT ORDER BOOK LADDER -->
+      <div class="bg-panel border border-panelBorder rounded-xl overflow-hidden flex flex-col">
+        <div class="px-3.5 py-2 border-b border-panelBorder flex items-center justify-between bg-obsidian/40">
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-xs font-bold text-emeraldBar tracking-wider">02 // CENTRAL LIMIT ORDER BOOK (CLOB)</span>
+          </div>
+          <span class="font-mono text-[10px] text-slate-400">AGGREGIERTE MARKTTIEFE PRO TICK</span>
+        </div>
+
+        <div class="p-3 overflow-x-auto">
+          <div class="grid grid-cols-12 font-mono text-[10px] text-slate-400 pb-1.5 border-b border-panelBorder">
+            <div class="col-span-2">SEITE</div>
+            <div class="col-span-2 text-right">PREIS ($)</div>
+            <div class="col-span-2 text-right">SICHTBAR</div>
+            <div class="col-span-2 text-right">VERDECKT</div>
+            <div class="col-span-4 pl-3">LIQUIDITÄTS-TIEFE (FIFO QUEUE)</div>
+          </div>
+          <div id="clob-ladder-body" class="divide-y divide-panelBorder/50 font-mono text-xs max-h-[235px] overflow-y-auto">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM RIGHT: LIVE PYTHON DATAFRAME INSPECTOR (OrderBookArcadeFrame) -->
+      <div class="flex-1 bg-panel border border-panelBorder rounded-xl overflow-hidden flex flex-col">
+        <div class="px-3.5 py-2 border-b border-panelBorder flex flex-wrap items-center justify-between gap-2 bg-obsidian/40">
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-xs font-bold text-amberWarn tracking-wider">03 // DATAFRAME STATE: OrderBookArcadeFrame</span>
+          </div>
+          <div class="flex items-center gap-2 font-mono text-[10px]">
+            <label class="flex items-center gap-1.5 cursor-pointer text-slate-300">
+              <input type="checkbox" id="toggle-destroyed" class="accent-cyanPulse rounded" onchange="renderAll()" />
+              <span>Zerstörte (DESTROYED) zeigen</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- DataFrame Table -->
+        <div class="overflow-x-auto flex-1 max-h-[240px]">
+          <table class="w-full text-left border-collapse font-mono text-[11px]">
+            <thead class="bg-obsidian sticky top-0 z-10 text-slate-400 border-b border-panelBorder">
+              <tr>
+                <th class="py-1.5 px-2">id</th>
+                <th class="py-1.5 px-2">prio</th>
+                <th class="py-1.5 px-2">side</th>
+                <th class="py-1.5 px-2">order_type</th>
+                <th class="py-1.5 px-2">formation (role)</th>
+                <th class="py-1.5 px-2 text-right">price</th>
+                <th class="py-1.5 px-2 text-center">lane_x</th>
+                <th class="py-1.5 px-2 text-right">shield_hp</th>
+                <th class="py-1.5 px-2 text-right">hidden</th>
+                <th class="py-1.5 px-2">status</th>
+              </tr>
+            </thead>
+            <tbody id="dataframe-body" class="divide-y divide-panelBorder/40">
+              <!-- Populated dynamically via JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Live Execution & Combat Tape -->
+        <div class="border-t border-panelBorder bg-obsidian p-2.5">
+          <div class="flex items-center justify-between font-mono text-[10px] text-slate-400 mb-1">
+            <span>EXECUTION & COMBAT TAPE (MATCHING ENGINE LOG)</span>
+            <span id="tape-count">0 EVENTS</span>
+          </div>
+          <div id="combat-tape" class="font-mono text-[11px] space-y-1 max-h-[82px] overflow-y-auto text-slate-300">
+            <!-- Tape entries -->
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    /**
+     * CLOB // ARCADE MICROSTRUCTURE ENGINE
+     * Deterministisches Zustandsmodell (isomorph zum Python OrderBookArcadeFrame)
+     * Synchronisiert HTML5-Canvas-Arcade-Darstellung mit Orderbuch-Tiefe und DataFrame-Tabelle.
+     */
+
+    // --- KONFIGURATION & KONSTANTEN ---
+    const PRICE_LEVELS = [104.0, 103.5, 103.0, 102.5, 102.0, 101.5, 101.0, 100.5, 100.0, 99.5, 99.0];
+    const NUM_LANES = 5; // X-Spalten 0 bis 4 (FIFO-Reihenfolge von links nach rechts)
+
+    const MAPPING_DESCRIPTIONS = {
+      fifo: '<span class="text-cyanPulse font-semibold">[1] FIFO-ZEITPRIORITÄT:</span> Innerhalb derselben Preis-Horizontalen wird immer der Gegner am weitesten links (niedrigste lane_x / frühester Zeitstempel tick_t) zuerst getroffen.',
+      shield: '<span class="text-crimsonAsk font-semibold">[2] SCHILD-HP = ORDER-VOLUMEN:</span> Jedes Schild-Segment entspricht handelbaren Lots. Ein Gegner mit 40 HP erfordert 40 Lots Kauf-Impuls zur vollständigen Ausführung.',
+      iceberg: '<span class="text-amberWarn font-semibold">[3] ICEBERG-RELOAD:</span> Wird das sichtbare Schild (Peak) zerstört, lädt das Schiff verdeckte Reserve-Lots nach – verliert dabei aber seine Zeitpriorität (tick_t Reset).',
+      formation: '<span class="text-purple-400 font-semibold">[4] BEDINGTE AUSFÜHRUNG (ESKORTE/KERN):</span> In Formationen wie WEDGE_ALPHA schützen ESCORT-Schiffe den CORE. Der Kern bleibt unverwundbar, bis die Eskorte beseitigt ist.',
+      bar: '<span class="text-emeraldBar font-semibold">[5] DYNAMISCHE PREIS-STANGE:</span> Es gibt keine kontinuierliche Preiskurve. Die grüne Laser-Stange markiert exakt die Frontlinie der letzten Order-Ausführung (Spread-Grenze).'
+    };
+
+    // --- ZUSTANDSVARIABLEN ---
+    let entities = [];
+    let tickCounter = 0;
+    let priceBar = 100.5;          // Aktuelle Position der dynamischen Preis-Stange
+    let totalTradedVolume = 0;
+    let combatTape = [];
+
+    // Spielerschiff (Aggressiver Käufer / Market Sweep Engine)
+    const player = {
+      laneX: 2,                    // Aktuelle zentrale Spalte (0..4)
+      visualX: 2,                  // Interpolierte X-Position für flüssige Animation
+      weaponWidth: 1,              // 1, 2 oder 3 Lanes gleichzeitig
+      firePower: 15,               // Lots pro Schuss-Impuls
+      maxReachPrice: 103.5,        // Limit-Preis-Obergrenze für Schüsse
+      recoil: 0
+    };
+
+    // Visuelle Effekte auf dem Canvas
+    let lasers = [];
+    let particles = [];
+    let floatingTexts = [];
+    let screenShake = 0;
+
+    // --- INITIALISIERUNG DES ORDERBUCHS / SPIELFELDS ---
+    function initDefaultBook() {
+      entities = [];
+      tickCounter = 0;
+      priceBar = 100.5;
+      totalTradedVolume = 0;
+      combatTape = [];
+      lasers = [];
+      particles = [];
+      floatingTexts = [];
+
+      // 1. Passive BID-Unterstützung (Verteidigungslinie unten auf 100.0 & 99.5)
+      spawnEntity({ side: 'BID', price_level: 100.0, qty: 30, lane_x: 1, order_type: 'LIMIT', formation_id: 'BID_WALL', formation_role: 'STANDARD' });
+      spawnEntity({ side: 'BID', price_level: 100.0, qty: 25, lane_x: 3, order_type: 'LIMIT', formation_id: 'BID_WALL', formation_role: 'STANDARD' });
+      spawnEntity({ side: 'BID', price_level: 99.5,  qty: 40, lane_x: 2, order_type: 'LIMIT', formation_id: 'BID_BASE', formation_role: 'STANDARD' });
+
+      // 2. Frontlinie ASKs auf 101.0 (Standard Limit Orders - FIFO Queue)
+      spawnEntity({ side: 'ASK', price_level: 101.0, qty: 15, lane_x: 1, order_type: 'LIMIT', formation_id: 'SCOUT_LINE', formation_role: 'STANDARD' });
+      spawnEntity({ side: 'ASK', price_level: 101.0, qty: 20, lane_x: 2, order_type: 'LIMIT', formation_id: 'SCOUT_LINE', formation_role: 'STANDARD' });
+
+      // 3. Geometrische Formation "WEDGE_ALPHA" auf 101.5 (Eskorte schützt Kern!)
+      spawnEntity({ side: 'ASK', price_level: 101.5, qty: 20, lane_x: 1, order_type: 'LIMIT', formation_id: 'WEDGE_ALPHA', formation_role: 'ESCORT' });
+      spawnEntity({ side: 'ASK', price_level: 101.5, qty: 45, lane_x: 2, order_type: 'LIMIT', formation_id: 'WEDGE_ALPHA', formation_role: 'CORE' });
+      spawnEntity({ side: 'ASK', price_level: 101.5, qty: 20, lane_x: 3, order_type: 'LIMIT', formation_id: 'WEDGE_ALPHA', formation_role: 'ESCORT' });
+
+      // 4. Gepanzertes ICEBERG-Schiff auf 102.0 (25 sichtbare HP + 50 verdeckte Reserve)
+      spawnEntity({
+        side: 'ASK', price_level: 102.0, qty: 75, visible_peak: 25, lane_x: 2,
+        order_type: 'ICEBERG', formation_id: 'HEAVY_ICE', formation_role: 'STANDARD'
+      });
+
+      // 5. Verdeckte STOP-LIMIT Ambush-Schiffe (DORMANT bis Stange >= 101.5 erreicht)
+      spawnEntity({
+        side: 'ASK', price_level: 102.5, qty: 30, lane_x: 0,
+        order_type: 'STOP_LIMIT', trigger_price: 101.5, formation_id: 'STOP_AMBUSH', formation_role: 'STANDARD'
+      });
+      spawnEntity({
+        side: 'ASK', price_level: 102.5, qty: 30, lane_x: 4,
+        order_type: 'STOP_LIMIT', trigger_price: 101.5, formation_id: 'STOP_AMBUSH', formation_role: 'STANDARD'
+      });
+
+      // 6. Hohe Liquiditätswand auf 103.5
+      spawnEntity({ side: 'ASK', price_level: 103.5, qty: 40, lane_x: 1, order_type: 'LIMIT', formation_id: 'APEX_WALL', formation_role: 'STANDARD' });
+      spawnEntity({ side: 'ASK', price_level: 103.5, qty: 40, lane_x: 3, order_type: 'LIMIT', formation_id: 'APEX_WALL', formation_role: 'STANDARD' });
+
+      recalculatePriorities();
+      addTapeLog('INIT', 'OrderBookArcadeFrame geladen: 13 aktive Entitäten im Gitter.');
+      renderAll();
+    }
+
+    function spawnEntity({
+      side, price_level, qty, lane_x,
+      order_type = 'LIMIT', visible_peak = null,
+      formation_id = 'SOLO', formation_role = 'STANDARD', trigger_price = null
+    }) {
+      tickCounter++;
+      const peak = (order_type === 'ICEBERG' && visible_peak !== null) ? visible_peak : qty;
+      const hidden = Math.max(0, qty - peak);
+      const status = (order_type === 'STOP_LIMIT' && trigger_price !== null) ? 'DORMANT' : 'ACTIVE';
+
+      entities.push({
+        entity_id: tickCounter,
+        tick_t: tickCounter,
+        side,
+        order_type,
+        formation_id,
+        formation_role,
+        price_level: Number(price_level.toFixed(2)),
+        lane_x,
+        shield_hp: peak,
+        max_peak_hp: peak,
+        hidden_reserve: hidden,
+        trigger_price,
+        status,
+        priority_rank: 999,
+        hitFlash: 0
+      });
+    }
+
+    /**
+     * Berechnet die exakte Matching-Priorität (Preis -> Formations-Schutz -> FIFO Zeitstempel)
+     */
+    function recalculatePriorities() {
+      const roleWeight = { ESCORT: 0, STANDARD: 1, CORE: 2 };
+
+      // Prüfen, welche Formationen noch aktive Eskorten haben
+      const activeEscortFormations = new Set(
+        entities
+          .filter(e => e.side === 'ASK' && e.status === 'ACTIVE' && e.formation_role === 'ESCORT')
+          .map(e => e.formation_id)
+      );
+
+      const activeAsks = entities
+        .filter(e => e.side === 'ASK' && e.status === 'ACTIVE')
+        .sort((a, b) => {
+          if (a.price_level !== b.price_level) return a.price_level - b.price_level;
+          const rwA = roleWeight[a.formation_role] ?? 1;
+          const rwB = roleWeight[b.formation_role] ?? 1;
+          if (rwA !== rwB) return rwA - rwB;
+          return a.tick_t - b.tick_t;
+        });
+
+      entities.forEach(e => {
+        e.priority_rank = 999;
+        e.isShieldedByEscort = (
+          e.side === 'ASK' &&
+          e.status === 'ACTIVE' &&
+          e.formation_role === 'CORE' &&
+          activeEscortFormations.has(e.formation_id)
+        );
+      });
+
+      activeAsks.forEach((e, idx) => {
+        e.priority_rank = idx + 1;
+      });
+    }
+
+    /**
+     * Prüft, ob die dynamische Preis-Stange Stop-Limit-Gegner triggert
+     */
+    function checkStopTriggers() {
+      let triggeredCount = 0;
+      entities.forEach(e => {
+        if (e.side === 'ASK' && e.status === 'DORMANT' && e.trigger_price !== null && priceBar >= e.trigger_price) {
+          e.status = 'ACTIVE';
+          tickCounter++;
+          e.tick_t = tickCounter;
+          triggeredCount++;
+          spawnExplosion(e.lane_x, e.price_level, '#FFB800', 14);
+          addTapeLog('TRIGGER', `STOP-ORDER #${e.entity_id} (${e.formation_id}) bei $${e.price_level.toFixed(2)} aktiviert!`);
+        }
+      });
+
+      if (triggeredCount > 0) {
+        showCanvasToast(`${triggeredCount} STOP-LIMIT INVADER AKTIVIERT!`);
+        recalculatePriorities();
+      }
+    }
+
+    /**
+     * Ermittelt die aktiven Ziel-Spalten (Lanes) basierend auf der Schiffsposition und Sweep-Breite
+     */
+    function getActiveTargetLanes() {
+      if (player.weaponWidth === 1) return [player.laneX];
+      if (player.weaponWidth === 2) {
+        return player.laneX < NUM_LANES - 1 ? [player.laneX, player.laneX + 1] : [player.laneX - 1, player.laneX];
+      }
+      // Breite 3
+      const center = Math.max(1, Math.min(NUM_LANES - 2, player.laneX));
+      return [center - 1, center, center + 1];
+    }
+
+    /**
+     * Kern-Logik: Spielerschiff feuert eine Kauf-Salve (Aggressive Buy / Market Sweep)
+     */
+    function firePlayerSalvo() {
+      const targetLanes = getActiveTargetLanes();
+      player.recoil = 8;
+
+      // Visuelle Laserstrahlen für jede aktive Lane erzeugen
+      targetLanes.forEach(lane => {
+        lasers.push({
+          laneX: lane,
+          startPrice: 98.8,
+          endPrice: player.maxReachPrice,
+          alpha: 1.0,
+          hitPrice: null
+        });
+      });
+
+      let remainingImpulse = player.firePower * targetLanes.length;
+      let hitsInSalvo = 0;
+
+      while (remainingImpulse > 0) {
+        recalculatePriorities();
+
+        // Kandidaten im Zielkorridor (Lanes & Limit-Reichweite) nach Priorität sortieren
+        const candidates = entities
+          .filter(e =>
+            e.side === 'ASK' &&
+            e.status === 'ACTIVE' &&
+            e.price_level <= player.maxReachPrice &&
+            targetLanes.includes(e.lane_x)
+          )
+          .sort((a, b) => a.priority_rank - b.priority_rank);
+
+        if (candidates.length === 0) break;
+
+        // Prüfen, ob das oberste Ziel ein CORE ist, der noch durch eine ESCORT geschützt wird
+        const target = candidates[0];
+        if (target.isShieldedByEscort) {
+          target.hitFlash = 1.0;
+          addFloatingText(target.lane_x, target.price_level, 'ESKORTE BLOCKIERT!', '#C084FC');
+          addTapeLog('BLOCKED', `CORE #${target.entity_id} durch aktive ESCORT in ${target.formation_id} geschützt!`);
+          break;
+        }
+
+        const damage = Math.min(remainingImpulse, target.shield_hp);
+        target.shield_hp -= damage;
+        target.hitFlash = 1.0;
+        remainingImpulse -= damage;
+        totalTradedVolume += damage;
+        hitsInSalvo++;
+
+        // Dynamische Preis-Stange springt auf das Preislevel der aktuellen Ausführung!
+        priceBar = target.price_level;
+
+        // Laser-Endpunkt auf Trefferhöhe verkürzen
+        const laneLaser = lasers.find(l => l.laneX === target.lane_x);
+        if (laneLaser && (laneLaser.hitPrice === null || target.price_level < laneLaser.hitPrice)) {
+          laneLaser.hitPrice = target.price_level;
+        }
+
+        addFloatingText(target.lane_x, target.price_level, `-${damage} LOTS`, '#00FF88');
+        spawnExplosion(target.lane_x, target.price_level, '#00F0FF', 10);
+
+        if (target.shield_hp > 0) {
+          addTapeLog('PARTIAL', `Treffer auf #${target.entity_id} @ $${target.price_level.toFixed(2)}: -${damage} Lots (Rest: ${target.shield_hp})`);
+        } else {
+          // Schild vollständig zerstört -> Prüfen auf Iceberg-Reserve!
+          if (target.hidden_reserve > 0) {
+            const reload = Math.min(target.hidden_reserve, target.max_peak_hp);
+            target.shield_hp = reload;
+            target.hidden_reserve -= reload;
+            tickCounter++;
+            target.tick_t = tickCounter; // FIFO Zeitpriorität wird zurückgesetzt!
+            screenShake = 5;
+            spawnExplosion(target.lane_x, target.price_level, '#FFB800', 18);
+            addFloatingText(target.lane_x, target.price_level + 0.25, `ICEBERG RELOAD +${reload}`, '#FFB800');
+            addTapeLog('ICEBERG', `Peak von #${target.entity_id} zerstört! Reserve lädt +${reload} Lots nach (FIFO-Reset).`);
+          } else {
+            target.shield_hp = 0;
+            target.status = 'DESTROYED';
+            screenShake = 7;
+            spawnExplosion(target.lane_x, target.price_level, '#FF3366', 24);
+            addTapeLog('FILLED', `ORDER #${target.entity_id} (${target.formation_id}) @ $${target.price_level.toFixed(2)} VOLLSTÄNDIG AUSGEFÜHRT!`);
+          }
+        }
+
+        // Nach jedem Treffer prüfen, ob neue Stop-Orders getriggert wurden
+        checkStopTriggers();
+      }
+
+      if (hitsInSalvo === 0) {
+        addTapeLog('MISS', `Salve auf Lane(s) [${targetLanes.join(',')}] bis $${player.maxReachPrice.toFixed(2)} ohne Ask-Treffer.`);
+      }
+
+      recalculatePriorities();
+      renderAll();
+    }
+
+    /**
+     * Spawnt eine neue gegnerische Ask-Welle von oben (neue Sell Limit / Iceberg Orders)
+     */
+    function spawnReinforcementWave() {
+      const candidatePrices = [101.5, 102.0, 102.5, 103.0, 103.5, 104.0];
+      const occupiedKeys = new Set(
+        entities.filter(e => e.status !== 'DESTROYED').map(e => `${e.price_level}_${e.lane_x}`)
+      );
+
+      let spawned = 0;
+      for (const price of candidatePrices) {
+        if (price <= priceBar) continue;
+        const freeLanes = [0, 1, 2, 3, 4].filter(l => !occupiedKeys.has(`${price}_${l}`));
+        if (freeLanes.length > 0) {
+          const lane = freeLanes[Math.floor(Math.random() * freeLanes.length)];
+          const isIce = Math.random() > 0.65;
+          spawnEntity({
+            side: 'ASK',
+            price_level: price,
+            qty: isIce ? 45 : 20,
+            visible_peak: isIce ? 15 : 20,
+            lane_x: lane,
+            order_type: isIce ? 'ICEBERG' : 'LIMIT',
+            formation_id: isIce ? 'REINFORCE_ICE' : 'ASK_WAVE',
+            formation_role: 'STANDARD'
+          });
+          occupiedKeys.add(`${price}_${lane}`);
+          spawned++;
+          if (spawned >= 3) break;
+        }
+      }
+
+      if (spawned > 0) {
+        recalculatePriorities();
+        addTapeLog('NEW_ASK', `${spawned} neue Verkaufs-Schiffe (Sell Limits) in das Orderbuch eingerückt.`);
+        renderAll();
+      } else {
+        showCanvasToast('ALLE OBEREN SEKTOREN BELEGT');
+      }
+    }
+
+    // --- STEUERUNG & UI-AKTIONEN ---
+    function moveShip(delta) {
+      player.laneX = Math.max(0, Math.min(NUM_LANES - 1, player.laneX + delta));
+    }
+
+    function setWeaponWidth(w) {
+      player.weaponWidth = w;
+      document.getElementById('lbl-width').textContent = `${w} LANE${w > 1 ? 'S' : ''}`;
+      document.querySelectorAll('.w-btn').forEach(btn => {
+        btn.className = 'w-btn py-1 rounded bg-obsidian text-slate-300 hover:bg-slate-800 text-[11px]';
+      });
+      document.getElementById(`btn-w-${w}`).className = 'w-btn py-1 rounded bg-cyanPulse text-obsidian font-bold text-[11px]';
+    }
+
+    function setFirePower(p) {
+      player.firePower = p;
+      document.getElementById('lbl-power').textContent = `${p} LOTS`;
+      document.querySelectorAll('.p-btn').forEach(btn => {
+        btn.className = 'p-btn py-1 rounded bg-obsidian text-slate-300 hover:bg-slate-800 text-[11px]';
+      });
+      document.getElementById(`btn-p-${p}`).className = 'p-btn py-1 rounded bg-cyanPulse text-obsidian font-bold text-[11px]';
+    }
+
+    function adjustMaxReach(delta) {
+      player.maxReachPrice = Math.max(100.5, Math.min(104.0, Number((player.maxReachPrice + delta).toFixed(2))));
+      document.getElementById('lbl-reach').textContent = player.maxReachPrice.toFixed(2);
+    }
+
+    function resetSimulation() {
+      player.laneX = 2;
+      setWeaponWidth(1);
+      setFirePower(15);
+      player.maxReachPrice = 103.5;
+      document.getElementById('lbl-reach').textContent = '103.50';
+      initDefaultBook();
+    }
+
+    // Keyboard Controls
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+        moveShip(-1);
+      } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+        moveShip(1);
+      } else if (e.code === 'Space') {
+        e.preventDefault();
+        firePlayerSalvo();
+      }
+    });
+
+    // Mapping Ribbon Interactivity
+    document.querySelectorAll('.map-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        const key = pill.getAttribute('data-map');
+        document.getElementById('mapping-explanation').innerHTML = MAPPING_DESCRIPTIONS[key];
+      });
+    });
+
+    function showCanvasToast(msg) {
+      const toast = document.getElementById('canvasToast');
+      toast.textContent = msg;
+      toast.style.opacity = '1';
+      setTimeout(() => { toast.style.opacity = '0'; }, 2200);
+    }
+
+    function addTapeLog(tag, message) {
+      const colors = {
+        INIT: 'text-slate-400',
+        FILLED: 'text-emeraldBar',
+        PARTIAL: 'text-cyanPulse',
+        ICEBERG: 'text-amberWarn',
+        TRIGGER: 'text-amberWarn',
+        BLOCKED: 'text-purple-400',
+        NEW_ASK: 'text-crimsonAsk',
+        MISS: 'text-slate-500'
+      };
+      const timeStr = new Date().toLocaleTimeString('de-DE', { hour12: false });
+      combatTape.unshift({ time: timeStr, tag, message, color: colors[tag] || 'text-slate-300' });
+      if (combatTape.length > 30) combatTape.pop();
+    }
+
+    // --- SYNCHRONISIERTE UI-RENDERS (ORDERBUCH & DATAFRAME) ---
+    function renderAll() {
+      updateTopMetrics();
+      renderClobLadder();
+      renderDataFrameTable();
+      renderCombatTape();
+    }
+
+    function updateTopMetrics() {
+      const activeAsks = entities.filter(e => e.side === 'ASK' && e.status === 'ACTIVE');
+      const activeBids = entities.filter(e => e.side === 'BID' && e.status === 'ACTIVE');
+
+      const bestAsk = activeAsks.length ? Math.min(...activeAsks.map(e => e.price_level)) : null;
+      const bestBid = activeBids.length ? Math.max(...activeBids.map(e => e.price_level)) : null;
+
+      document.getElementById('metric-price-bar').textContent = priceBar.toFixed(2);
+      document.getElementById('metric-best-ask').textContent = bestAsk !== null ? bestAsk.toFixed(2) : '---';
+      document.getElementById('metric-best-bid').textContent = bestBid !== null ? bestBid.toFixed(2) : '---';
+
+      if (bestAsk !== null && bestBid !== null) {
+        const spread = bestAsk - bestBid;
+        const ticks = Math.round(spread / 0.5);
+        document.getElementById('metric-spread').textContent = `${spread.toFixed(2)} (${ticks})`;
+      } else {
+        document.getElementById('metric-spread').textContent = 'N/A';
+      }
+
+      document.getElementById('metric-volume').textContent = `${totalTradedVolume} LOTS`;
+    }
+
+    function renderClobLadder() {
+      const container = document.getElementById('clob-ladder-body');
+      let html = '';
+
+      // Maximales Volumen für Balkenskalierung ermitteln
+      let maxVol = 50;
+      PRICE_LEVELS.forEach(price => {
+        const vol = entities
+          .filter(e => e.price_level === price && e.status === 'ACTIVE')
+          .reduce((acc, e) => acc + e.shield_hp, 0);
+        if (vol > maxVol) maxVol = vol;
+      });
+
+      PRICE_LEVELS.forEach(price => {
+        const levelEntities = entities.filter(e => e.price_level === price && e.status !== 'DESTROYED');
+        const activeEntities = levelEntities.filter(e => e.status === 'ACTIVE').sort((a, b) => a.lane_x - b.lane_x);
+        const dormantEntities = levelEntities.filter(e => e.status === 'DORMANT');
+
+        const isAsk = price > 100.0 || activeEntities.some(e => e.side === 'ASK');
+        const sideLabel = activeEntities.length > 0
+          ? activeEntities[0].side
+          : (dormantEntities.length > 0 ? 'STOP' : (price <= 100.0 ? 'BID' : '---'));
+
+        const visibleVol = activeEntities.reduce((s, e) => s + e.shield_hp, 0);
+        const hiddenVol = levelEntities.reduce((s, e) => s + e.hidden_reserve, 0);
+        const barPct = Math.min(100, Math.round((visibleVol / maxVol) * 100));
+
+        const isBarRow = Math.abs(price - priceBar) < 0.01;
+        const rowHighlight = isBarRow ? 'bg-emeraldBar/10 border-l-2 border-l-emeraldBar' : '';
+
+        let sideBadgeClass = 'text-slate-500';
+        let barColor = 'bg-slate-600';
+        if (sideLabel === 'ASK') { sideBadgeClass = 'text-crimsonAsk font-bold'; barColor = 'bg-crimsonAsk/40'; }
+        if (sideLabel === 'BID') { sideBadgeClass = 'text-cyanPulse font-bold'; barColor = 'bg-cyanPulse/40'; }
+        if (sideLabel === 'STOP') { sideBadgeClass = 'text-amberWarn font-bold'; }
+
+        // FIFO Queue Blöcke visualisieren
+        const queueBlocks = activeEntities.map(e =>
+          `<span class="inline-block px-1.5 py-0.2 rounded text-[10px] mr-1 ${e.side === 'ASK' ? 'bg-crimsonAsk/20 text-crimsonAsk border border-crimsonAsk/40' : 'bg-cyanPulse/20 text-cyanPulse border border-cyanPulse/40'}">L${e.lane_x}:${e.shield_hp}</span>`
+        ).join('') + dormantEntities.map(e =>
+          `<span class="inline-block px-1.5 py-0.2 rounded text-[10px] mr-1 border border-dashed border-amberWarn/60 text-amberWarn">STOP:${e.shield_hp}</span>`
+        ).join('');
+
+        html += `
+          <div class="grid grid-cols-12 items-center py-1 px-1 ${rowHighlight}">
+            <div class="col-span-2 ${sideBadgeClass} flex items-center gap-1">
+              <span>${sideLabel}</span>
+              ${isBarRow ? '<span class="text-[9px] text-emeraldBar">◀BAR</span>' : ''}
+            </div>
+            <div class="col-span-2 text-right font-semibold ${isBarRow ? 'text-emeraldBar' : 'text-slate-200'}">
+              ${price.toFixed(2)}
+            </div>
+            <div class="col-span-2 text-right text-slate-200">${visibleVol > 0 ? visibleVol : '-'}</div>
+            <div class="col-span-2 text-right text-amberWarn">${hiddenVol > 0 ? '+' + hiddenVol : '-'}</div>
+            <div class="col-span-4 pl-3 relative flex items-center min-h-[20px]">
+              <div class="absolute left-3 top-0.5 bottom-0.5 ${barColor} rounded-r transition-all duration-200" style="width: calc(${barPct}% - 12px);"></div>
+              <div class="relative z-10 truncate">${queueBlocks || '<span class="text-slate-600 text-[10px]">leer</span>'}</div>
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function renderDataFrameTable() {
+      const showDestroyed = document.getElementById('toggle-destroyed').checked;
+      const tbody = document.getElementById('dataframe-body');
+
+      const sorted = [...entities]
+        .filter(e => showDestroyed || e.status !== 'DESTROYED')
+        .sort((a, b) => {
+          if (a.status === 'DESTROYED' && b.status !== 'DESTROYED') return 1;
+          if (b.status === 'DESTROYED' && a.status !== 'DESTROYED') return -1;
+          if (a.priority_rank !== b.priority_rank) return a.priority_rank - b.priority_rank;
+          return a.entity_id - b.entity_id;
+        });
+
+      tbody.innerHTML = sorted.map(e => {
+        const isTopTarget = e.priority_rank === 1 && e.status === 'ACTIVE';
+        const rowClass = e.status === 'DESTROYED'
+          ? 'opacity-40 bg-obsidian/40'
+          : (isTopTarget ? 'bg-crimsonAsk/10' : 'hover:bg-slate-800/40');
+
+        const statusColor = e.status === 'ACTIVE'
+          ? 'text-emeraldBar'
+          : (e.status === 'DORMANT' ? 'text-amberWarn' : 'text-slate-500');
+
+        return `
+          <tr class="${rowClass}">
+            <td class="py-1 px-2 text-slate-400">#${e.entity_id}</td>
+            <td class="py-1 px-2 font-bold ${isTopTarget ? 'text-crimsonAsk' : 'text-slate-300'}">
+              ${e.priority_rank < 999 ? e.priority_rank : '-'}
+            </td>
+            <td class="py-1 px-2 font-bold ${e.side === 'ASK' ? 'text-crimsonAsk' : 'text-cyanPulse'}">${e.side}</td>
+            <td class="py-1 px-2 text-slate-300">${e.order_type}</td>
+            <td class="py-1 px-2 text-slate-300">
+              ${e.formation_id}
+              ${e.formation_role !== 'STANDARD' ? `<span class="text-[9px] px-1 rounded bg-purple-500/20 text-purple-300">${e.formation_role}</span>` : ''}
+            </td>
+            <td class="py-1 px-2 text-right font-semibold text-white">${e.price_level.toFixed(2)}</td>
+            <td class="py-1 px-2 text-center text-cyanPulse">${e.lane_x}</td>
+            <td class="py-1 px-2 text-right font-bold text-white">${e.shield_hp}</td>
+            <td class="py-1 px-2 text-right text-amberWarn">${e.hidden_reserve}</td>
+            <td class="py-1 px-2 font-semibold ${statusColor}">${e.status}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderCombatTape() {
+      const container = document.getElementById('combat-tape');
+      document.getElementById('tape-count').textContent = `${combatTape.length} EVENTS`;
+      container.innerHTML = combatTape.map(item => `
+        <div class="flex items-start gap-2">
+          <span class="text-slate-500 shrink-0">[${item.time}]</span>
+          <span class="${item.color} font-bold shrink-0">[${item.tag}]</span>
+          <span class="text-slate-300">${item.message}</span>
+        </div>
+      `).join('');
+    }
+
+    // --- PARTIKEL & SCHWEBENDE TEXTE ---
+    function spawnExplosion(laneX, priceLevel, color, count) {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 0.5 + Math.random() * 2.5;
+        particles.push({
+          laneX,
+          priceLevel,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1.0,
+          color
+        });
+      }
+    }
+
+    function addFloatingText(laneX, priceLevel, text, color) {
+      floatingTexts.push({ laneX, priceLevel, text, color, life: 1.0, offsetY: 0 });
+    }
+
+    // --- HTML5 CANVAS ARCADE ENGINE ---
+    const canvas = document.getElementById('arcadeCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeCanvas);
+
+    // Touch / Click auf Canvas zum Bewegen & Feuern
+    canvas.addEventListener('pointerdown', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const relX = e.clientX - rect.left;
+      const padLeft = 58;
+      const padRight = 24;
+      const gridW = rect.width - padLeft - padRight;
+      const clickedLane = Math.floor(((relX - padLeft) / gridW) * NUM_LANES);
+      if (clickedLane >= 0 && clickedLane < NUM_LANES) {
+        player.laneX = clickedLane;
+        firePlayerSalvo();
+      }
+    });
+
+    function priceToY(price, topY, bottomY) {
+      const maxP = 104.3;
+      const minP = 98.5;
+      const ratio = (maxP - price) / (maxP - minP);
+      return topY + ratio * (bottomY - topY);
+    }
+
+    function laneToX(lane, padLeft, gridW) {
+      const laneW = gridW / NUM_LANES;
+      return padLeft + lane * laneW + laneW / 2;
+    }
+
+    function drawArcadeFrame() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const W = rect.width;
+      const H = rect.height;
+
+      ctx.save();
+      if (screenShake > 0) {
+        const dx = (Math.random() - 0.5) * screenShake;
+        const dy = (Math.random() - 0.5) * screenShake;
+        ctx.translate(dx, dy);
+        screenShake *= 0.82;
+        if (screenShake < 0.3) screenShake = 0;
+      }
+
+      // Hintergrund
+      ctx.fillStyle = '#0B0E14';
+      ctx.fillRect(0, 0, W, H);
+
+      const padLeft = 58;
+      const padRight = 20;
+      const topY = 26;
+      const bottomY = H - 46;
+      const gridW = W - padLeft - padRight;
+      const laneW = gridW / NUM_LANES;
+
+      // 1. Vertikale FIFO-Spalten (Lanes 0..4)
+      for (let l = 0; l < NUM_LANES; l++) {
+        const x = padLeft + l * laneW;
+        ctx.strokeStyle = 'rgba(30, 38, 56, 0.75)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(x, topY, laneW, bottomY - topY);
+
+        // Lane Header (FIFO Index)
+        ctx.fillStyle = '#64748B';
+        ctx.font = '10px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`FIFO L${l}`, x + laneW / 2, topY - 8);
+      }
+
+      // 2. Horizontale Diskrete Preis-Ticks
+      PRICE_LEVELS.forEach(price => {
+        const y = priceToY(price, topY, bottomY);
+        ctx.strokeStyle = 'rgba(30, 38, 56, 0.9)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padLeft, y);
+        ctx.lineTo(padLeft + gridW, y);
+        ctx.stroke();
+
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '10px "JetBrains Mono", monospace';
+        ctx.textAlign = 'right';
+        ctx.fillText(price.toFixed(2), padLeft - 8, y + 3);
+      });
+
+      // 3. Limit-Reichweiten-Linie (Max Reach Ceiling des Spielerschiffs)
+      const reachY = priceToY(player.maxReachPrice, topY, bottomY);
+      ctx.save();
+      ctx.strokeStyle = 'rgba(0, 240, 255, 0.45)';
+      ctx.setLineDash([5, 5]);
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(padLeft, reachY);
+      ctx.lineTo(padLeft + gridW, reachY);
+      ctx.stroke();
+      ctx.fillStyle = '#00F0FF';
+      ctx.font = '9px "JetBrains Mono", monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText(`LIMIT CEILING $${player.maxReachPrice.toFixed(2)}`, padLeft + 6, reachY - 4);
+      ctx.restore();
+
+      // 4. DYNAMISCHE PREIS-STANGE (Laser-Frontlinie)
+      const barY = priceToY(priceBar, topY, bottomY);
+      ctx.save();
+      ctx.shadowColor = '#00FF88';
+      ctx.shadowBlur = 12;
+      ctx.strokeStyle = '#00FF88';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(padLeft - 4, barY);
+      ctx.lineTo(padLeft + gridW + 4, barY);
+      ctx.stroke();
+
+      ctx.fillStyle = '#00FF88';
+      ctx.font = 'bold 10px "JetBrains Mono", monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText(`PREIS-STANGE $${priceBar.toFixed(2)}`, padLeft + gridW - 4, barY - 5);
+      ctx.restore();
+
+      // 5. Formations-Verbindungslinien (z.B. WEDGE_ALPHA Eskorte <-> Kern)
+      const formationGroups = {};
+      entities.filter(e => e.status === 'ACTIVE' && e.formation_id === 'WEDGE_ALPHA').forEach(e => {
+        if (!formationGroups[e.formation_id]) formationGroups[e.formation_id] = [];
+        formationGroups[e.formation_id].push(e);
+      });
+      Object.values(formationGroups).forEach(group => {
+        if (group.length > 1) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(192, 132, 252, 0.45)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          group.forEach((member, idx) => {
+            const mx = laneToX(member.lane_x, padLeft, gridW);
+            const my = priceToY(member.price_level, topY, bottomY);
+            if (idx === 0) ctx.moveTo(mx, my);
+            else ctx.lineTo(mx, my);
+          });
+          ctx.stroke();
+          ctx.restore();
+        }
+      });
+
+      // 6. Entitäten zeichnen (ASK-Invaders, Icebergs, Stop-Dormant, BID-Walls)
+      entities.filter(e => e.status !== 'DESTROYED').forEach(e => {
+        const cx = laneToX(e.lane_x, padLeft, gridW);
+        const cy = priceToY(e.price_level, topY, bottomY);
+
+        if (e.hitFlash > 0) e.hitFlash = Math.max(0, e.hitFlash - 0.08);
+
+        ctx.save();
+        if (e.side === 'BID') {
+          // Passive Bid-Unterstützungs-Blöcke unten
+          ctx.fillStyle = 'rgba(0, 240, 255, 0.18)';
+          ctx.strokeStyle = '#00F0FF';
+          ctx.lineWidth = 1.5;
+          ctx.fillRect(cx - 22, cy - 9, 44, 18);
+          ctx.strokeRect(cx - 22, cy - 9, 44, 18);
+          ctx.fillStyle = '#00F0FF';
+          ctx.font = 'bold 10px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(`BID ${e.shield_hp}`, cx, cy + 3);
+        } else {
+          // ASK INVADERS
+          const isDormant = e.status === 'DORMANT';
+          const isIceberg = e.order_type === 'ICEBERG' || e.hidden_reserve > 0;
+          const isCore = e.formation_role === 'CORE';
+
+          if (isDormant) {
+            ctx.setLineDash([3, 3]);
+            ctx.strokeStyle = 'rgba(255, 184, 0, 0.65)';
+            ctx.fillStyle = 'rgba(255, 184, 0, 0.06)';
+          } else {
+            ctx.strokeStyle = e.hitFlash > 0 ? '#FFFFFF' : (isCore ? '#C084FC' : '#FF3366');
+            ctx.fillStyle = e.hitFlash > 0 ? 'rgba(255,255,255,0.5)' : (isCore ? 'rgba(192, 132, 252, 0.25)' : 'rgba(255, 51, 102, 0.22)');
+          }
+
+          // Geometrisches Raumschiff-Polygon (16-Bit Vector Sprite)
+          ctx.lineWidth = isCore ? 2.2 : 1.6;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy + 12);       // Bug nach unten
+          ctx.lineTo(cx - 18, cy - 4);
+          ctx.lineTo(cx - 10, cy - 11);
+          ctx.lineTo(cx + 10, cy - 11);
+          ctx.lineTo(cx + 18, cy - 4);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Iceberg-Schildring (zeigt verdeckte Reserve an)
+          if (isIceberg && !isDormant) {
+            ctx.beginPath();
+            ctx.strokeStyle = '#FFB800';
+            ctx.lineWidth = 1.5;
+            ctx.arc(cx, cy, 20, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+
+          // Schutzschild-Indikator bei aktivem CORE
+          if (e.isShieldedByEscort) {
+            ctx.beginPath();
+            ctx.strokeStyle = 'rgba(192, 132, 252, 0.8)';
+            ctx.setLineDash([2, 2]);
+            ctx.arc(cx, cy, 22, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+
+          // Schild-HP / Lots Label
+          ctx.fillStyle = isDormant ? '#FFB800' : '#FFFFFF';
+          ctx.font = 'bold 10px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(isDormant ? `STOP:${e.shield_hp}` : `${e.shield_hp}`, cx, cy + 2);
+
+          // Prioritäts-Badge (#1 = nächstes Ziel)
+          if (e.priority_rank === 1 && !isDormant) {
+            ctx.fillStyle = '#00FF88';
+            ctx.font = 'bold 9px "JetBrains Mono", monospace';
+            ctx.fillText('▼ #1', cx, cy - 14);
+          }
+        }
+        ctx.restore();
+      });
+
+      // 7. Laserstrahlen zeichnen
+      lasers.forEach(l => {
+        const lx = laneToX(l.laneX, padLeft, gridW);
+        const y1 = bottomY - 12;
+        const targetP = l.hitPrice !== null ? l.hitPrice : l.endPrice;
+        const y2 = priceToY(targetP, topY, bottomY);
+
+        ctx.save();
+        ctx.strokeStyle = `rgba(0, 240, 255, ${l.alpha})`;
+        ctx.shadowColor = '#00F0FF';
+        ctx.shadowBlur = 10;
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(lx, y1);
+        ctx.lineTo(lx, y2);
+        ctx.stroke();
+        ctx.restore();
+
+        l.alpha -= 0.07;
+      });
+      lasers = lasers.filter(l => l.alpha > 0);
+
+      // 8. Spielerschiff (Aggressive Buyer Fighter) zeichnen
+      player.visualX += (player.laneX - player.visualX) * 0.25;
+      if (player.recoil > 0) player.recoil *= 0.75;
+
+      const shipX = laneToX(player.visualX, padLeft, gridW);
+      const shipY = bottomY + 14 + player.recoil;
+
+      // Ziel-Korridor-Vorschau für aktive Sweep-Breite
+      const activeLanes = getActiveTargetLanes();
+      activeLanes.forEach(al => {
+        const alX = laneToX(al, padLeft, gridW);
+        ctx.fillStyle = 'rgba(0, 240, 255, 0.06)';
+        ctx.fillRect(alX - laneW / 2 + 2, reachY, laneW - 4, bottomY - reachY);
+      });
+
+      // Raumschiff-Vektor
+      ctx.save();
+      ctx.shadowColor = '#00F0FF';
+      ctx.shadowBlur = 12;
+      ctx.fillStyle = '#00F0FF';
+      ctx.beginPath();
+      ctx.moveTo(shipX, shipY - 16);
+      ctx.lineTo(shipX - 18, shipY + 10);
+      ctx.lineTo(shipX - 6, shipY + 5);
+      ctx.lineTo(shipX + 6, shipY + 5);
+      ctx.lineTo(shipX + 18, shipY + 10);
+      ctx.closePath();
+      ctx.fill();
+
+      // Power-Up Seitenkanonen bei Breite 2 oder 3
+      if (player.weaponWidth >= 2) {
+        ctx.fillStyle = '#00FF88';
+        ctx.fillRect(shipX - 24, shipY - 2, 4, 10);
+        ctx.fillRect(shipX + 20, shipY - 2, 4, 10);
+      }
+      ctx.restore();
+
+      // 9. Partikel & Schwebende Schadenszahlen
+      particles.forEach(p => {
+        const px = laneToX(p.laneX, padLeft, gridW) + p.vx * (1 - p.life) * 28;
+        const py = priceToY(p.priceLevel, topY, bottomY) + p.vy * (1 - p.life) * 28;
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = p.life;
+        ctx.fillRect(px - 2, py - 2, 4, 4);
+        ctx.globalAlpha = 1;
+        p.life -= 0.04;
+      });
+      particles = particles.filter(p => p.life > 0);
+
+      floatingTexts.forEach(ft => {
+        const fx = laneToX(ft.laneX, padLeft, gridW);
+        const fy = priceToY(ft.priceLevel, topY, bottomY) - ft.offsetY;
+        ctx.save();
+        ctx.globalAlpha = ft.life;
+        ctx.fillStyle = ft.color;
+        ctx.font = 'bold 11px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(ft.text, fx, fy);
+        ctx.restore();
+        ft.offsetY += 0.65;
+        ft.life -= 0.025;
+      });
+      floatingTexts = floatingTexts.filter(ft => ft.life > 0);
+
+      ctx.restore();
+      requestAnimationFrame(drawArcadeFrame);
+    }
+
+    // --- START DER ANWENDUNG ---
+    window.onload = function () {
+      resizeCanvas();
+      initDefaultBook();
+      drawArcadeFrame();
+    };
+  </script>
+</body>
+</html>
