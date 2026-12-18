@@ -1,0 +1,49 @@
+{
+  "title": "Mathematical Proof of the L_{k+1} = 2*L_k + 2 Recursion Formula",
+  "context": "ASCII-to-hexadecimal cascade",
+  "recurrence_relation": {
+    "formula": "L_{k+1} = 2 * L_k + 2",
+    "definition": "Let S_k be the string at step k with length L_k = |S_k|. Every character in S_k (digits '0'-'9' and lowercase 'x') belongs to the standard ASCII range (0x00-0x7F), occupying 1 byte (8 bits) each.",
+    "operations": [
+      {
+        "step": 1,
+        "name": "Hexadecimal encoding of each character",
+        "description": "Every 1-byte ASCII character maps to exactly 2 hexadecimal characters (e.g., '1' -> '31', '0' -> '30', 'x' -> '78').",
+        "length_contribution": "2 * L_k"
+      },
+      {
+        "step": 2,
+        "name": "Prepending the '0x' prefix",
+        "description": "Adding the 2-character prefix '0x' to the front of the payload increases the total string length by 2.",
+        "length_contribution": "+2"
+      }
+    ],
+    "conclusion": "Combining both deterministic operations yields L_{k+1} = 2 * L_k + 2."
+  },
+  "closed_form_solution": {
+    "initial_condition": {
+      "k": 0,
+      "string": "12345",
+      "L_0": 5
+    },
+    "derivation_steps": [
+      "Add 2 to both sides of the recurrence: L_{k+1} + 2 = 2 * L_k + 4 = 2 * (L_k + 2)",
+      "Substitute a_k = L_k + 2 so that the sequence doubles at every step: a_{k+1} = 2 * a_k",
+      "Compute the initial value: a_0 = L_0 + 2 = 5 + 2 = 7",
+      "Solve for a_k and substitute back: a_k = 7 * 2^k => L_k = 7 * 2^k - 2"
+    ],
+    "formula": "L_k = 7 * 2^k - 2",
+    "verification": [
+      { "k": 0, "calculation": "7 * 2^0 - 2", "L_k": 5 },
+      { "k": 1, "calculation": "7 * 2^1 - 2", "L_k": 12 },
+      { "k": 2, "calculation": "7 * 2^2 - 2", "L_k": 26 },
+      { "k": 3, "calculation": "7 * 2^3 - 2", "L_k": 54 },
+      { "k": 4, "calculation": "7 * 2^4 - 2", "L_k": 110 }
+    ]
+  },
+  "corollary": {
+    "condition": "k >= 1",
+    "description": "Stripping the 2-character '0x' prefix leaves 2 * L_{k-1} hex digits, so the byte count at step k is always L_{k-1} bytes (or 8 * L_{k-1} bits)."
+  },
+  "next_step_prompt": "Derive the exact growth formula for the '3'-padding share (count of '3' / (2 * L_{k-1})) to prove why it converges toward 100%."
+}
