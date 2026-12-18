@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""
+Prüfskript: Rekursive ASCII-Hex-Kaskade ('12345') vs. SATOR-5x5-Modell.
+Verifiziert die Vorwärts-Expansion (40 Bit -> 432 Bit), den deterministischen
+Rückwärts-Kollaps auf '12345' sowie die strukturellen Längen-Anker (5, 12, 24, 26).
+"""
+
+EXPECTED_CASCADE = [
+    "12345",
+    "0x3132333435",
+    "0x307833313332333333343335",
+    "0x3078333037383333333133333332333333333333333433333335",
+    "0x307833303738333333303337333833333333333333313333333333333332333333333333333333333333333333343333333333333335",
+]
+
+
+def ascii_hex_step(text: str) -> str:
+    return "0x" + text.encode("ascii").hex()
+
+
+def ascii_hex_unfold(hex_str: str) -> str:
+    if not hex_str.startswith("0x"):
+        raise ValueError(f"Erwartetes '0x'-Präfix fehlt: {hex_str[:16]}...")
+    return bytes.fromhex(hex_str[2:]).decode("ascii")
+
+
+def verify_forward_cascade(steps: int = 4) -> list[str]:
+    print("=== 1. VORWÄRTS-KASKADE & LÄNGENGESETZ (L_{k+1} = 2*L_k + 2) ===")
+    current = "12345"
+    generated = [current]
+
+    for k in range(steps):
+        nxt = ascii_hex_step(current)
+        expected_len = 2 * len(current) + 2
+        assert len(nxt) == expected_len, (
+            f"Längenbruch in Stufe {k + 1}: {len(nxt)} != {expected_len}"
+        )
+        assert nxt == EXPECTED_CASCADE[k + 1], (
+            f"Abweichung in Stufe {k + 1}:\n  Ist:  {nxt}\n  Soll: {EXPECTED_CASCADE[k + 1]}"
+        )
+        hex_digits = len(nxt) - 2
+        byte_len = hex_digits // 2
+        bit_len = byte_len * 8
+        count_3 = nxt[2:].count("3")
+        ratio_3 = (count_3 / hex_digits) * 100.0
+        print(
+            f"Stufe {k + 1}: len={len(nxt):3d} | hex_digits={hex_digits:3d} | "
+            f"bytes={byte_len:2d} ({bit_len:3d} Bit) | '3'-Anteil={count_3}/{hex_digits} ({ratio_3:5.1f}%) | MATCH=True"
+        )
+        current = nxt
+        generated.append(current)
+    return generated
+
+
+def verify_backward_collapse(top_hex: str, steps: int = 4) -> str:
+    print("\n=== 2. DETERMINISTISCHER KOLLAPS (432 Bit -> '12345') ===")
+    current = top_hex
+    for k in range(steps, 0, -1):
+        prev = ascii_hex_unfold(current)
+        assert prev == EXPECTED_CASCADE[k - 1], (
+            f"Kollaps-Fehler bei Rückschritt {k}: {prev}"
+        )
+        preview = prev if len(prev) <= 40 else f"{prev[:20]}...{prev[-12:]}"
+        print(f"Rückschritt {k} -> {k - 1}: len={len(prev):3d} | Inhalt={preview}")
+        current = prev
+    assert current == "12345"
+    print(f"Endresultat nach Kollaps: '{current}' (Entropie = identisch zur 5-Byte-Basis)")
+    return current
+
+
+def verify_sator_anchors() -> None:
+    print("\n=== 3. SATOR-5x5-ABGLEICH & AREPO-SPRUNGPFAD ===")
+    sator_num = [
+        [1, 2, 3, 4, 5],
+        [2, 5, 6, 7, 4],
+        [3, 6, 8, 6, 3],
+        [4, 7, 6, 5, 2],
+        [5, 4, 3, 2, 1],
+    ]
+    row_sums = [sum(r) for r in sator_num]
+    main_diag = sum(sator_num[i][i] for i in range(5))
+    anti_diag = sum(sator_num[i][4 - i] for i in range(5))
+    diag_diff = anti_diag - main_diag
+
+    print(f"SATOR Zeilensummen: {row_sums} (Anker: 15, 24, 26)")
+    print(f"SATOR Diagonalen:   Haupt={main_diag}, Neben={anti_diag}, Differenz={diag_diff}")
+
+    # Kaskaden-Anker prüfen
+    assert len(EXPECTED_CASCADE[0]) == 5
+    assert len(EXPECTED_CASCADE[1]) == diag_diff  # 12
+    assert len(EXPECTED_CASCADE[2]) - 2 == row_sums[1]  # 24
+    assert len(EXPECTED_CASCADE[2]) == row_sums[2]  # 26
+
+    # AREPO griechisch: A=1, R=17, E=5, P=16, O=24
+    arepo = [1, 17, 5, 16, 24]
+    arepo_deltas = [arepo[i + 1] - arepo[i] for i in range(len(arepo) - 1)]
+    assert sum(arepo) == 63 == 64 - 1
+    assert arepo[0] + arepo[-1] == 25
+    print(f"AREPO Griechisch:   Werte={arepo}, Summe={sum(arepo)} (64-1), Klammer A+O={arepo[0]+arepo[-1]}")
+    print(f"AREPO Sprungpfad:   Deltas={arepo_deltas}")
+
+
+if __name__ == "__main__":
+    generated = verify_forward_cascade(4)
+    verify_backward_collapse(generated[-1], 4)
+    verify_sator_anchors()
+    print("\nALLE PRÜFUNGEN ERFOLGREICH BESTANDEN.")
