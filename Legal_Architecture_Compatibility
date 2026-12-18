@@ -1,0 +1,56 @@
+class LegalArchitectureCompatibilityModel:
+    """
+    Simuliert den strukturellen Output und die rechtsstaatliche Konsistenz bei der
+    Anwendung rechtlicher Rahmenbedingungen auf digitale Infrastrukturen.
+    """
+    def __init__(self, 
+                 naive_physical_analogy_mode: bool = True, # Wenn True: Physische Konzepte (Sache, Ort) werden 1:1 aufgezwungen
+                 architecture_awareness: float = 0.1):     # Grad des Verständnisses für Protokolle und Zustandslosigkeit (0.0 bis 1.0)
+        self.naive_physical_analogy_mode = naive_physical_analogy_mode
+        self.architecture_awareness = architecture_awareness
+
+    def evaluate_jurisprudential_coherence(self) -> dict:
+        # 1. Bestimmung der strukturellen Reibung (Fehlallokation von Rechten und Pflichten)
+        if self.naive_physical_analogy_mode:
+            systemic_friction = (1.0 - self.architecture_awareness) * 9.5
+            jurisprudence_type = "Naive physische Analogie ('Vibe Law' / Gut gemeint, aber strukturell destruktiv)"
+            consequence = "Rechtliche Fiktion kollidiert mit der Physik des Netzwerks (z.B. Zensur-Anordnungen auf IP-Ebene)"
+            regulatory_byproducts = "Hohe Kollateralschäden, Kriminalisierung von Infrastruktur-Providern, Fragmentierung"
+        else:
+            systemic_friction = (1.0 - self.architecture_awareness) * 1.5
+            jurisprudence_type = "Strukturkompatible Rechtsanwendung (Architecture-Aware Jurisprudence)"
+            consequence = "Das Recht setzt an den tatsächlichen Kontrollpunkten an (Vollstreckung an Schnittstellen statt Protokollen)"
+            regulatory_byproducts = "Minimal; Wahrung von Grundrechten und technischer Integrität"
+
+        # 2. Rechtsstaatlicher Konsistenz-Index (0 bis 100%)
+        # Wenn das Gesetz die Physik des Regelungsgegenstands ignoriert, sinkt die Vorhersehbarkeit und logische Integrität
+        if self.naive_physical_analogy_mode:
+            consistency_index = self.architecture_awareness * 100.0
+            rule_of_law_compliance = "Gefährdet (Erosion des Bestimmtheitsgebots durch vage Metaphern)"
+        else:
+            consistency_index = 90.0 + (self.architecture_awareness * 10.0)
+            rule_of_law_compliance = "Vollständig gewährleistet (Systemische Kontinuität ohne logische Brüche)"
+
+        return {
+            "Angewandter juristischer Ansatz": jurisprudence_type,
+            "Systemische Reibung / Dysfunktionalität": f"{systemic_friction:.2f} (Skala 0-10)",
+            "Rechtsstaatliche Konsistenz (Integrität)": f"{consistency_index:.1f}%",
+            "Praktische Konsequenz im System": consequence,
+            "Regulatorische Nebeneffekte (Kollateralschäden)": regulatory_byproducts,
+            "Kompatibilität mit dem Rechtsstaatsprinzip": rule_of_law_compliance
+        }
+
+# --- Simulation der beiden rechtsökonomischen Ansätze ---
+print("=== SZENARIO 1: DER KLASSISCHE KATEGORIENFEHLER ('VIBE LAW') ===\n")
+vibe_law_scenario = LegalArchitectureCompatibilityModel(naive_physical_analogy_mode=True, architecture_awareness=0.05)
+res_vibe = vibe_law_scenario.evaluate_jurisprudential_coherence()
+for k, v in res_vibe.items():
+    print(f"  {k:55}: {v}")
+
+print("\n" + "="*115 + "\n")
+
+print("=== SZENARIO 2: STRUKTURKOMPATIBLE RECHTSANWENDUNG ===\n")
+aware_law_scenario = LegalArchitectureCompatibilityModel(naive_physical_analogy_mode=False, architecture_awareness=0.95)
+res_aware = aware_law_scenario.evaluate_jurisprudential_coherence()
+for k, v in res_aware.items():
+    print(f"  {k:55}: {v}")
