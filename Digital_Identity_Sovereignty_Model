@@ -1,0 +1,57 @@
+class DigitalIdentitySovereigntyModel:
+    """
+    Modelliert die Verwundbarkeit digitaler Identitäten bei Plattform-Monopolen (Vigilantismus)
+    im Vergleich zu rechtsstaatlich geschützten, kontinuierlichen Identitätsstrukturen.
+    """
+    def __init__(self, 
+                 unilateral_termination_allowed: bool = True, # AGB erlauben fristlose Kündigung ohne Richtervorbehalt
+                 sso_dependency_factor: float = 0.8,         # Anteil der Drittanbieter-Logins, die an einer Haupt-E-Mail hängen
+                 due_process_guaranteed: bool = False):       # Recht auf Gehör, staatliche Aufsicht vor Identitätsentzug
+        self.unilateral_termination_allowed = unilateral_termination_allowed
+        self.sso_dependency_factor = sso_dependency_factor
+        self.due_process_guaranteed = due_process_guaranteed
+
+    def simulate_identity_vulnerability(self) -> dict:
+        # 1. Berechnung des digitalen Existenzbedrohungs-Faktors (Cascading Failure)
+        # Wenn eine zentrale Identität (z.B. Google-Account) gesperrt wird, bricht der Zugriff auf verbundene Dienste ein
+        if self.unilateral_termination_allowed:
+            systemic_vulnerability = self.sso_dependency_factor * 100.0
+            rule_of_law_status = "Kollaps (Private Selbstjustiz/Vigilantismus hebelt Eigentum und Handlungsfreiheit aus)"
+            platform_role = "Privater Zensor & Hilfsrichter (Usurpation der Justizgewalt)"
+        else:
+            systemic_vulnerability = 0.0
+            rule_of_law_status = "Gewährleistet (Unentziehbarkeit der digitalen Grundexistenz)"
+            platform_role = "Reiner Infrastruktur-Dienstleister (Performance-Fokus ohne Verhaltenskontrolle)"
+
+        # 2. Rechtsstaatlicher Due-Process-Test
+        if self.due_process_guaranteed:
+            identity_binding = "Staatlich emittiert, kontinuierlich, gerichtlich geschützt (z.B. eID, BGB-Schutz)"
+            remedy_path = "Einstweiliger Rechtsschutz vor ordentlichen Gerichten (Verbot der Willkürsperre)"
+        else:
+            identity_binding = "Proprietäres Token-Lehen (Plattform-Gnade, jederzeit widerrufbar)"
+            remedy_path = "Nutzloses Standard-Support-Formular / Algorithmischer Loop ohne Rechtsschutz"
+
+        return {
+            "Plattform-Rolle bei der Verhaltensüberwachung": platform_role,
+            "Kettenreaktions-Risiko bei SSO-Sperrung (Cascading Failure)": f"{systemic_vulnerability:.1f}% aller digitalen Dienste bedroht",
+            "Sicherung des rechtsstaatlichen Verfahrens (Due Process)": "Ja" if self.due_process_guaranteed else "Nein",
+            "Rechtlicher Status der Identität": identity_binding,
+            "Effektiver Rechtsschutz des Nutzers": remedy_path,
+            "Kompatibilität mit dem Rechtsstaatsprinzip": rule_of_law_status
+        }
+
+# --- Simulation Szenario 1: Status Quo (Plattform-Vigilantismus & Identitäts-Sperrung) ---
+print("=== SZENARIO 1: DERZEITIGER PLATTFORM-VIGILANTISMUS (SSO-FALLE) ===\n")
+platform_monopoly = DigitalIdentitySovereigntyModel(unilateral_termination_allowed=True, sso_dependency_factor=0.85, due_process_guaranteed=False)
+res_monopoly = platform_monopoly.simulate_identity_vulnerability()
+for k, v in res_monopoly.items():
+    print(f"  {k:70}: {v}")
+
+print("\n" + "="*120 + "\n")
+
+# --- Simulation Szenario 2: Rechtsstaatliche Identitätssouveränität ---
+print("=== SZENARIO 2: RECHTSSTAATLICHE IDENTITÄTSSOUVERÄNITÄT ===\n")
+sovereign_identity = DigitalIdentitySovereigntyModel(unilateral_termination_allowed=False, sso_dependency_factor=0.0, due_process_guaranteed=True)
+res_sovereign = sovereign_identity.simulate_identity_vulnerability()
+for k, v in res_sovereign.items():
+    print(f"  {k:70}: {v}")
