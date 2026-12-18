@@ -1,0 +1,53 @@
+{
+  "title": "Isomorphie zwischen dem 5x5-SATOR-Gitter und der rekursiven ASCII-Hex-Kaskade",
+  "system_comparison": {
+    "ascii_hex_cascade": "Offenes, exponentielles Expansionssystem",
+    "sator_grid": "Geschlossenes, rotationssymmetrisches Faltungssystem"
+  },
+  "anchor_mappings": [
+    {
+      "id": 1,
+      "name": "Die Hüll-Kern-Differenz",
+      "cascade_level": 1,
+      "anchor_value": 12,
+      "symbol": "L_1 = 12",
+      "cascade_description": "Die Transformation von '12345' erzeugt eine String-Länge von 12.",
+      "sator_isomorphism": {
+        "calculation": "Nebendiagonale (32) - Hauptdiagonale (20) = 12",
+        "meaning": "Struktureller Spannungsgradient zwischen dem äußeren Schutzmantel (Hülle) und dem invarianten Zentrum (Kern)."
+      }
+    },
+    {
+      "id": 2,
+      "name": "Das SATOR-Kreuz und die Mittelachse",
+      "cascade_level": 2,
+      "anchor_value": 26,
+      "symbol": "L_2 = 26",
+      "cascade_description": "Die zweite Transformation bläht den String auf eine Gesamtlänge von 26 Zeichen auf.",
+      "sator_isomorphism": {
+        "central_axis": {
+          "word": "TENET",
+          "numerical_sum": 26
+        },
+        "without_prefix": {
+          "prefix_removed": "0x",
+          "remaining_hex_digits": 24,
+          "equivalent": "Summe der symmetrischen Randelemente (OPERA / AREPO)"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "name": "Die Gesamt-Matrix",
+      "cascade_level": 3,
+      "anchor_value": 54,
+      "symbol": "L_3 = 54",
+      "cascade_description": "Die dritte Rekursionsebene erreicht eine Länge von 54 Zeichen.",
+      "sator_isomorphism": {
+        "base_structure": "5 Wörter à 5 Buchstaben (25 Zeichen)",
+        "calculation": "25 + 25 (inverse Rückkopplungsachsen und Spiegelungen) + 4 (Randübergänge) = 54",
+        "equivalent": "SATOR + OPERA + TENET + AREPO + ROTAS im Flussbett"
+      }
+    }
+  ]
+}
