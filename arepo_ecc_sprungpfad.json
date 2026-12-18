@@ -1,0 +1,100 @@
+{
+  "titel": "AREPO-Sprungpfad: Diskrete Trajektorie und ECC-Gitter-Isomorphie",
+  "beschreibung": "Strukturelle Abbildung der griechischen Buchstabenwerte von AREPO als diskrete Trajektorie über die Positionen 1 bis 5 im Vergleich zur aufsteigenden Wertordnung und der gespiegelten OPERA-Kurve.",
+  "griechische_buchstabenwerte": {
+    "A": { "name": "Alpha", "wert": 1 },
+    "R": { "name": "Rho", "wert": 17 },
+    "E": { "name": "Epsilon", "wert": 5 },
+    "P": { "name": "Pi", "wert": 16 },
+    "O": { "name": "Omega", "wert": 24 }
+  },
+  "summen_und_anker": {
+    "arepo_summe": 63,
+    "register_bezug": "64 - 1 (höchster Index 0..63 eines 64-Bit- bzw. 8x8-Rasters)",
+    "klammer_a_plus_o": 25,
+    "kern_r_plus_e_plus_p": 38,
+    "kern_zerlegung": {
+      "R_plus_E": 22,
+      "P": 16
+    }
+  },
+  "wert_ordnung_aufsteigend": {
+    "sequenz": [
+      { "buchstabe": "A", "name": "Alpha", "wert": 1 },
+      { "buchstabe": "E", "name": "Epsilon", "wert": 5 },
+      { "buchstabe": "P", "name": "Pi", "wert": 16 },
+      { "buchstabe": "R", "name": "Rho", "wert": 17 },
+      { "buchstabe": "O", "name": "Omega", "wert": 24 }
+    ],
+    "werte": [1, 5, 16, 17, 24],
+    "differenzen": [4, 11, 1, 7]
+  },
+  "arepo_trajektorie": {
+    "wort": "AREPO",
+    "werte_sequenz": [1, 17, 5, 16, 24],
+    "sprung_deltas": [16, -12, 11, 8],
+    "schritte": [
+      {
+        "position": 1,
+        "buchstabe": "A",
+        "name": "Alpha",
+        "wert": 1,
+        "delta_zum_naechsten": 16,
+        "richtung": "Sprung nach oben"
+      },
+      {
+        "position": 2,
+        "buchstabe": "R",
+        "name": "Rho",
+        "wert": 17,
+        "delta_zum_naechsten": -12,
+        "richtung": "Rücksprung nach unten"
+      },
+      {
+        "position": 3,
+        "buchstabe": "E",
+        "name": "Epsilon",
+        "wert": 5,
+        "delta_zum_naechsten": 11,
+        "richtung": "Sprung nach oben"
+      },
+      {
+        "position": 4,
+        "buchstabe": "P",
+        "name": "Pi",
+        "wert": 16,
+        "delta_zum_naechsten": 8,
+        "richtung": "Abschlusssprung"
+      },
+      {
+        "position": 5,
+        "buchstabe": "O",
+        "name": "Omega",
+        "wert": 24,
+        "delta_zum_naechsten": null,
+        "richtung": "Endpunkt"
+      }
+    ]
+  },
+  "opera_spiegelung": {
+    "wort": "OPERA",
+    "werte_sequenz": [24, 16, 5, 17, 1],
+    "sprung_deltas": [-8, -11, 12, -16]
+  },
+  "strukturelle_ecc_analogie": {
+    "nachbarschaftstrennung": {
+      "beschreibung": "Direkte Nachbarn im Zahlenraum werden auf der Kurve getrennt.",
+      "beispiel_werte": [16, 17],
+      "beispiel_buchstaben": ["Pi", "Rho"],
+      "abstand_im_zahlenraum": 1,
+      "verhalten_in_arepo": "Das System springt zuerst auf 17 (R), fällt um -12 zurück auf 5 (E) und erreicht erst an Position 4 den Wert 16 (P) — analog zu aufeinanderfolgenden Skalaren d und d+1 auf einer ECC-Kurve."
+    },
+    "diskretes_punktgitter": {
+      "konzept": "Waffle Iron / diskretes Punktgitter statt stetiger Kurve",
+      "beschreibung": "Statt stetiger Nähe zwischen d*G und (d+1)*G springen die Koordinaten scheinbar unzusammenhängend über das diskrete Gitter."
+    },
+    "zweiseitige_symmetrie_und_begradigung": {
+      "beschreibung": "Während die Sprünge auf der X-Achse (1 -> 17 -> 5 -> 16 -> 24) chaotisch wirken, ist der Pfad in der 5x5-Matrix durch OPERA (24 -> 16 -> 5 -> 17 -> 1) exakt gespiegelt und lässt sich durch Projektion auf die geordnete Achse (1, 5, 16, 17, 24) sofort wieder begradigen."
+    }
+  }
+}
