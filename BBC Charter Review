@@ -1,0 +1,33 @@
+{
+  "document_reference": {
+    "title": "BBC Charter Review public consultation: summary of responses",
+    "url": "https://www.gov.uk/government/consultations/britains-story-the-next-chapter-the-bbc-royal-charter-review-green-paper-and-public-consultation/public-feedback/bbc-charter-review-public-consultation-summary-of-responses",
+    "issuing_department": "DCMS",
+    "comparison_baseline": "White Paper"
+  },
+  "demographic_data_collection": {
+    "published_in": "Summary of Responses",
+    "reported_figures": {
+      "white_respondents_share": "94%",
+      "over_65_respondents_share": "55%",
+      "underrepresented_groups_noted": [
+        "Asian respondents",
+        "Black respondents"
+      ],
+      "benchmark": "Census"
+    },
+    "analytical_limitation": "Explicitly steps back from breaking down any policy preferences along demographic lines."
+  },
+  "policy_and_procedural_critique": {
+    "characterized_pattern": "Intrusive, irrelevant demographic data collection followed by ignoring the data in public-facing policy analysis.",
+    "assessment": "Theatre performed in the name of a public consultation; described as disgusting and misguided.",
+    "government_framing": {
+      "claimed_legitimacy": "Inclusive, data-driven public consultation",
+      "actual_usage": "Uses unadjusted headline totals to justify a predetermined Charter framework."
+    },
+    "predetermined_outcomes": [
+      "Permanent Charter",
+      "New mandatory national media licence for all households"
+    ]
+  }
+}
