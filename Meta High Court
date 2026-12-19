@@ -1,0 +1,27 @@
+{
+  "case_context": {
+    "parties_challenging": [
+      "Meta",
+      "CCIA"
+    ],
+    "statute": "Online Safety Act (OSA)",
+    "court": "High Court"
+  },
+  "claimants_argument": {
+    "core_proposition": "Parliament should not be taken to have subverted the common law doctrine of joint and several liability without unmistakably clear statutory language.",
+    "traditional_definition": "Multiple parties share responsibility for a single, fixed liability."
+  },
+  "high_court_ruling": {
+    "outcome": "Rejected",
+    "reasoning": "The OSA does not import common law tort or contract rules; it constructs a bespoke regulatory penalty framework.",
+    "statutory_structure": {
+      "Schedule 15": "Governs who is liable",
+      "Schedule 13": "Separately governs how much the maximum penalty can be"
+    }
+  },
+  "rule_of_law_critique": {
+    "assessment": "In the current corrupted English public law, this is legally not possible but nevertheless practiced.",
+    "stated_cause": "Parliament thinks it is sovereign when it is not, and therefore assumes it should not be bound to use legal terms according to their traditional common law definitions when creating a new statutory scheme.",
+    "conclusion": "Incompatible with the rule of law."
+  }
+}
