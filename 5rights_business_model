@@ -1,0 +1,46 @@
+{
+  "core_thesis": "They monetize public shame and taboos.",
+  "deflection_mechanism": {
+    "labels_used": [
+      "child protection",
+      "fighting CSAM"
+    ],
+    "deflected_questions": [
+      "jurisdictional limits",
+      "legal basis",
+      "proportionality"
+    ],
+    "effect": "The taboo does not primarily protect the victims, but rather shields the structure behind it from any rule-of-law scrutiny."
+  },
+  "entity_profile": {
+    "organization": "5Rights",
+    "financials": {
+      "annual_income": "£1.83 million",
+      "income_sources": [
+        "grants",
+        "donations"
+      ],
+      "general_reserves": "over £1.51 million"
+    },
+    "stated_exclusion": "Does not fund direct individual case support",
+    "actual_function": "International lobbying and standardization apparatus",
+    "activities": [
+      "Over 70 events in more than 15 countries",
+      "Papers for the Prime Minister’s Office Policy Unit",
+      "Leading the 25+ NGO coalition on the Online Safety Act",
+      "IEEE and ISO standards",
+      "Interventions in the EU AI Act and DSA"
+    ]
+  },
+  "systemic_dynamics": {
+    "politics": "Outsources its tasks",
+    "corporations": "Buy themselves freedom from liability",
+    "foundations_and_authorities": "Pump funding into the system",
+    "outcome": "The organizations turn a societal taboo subject into a permanently growing, self-legitimizing market for regulation, standards, and control."
+  },
+  "rule_of_law_assessment": {
+    "jurisdiction": "England",
+    "evaluation": "Abuse of law; disgusting and unbearable to observe.",
+    "conclusion": "They do not realize how the Rule of Law in England has been corrupted by these actions."
+  }
+}
