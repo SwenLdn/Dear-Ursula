@@ -1,0 +1,20 @@
+import pandas as pd
+
+# Modellierung der Angaben über die Organisationen
+org_assertions_data = [
+    {
+        "Organization": "5Rights",
+        "Assertion_Type": "Control & Lobbying Operation",
+        "Guise": "Charity and Taboos",
+        "Intended_Concealment": "Abuse"
+    },
+    {
+        "Organization": "IWF (Internet Watch Foundation)",
+        "Assertion_Type": "Control & Lobbying Operation",
+        "Guise": "Charity and Taboos",
+        "Intended_Concealment": "Abuse"
+    }
+]
+
+df_org_assertions = pd.DataFrame(org_assertions_data)
+display(df_org_assertions)
