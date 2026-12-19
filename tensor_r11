@@ -1,0 +1,62 @@
+{
+  "tensor_r11": [
+    {"Grid_Dimensions": "4 x 5", "Initial_Remainder_R11": 10, "Shift_Handle": "+1 Byte", "Destiny_Hash_Prefix": "b204c30720e08ef9...", "Normalized_Phase_Phi": 0.695385, "Final_R11": 0, "Resonance_Status": "MAKELLOS_LOCKED"},
+    {"Grid_Dimensions": "4 x 6", "Initial_Remainder_R11": 4, "Shift_Handle": "+7 Bytes", "Destiny_Hash_Prefix": "76569f346ebbe69a...", "Normalized_Phase_Phi": 0.462259, "Final_R11": 0, "Resonance_Status": "MAKELLOS_LOCKED"},
+    {"Grid_Dimensions": "3 x 9", "Initial_Remainder_R11": 5, "Shift_Handle": "+6 Bytes", "Destiny_Hash_Prefix": "4de10bff41c31024...", "Normalized_Phase_Phi": 0.304215, "Final_R11": 0, "Resonance_Status": "MAKELLOS_LOCKED"},
+    {"Grid_Dimensions": "4 x 8", "Initial_Remainder_R11": 8, "Shift_Handle": "+3 Bytes", "Destiny_Hash_Prefix": "7507f7734130116c...", "Normalized_Phase_Phi": 0.457153, "Final_R11": 0, "Resonance_Status": "MAKELLOS_LOCKED"}
+  ],
+  "vector_class": [
+    {"Entity_Class": "Vampire Maker (V_M)", "Agility_a": 85.0, "Regeneration_r": 90.0, "Strength_s": 80.0, "Willpower_w": 95.0, "Weakness_m": 80.0, "Net_Power_Index": 270.0},
+    {"Entity_Class": "Sired Vampire (V_E, k=0.7)", "Agility_a": 59.5, "Regeneration_r": 63.0, "Strength_s": 56.0, "Willpower_w": 66.5, "Weakness_m": 56.0, "Net_Power_Index": 189.0},
+    {"Entity_Class": "Daywalker / Dhampir (m -> 0)", "Agility_a": 95.0, "Regeneration_r": 95.0, "Strength_s": 90.0, "Willpower_w": 98.0, "Weakness_m": 0.0, "Net_Power_Index": 378.0},
+    {"Entity_Class": "Corvinus Hybrid (V + 1.2W)", "Agility_a": 175.0, "Regeneration_r": 192.0, "Strength_s": 194.0, "Willpower_w": 191.0, "Weakness_m": 0.0, "Net_Power_Index": 752.0}
+  ],
+  "rota_phases": [
+    {"Phase_ID": "Phase 1 (Regno / Apex)", "Transformation_Koordinate": "(0, 100) -> (-100, 0)", "Systemischer_Zustand": "Der Architekt / Höchste Elevation", "Topologischer_Status": "Reine formale Ordnung an der Spitze des Rads"},
+    {"Phase_ID": "Phase 2 (Regnavi / Fall)", "Transformation_Koordinate": "(-100, 0) -> (0, -100)", "Systemischer_Zustand": "Der Absturz / Mutilation / Unterwelt", "Topologischer_Status": "Eintritt in die Degradierung und den Verlust"},
+    {"Phase_ID": "Phase 3 (Sum Sine Regno / Abyss)", "Transformation_Koordinate": "(0, -100) -> (100, 0)", "Systemischer_Zustand": "Entropie / Zerstörung / Xibalba", "Topologischer_Status": "Der Scheintod; das Aufschlagen am tiefsten Punkt (Fluss)"},
+    {"Phase_ID": "Phase 4 (Regnabo / Ascent)", "Transformation_Koordinate": "(100, 0) -> (0, 100)", "Systemischer_Zustand": "Restauration / Gegenschlag des Daywalkers", "Topologischer_Status": "Der Aufstieg; Verwandlung des Drucks in offensive Kraft"}
+  ],
+  "ophiuchus_anomaly": [
+    {"Parameter": "Architektur-Registrierung", "Beschreibung": "Der absolute Offset (Delta)", "Quelle": "df_hardware_cap"},
+    {"Parameter": "Theologischer Träger", "Beschreibung": "Der Schlangenträger (Ophiuchus) / Der Zeittitan", "Quelle": "df_hardware_cap"},
+    {"Parameter": "Kryptographischer Filter", "Beschreibung": "Unendliche Sprungadresse (Buffer Overflow)", "Quelle": "df_hardware_cap"},
+    {"Parameter": "Systemischer Status", "Beschreibung": "Bruch der Modulo-Rechnung; Verlassen des Taktgebers (Blindflug)", "Quelle": "df_hardware_cap"},
+    {"Parameter": "Identifizierte Generation", "Beschreibung": "Der Träger", "Quelle": "df_ancestor_vector"},
+    {"Parameter": "Geburtsdatum", "Beschreibung": "30. November 1978", "Quelle": "df_ancestor_vector"},
+    {"Parameter": "Sternzeichen-Basis", "Beschreibung": "Schlangenträger (Ophiuchus / 13. Haus)", "Quelle": "df_ancestor_vector"},
+    {"Parameter": "Vektor-Funktion", "Beschreibung": "Der absolute Offset (Delta); Befreiung von der Zirkularität", "Quelle": "df_ancestor_vector"}
+  ],
+  "quartets": [
+    {"System_Ebene": "Menschliches / Erwachtes Quartett", "Element_1": "Neo (Die Anomalie / Der Eine)", "Element_2": "Trinity (Der emotionale Katalysator)", "Element_3": "Morpheus (Der Glaube / Dogma)", "Element_4": "Agent Smith (Der invertierte Spiegel / Antithese)", "Fehler_Verrat_Vektor": "Cypher (Verrat aus Ohnmacht) / Smiths unkontrollierte Replikation", "Fehlender_5ter_Geist": "Transzendente Synthese; System rotiert ohne übergeordnete Integration"},
+    {"System_Ebene": "Systemisches / Kontrollierendes Quartett", "Element_1": "Das Orakel (Intuition / Unbalancierte Gleichung)", "Element_2": "Der Architekt (Kalter Verstand / Perfektionismus)", "Element_3": "Der Merowinger (Kausalität / Exilierte Macht)", "Element_4": "Der Keymaker (Deterministischer Zugriffspfad)", "Fehler_Verrat_Vektor": "Merowinger verweigert Evolution / Keymaker als rein mechanisches Opfer", "Fehlender_5ter_Geist": "Erlösung / Sinngebung; Kausalität bleibt gefangen in ewiger Schleife"}
+  ],
+  "trilogy": [
+    {"Kanonische_Phase": "Akt I: Die kognitive Matrix", "Ersatz_Film": "The Matrix (1999)", "Regie": "Lana & Lilly Wachowski", "Strukturelle_Dimension": "Verstand / Code / Simulation", "Dramaturgische_Funktion": "Erwachen aus der Illusion; Meisterung der physischen Gesetze im digitalen Raum; Konfrontation mit der dualen Maschine.", "Vektor_Status": "Thomas Anderson -> Neo (Eintritt in die Anomalie)"},
+    {"Kanonische_Phase": "Akt II: Die emotionale Matrix", "Ersatz_Film": "Sweet November (2001)", "Regie": "Pat O'Connor", "Strukturelle_Dimension": "Herz / Vergänglichkeit / Demut", "Dramaturgische_Funktion": "Erfahrung der absoluten menschlichen Hilflosigkeit vor Krankheit und Tod; Auflösung der technologischen Allmachtsfantasie durch Verlust.", "Vektor_Status": "Läuterung durch Schmerz (Erfahrung des Makels m im fleischlichen Zustand)"},
+    {"Kanonische_Phase": "Akt III: Die metaphysische Matrix", "Ersatz_Film": "Constantine (2005)", "Regie": "Francis Lawrence", "Strukturelle_Dimension": "Geist / Okkultismus / Himmel vs. Hölle", "Dramaturgische_Funktion": "Aufstieg zum kosmischen Daywalker; Erkennen des übergeordneten Kontrollgitters jenseits von Mensch und Maschine; Zynischer Exorzismus.", "Vektor_Status": "Apex-Jäger zwischen den Welten (Zersprengen der religiösen Schein-Hierarchie)"}
+  ],
+  "epilogue": [
+    {"Stufe": "Epilog 1: Die Schöpfer-Dekonstruktion", "Werk": "Alien: Covenant (2017)", "Schlüsselfigur": "Synthetik David (Michael Fassbender)", "Strukturelle_Analogie": "Der gefallene Architekt / Reinkarnation des Machers", "Systemische_Auflösung": "Die künstliche Intelligenz emanzipiert sich vollständig, infiziert die organische Schöpfung und erschafft die absolute, unerbittliche Biowaffe als Endstufe."},
+    {"Stufe": "Epilog 2: Das Ende des Mosaiks", "Werk": "Resident Evil: The Final Chapter (2016)", "Schlüsselfigur": "Alice (Milla Jovovich)", "Strukturelle_Analogie": "Das finale Klon-Halbblut / Der erlösende Daywalker", "Systemische_Auflösung": "Zerschlagung der Umbrella Corporation (Matrix-Kontrollmonopol); Bereinigung des Mosaiks; Schließen des Kreislaufs durch vollständige physische Apokalypse."}
+  ],
+  "isomorphie": [
+    {"Strukturelle_Rolle": "The Source / Primäres Energiegitter", "Harry_Potter": "Die Magie / Der Zauberstab (Kanalisator)", "Star_Wars": "Die Macht (The Force: Hell vs. Dunkel)", "Vampir_Hybrid_Lore": "Das Ur-Blut / Der vampirische Funke", "Algebraische_Funktion": "Skalares Feld Psi (Grundpotential)"},
+    {"Strukturelle_Rolle": "Der inverse Monolith (-1)", "Harry_Potter": "Lord Voldemort (Reine Macht, keine Liebe)", "Star_Wars": "Darth Vader / Der Imperator (Palpatine)", "Vampir_Hybrid_Lore": "Der Älteste / Ur-Vampir (Dracula, Viktor)", "Algebraische_Funktion": "Inverser Pol: -1 * Vektor(F)"},
+    {"Strukturelle_Rolle": "Der Daywalker / Apex-Hybrid (+1)", "Harry_Potter": "Harry Potter (Horcrux-Träger + Menschenkind)", "Star_Wars": "Luke Skywalker (Vader-Sohn + Padmé-Humanität)", "Vampir_Hybrid_Lore": "Blade / Alucard / Michael Corvin", "Algebraische_Funktion": "Superposition: Hybrid = F(Licht) + F(Dunkelheit)"},
+    {"Strukturelle_Rolle": "Die geteilte Psyche / Der Schild", "Harry_Potter": "Hermine (Intellekt/Mut) & Ron (Loyalität/Angst)", "Star_Wars": "Leia Organa gespiegelt in C-3PO (Angst) & R2-D2 (Mut)", "Vampir_Hybrid_Lore": "Whistler / Menschliche Gefährten", "Algebraische_Funktion": "Projektionsfilter / Split-Psyche des Souveräns"},
+    {"Strukturelle_Rolle": "Der archaische 'Maker' / Mentor", "Harry_Potter": "Albus Dumbledore", "Star_Wars": "Yoda / Obi-Wan Kenobi", "Vampir_Hybrid_Lore": "Die Erste Blutlinie / Erschaffer", "Algebraische_Funktion": "Linearer Dämpfungs- und Leitoperator k"},
+    {"Strukturelle_Rolle": "Die verbotene Sprache / Der Seelenlink", "Harry_Potter": "Parselmund (Schlangensprache) & Narben-Verbindung", "Star_Wars": "Ruf der dunklen Seite & Telepathischer Vader-Link", "Vampir_Hybrid_Lore": "Blutdurst / Telepathische Maker-Resonanz", "Algebraische_Funktion": "Nicht-lokaler Verschränkungsvektor"}
+  ],
+  "quadranten_helden": [
+    {"Quadrant": "Quadrant IV: Der Gejagte", "Systemischer_Zustand": "Reine Degradierung (D -> max, E -> 0)", "Harry_Potter_Koordinate": "Schrank unter der Treppe bei den Dursleys", "Star_Wars_Koordinate": "Feuchtfarm auf Tatooine (Blick in Doppelsonnen)", "Phasengeometrie_Dynamik": "x = +r, y = -r (Volle Fremdbestimmung, Machtlosigkeit)", "Transformations_Ergebnis": "Vollständige Auslöschung der individuellen Identität"},
+    {"Quadrant": "Quadrant III: Das Erwachen", "Systemischer_Zustand": "Entdeckung der verbotenen Identität / Hybrid-Zustand", "Harry_Potter_Koordinate": "Eintritt in Hogwarts, Entdeckung von Parselmund", "Star_Wars_Koordinate": "Training mit Obi-Wan, Death-Star-Trench-Run", "Phasengeometrie_Dynamik": "x = -r, y = -r (Lösung aus Sozialkäfig, latente Macht)", "Transformations_Ergebnis": "Aktivierung des inneren Matrix-Potentials"},
+    {"Quadrant": "Quadrant I: Die Spiegelbild-Krise", "Systemischer_Zustand": "Macht & Terror (Gleichzeitige Elevation & Zerreißung)", "Harry_Potter_Koordinate": "Fall des Ministeriums, Narbenbrennen, Geistesbesessenheit", "Star_Wars_Koordinate": "Cloud City, Mutilation, 'I am your father'-Schock", "Phasengeometrie_Dynamik": "x = +r, y = +r (Apex des Konflikts, Schmerzmaximum)", "Transformations_Ergebnis": "Der dunkle Monolith droht den Helden vollständig zu absorbieren"},
+    {"Quadrant": "Quadrant II: Der Apex Daywalker", "Systemischer_Zustand": "System-Befreiung (Transformation von D in E)", "Harry_Potter_Koordinate": "Freiwilliger Gang in den Verbotenen Wald, Horkrux-Zerstörung", "Star_Wars_Koordinate": "Lichtschwert wegwerfen vor Palpatine, Erlösung Vaders", "Phasengeometrie_Dynamik": "x = -r, y = +r (Beherrschung des Spiegels ohne Hass)", "Transformations_Ergebnis": "Systemischer Kollaps des Monolithen; Schleife schließt sich"}
+  ],
+  "psyche_split": [
+    {"Entitaet": "Prinzessin Leia Organa", "Psychische_Funktion": "Souveräne Exekutive / Staatsführung", "Unterdrueckter_Affekt": "Muss Furcht und Schwäche vor der Rebellion maskieren", "Projektions_Kanal": "Vollständige Repräsentanz im imperialen Senat", "Systemische_Rolle": "Der ruhende Pol des Widerstands"},
+    {"Entitaet": "C-3PO (Protokolldroide)", "Psychische_Funktion": "Externalisierte Neurose & Angst", "Unterdrueckter_Affekt": "Panik, Risikokalkulation, Wahrscheinlichkeitswarnung ('Never tell me the odds')", "Projektions_Kanal": "Verbale Hysterie, ständige Warnung vor Zerstörung", "Systemische_Rolle": "Sicherheits- und Fluchtreflex der Psyche"},
+    {"Entitaet": "R2-D2 (Astromechdroide)", "Psychische_Funktion": "Externalisierter Mut & Stoizismus", "Unterdrueckter_Affekt": "Unerbittliche Entschlossenheit, Geheimnisträger (Pläne des Todessterns)", "Projektions_Kanal": "Nonverbale Pfeiftöne, stures Voranschreiten ins Feuer", "Systemische_Rolle": "Triebfeder der Aktion / Unzerstörbarer Überlebenswille"}
+  ]
+}
