@@ -1,0 +1,91 @@
+{
+  "case_reference": {
+    "case_name": "Meta v Ofcom",
+    "neutral_citation": "[2026] EWHC 3376 (Admin)",
+    "court": "High Court (Administrative Court)",
+    "references": [
+      "https://www.judiciary.uk/wp-content/uploads/2026/12/Meta-v-Ofcom-2026-EWHC-3376-Admin-FINAL.pdf",
+      "https://news.sky.com/story/metas-legal-challenge-against-ofcom-fails-13625228"
+    ]
+  },
+  "intervention_and_judicial_reasoning": {
+    "intervener": "5Rights Foundation",
+    "witness_statement": {
+      "author": "Baroness Beeban Kidron OBE",
+      "stated_scope": "5Rights' involvement in the legislative process leading to the OSA",
+      "role_in_proceedings": "Actor who helped shape the legislation in Parliament appears before the court as an intervener to explain the Act's purpose and why Ofcom requires maximum deterrent power."
+    },
+    "high_court_guiding_points": {
+      "paragraphs": "167–169",
+      "points_7_to_9": [
+        "Moral, societal, financial, and physical harms 'up to and including death'",
+        "Protection of 'children, young people, and vulnerable adults'"
+      ],
+      "evidentiary_basis": {
+        "cited_source": "Background documents, 'in particular from 5Rights'",
+        "judicial_doctrine": "Judicial notice (points treated as 'notorious')"
+      }
+    },
+    "undisputed_premise": "No party—including Meta—contested that the Online Safety Act serves to protect against harm and to protect children.",
+    "actual_legal_issues_in_dispute": [
+      {
+        "issue": "Statutory delegation / worldwide turnover",
+        "provision": "Schedule 13 para. 5(9) / Reg. 10",
+        "question": "In cases of joint and several liability, may Ofcom include the worldwide turnover of group companies completely outside the scope of regulation?"
+      },
+      {
+        "issue": "Duty of inquiry",
+        "doctrine": "Tameside duty of inquiry",
+        "question": "Did Ofcom breach its Tameside duty by failing to model the deterrent effect on a comparative basis?"
+      }
+    ],
+    "critique_of_court_approach": "Instead of strictly scrutinizing the limits of the statutory delegation, the court uses the emotional backdrop of danger ('serious harm to children', 'up to and including death') as an interpretive background to grant Ofcom, as a 'specialist regulator', maximum judicial deference and to declare any further examination of the principle of legality unnecessary."
+  },
+  "coalition_and_policy_alignment": {
+    "primary_actors": [
+      {
+        "name": "Baroness Beeban Kidron OBE",
+        "roles": [
+          "UK crossbench peer",
+          "Founder of the 5Rights Foundation"
+        ],
+        "iwf_governance_role": false
+      },
+      {
+        "name": "5Rights Foundation",
+        "relationship": "Coalition partner with IWF"
+      },
+      {
+        "name": "Internet Watch Foundation (IWF)",
+        "relationship": "Non-statutory body; coalition partner with Kidron and 5Rights"
+      }
+    ],
+    "key_initiatives": [
+      {
+        "year": 2021,
+        "context": "IWF data cited for strict age verification on adult websites",
+        "detail": "Removal of 27,000 instances of CSAM involving 7-to-10-year-olds; cited to highlight how language in abuse material mirrors mainstream adult pornography."
+      },
+      {
+        "year": 2023,
+        "context": "Online Safety Act debates",
+        "detail": "Kidron and 5Rights worked alongside IWF as coalition partners; supported amendments encouraging the government and Ofcom to co-designate the IWF to assist in regulating online child sexual abuse and exploitation."
+      },
+      {
+        "year": 2025,
+        "context": "Crime and Policing Bill (Committee stage)",
+        "detail": "IWF publicly backed Kidron's push to make pre-release safety testing of AI models mandatory rather than optional; she also championed specific criminal offences for possessing, creating, or distributing AI files trained on or designed to generate CSAM."
+      }
+    ]
+  },
+  "structural_analysis": {
+    "classification": "Closed self-verifying manipulative deception",
+    "loop_mechanism": [
+      "The same coalition (Baroness Kidron / 5Rights alongside the IWF) helps shape a broad, undefined statutory framework in Parliament.",
+      "The coalition enters the courtroom in Meta v. Ofcom as an intervener citing its own legislative involvement to tell the court what the Act requires.",
+      "The statutory goal (protecting children from serious harm) is treated as self-justifying.",
+      "Challenges to the means—such as sweeping unrelated global group revenues into penalty caps under Reg. 10 or relying on a non-statutory body—are drowned out by the moral premise.",
+      "The loop only ever checks itself against its own stated intentions."
+    ]
+  }
+}
