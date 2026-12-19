@@ -1,0 +1,40 @@
+import pandas as pd
+
+# 1. Datenmodell für die Analyse der moralischen Hysterie und Kontrollmechanismen
+hysteria_data = {
+    "Analyse-Dimension": [
+        "1. Geografische Chiffre",
+        "2. Legitimitäts-Währung",
+        "3. Regulatives Hebel-Instrument",
+        "4. Systemisches Resultat",
+        "5. Technische Konsequenz"
+    ],
+    "Offizielles Narrativ / Framing": [
+        "Westminster (SW1A 0AA) als Hort rationaler, proportionaler Gesetzgebung im Dienst der Bürger.",
+        "Schaffung von sicheren Online-Räumen ('make services safer for individuals in the United Kingdom').",
+        "BBC White Paper & OSA: Schutz von Minderjährigen vor Schaden ('harm to minors') als zwingender regulatorischer Auftrag.",
+        "Schutz gefährdeter Gruppen legitimiert lückenlose Überwachung und staatliche Aufsichtsmacht.",
+        "Verschlüsselung und Anonymität werden formal respektiert, solange sie 'Sicherheitsprüfungen' nicht im Weg stehen."
+    ],
+    "Analytische Realität (Hysteria Lane)": [
+        "'Hysteria Lane': Ein durch moralische Panik und obsessionelle Diskurse gelähmter politischer Raum.",
+        "Instrumentalisierung eines unhintergehbaren Tabus (Kindesmissbrauch) zur moralischen Blockade jeder Kritik.",
+        "Nutzung emotionalisierter Einzelfälle als Blankoscheck für weitreichende administrative Eingriffsbefugnisse.",
+        "Vollständiger Verlust der Verhältnismäßigkeit; administrative Selbstermächtigung der Behörden (z. B. Ofcom).",
+        "Systematische Demontage des digitalen Briefgeheimnisses und der Verschlüsselungs-Integrität unter dem Deckmantel des Kinderschutzes."
+    ],
+    "Biopolitischer Mechanismus": [
+        "Räumliche und diskursive Einkapselung der politischen Elite in selbstrechtfertigenden Kontrollschleifen.",
+        "Das Tabu fungiert als absolute moralische Währung; wer die Verhältnismäßigkeit einfordert, wird als Komplize gebrandmarkt.",
+        "Emotionale Aufladung neutralisiert den juristischen Scrutiny-Prozess und hebelt klassische Common-Law-Standards aus.",
+        "Etablierung eines permanenten Ausnahmezustands, in dem die Absicht die unbegrenzten Mittel heiligt.",
+        "Schaffung einer technokratischen Überwachungsinfrastruktur ohne präzise verfassungsrechtliche Grenzen."
+    ]
+}
+
+# 2. DataFrame erzeugen und formatieren
+df_hysteria_model = pd.DataFrame(hysteria_data)
+pd.set_option('display.max_colwidth', None)
+
+print("=== Python-Modell: Analyse der biopolitischen Kontroll-Obsession (Hysteria Lane) ===")
+display(df_hysteria_model)
