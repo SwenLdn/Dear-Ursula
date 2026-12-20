@@ -8,6 +8,7 @@ class Track:
     duration: str
     artist: str
     isrc: str
+    link: str = None
 
 @dataclass
 class Album:
@@ -34,12 +35,12 @@ album_data = Album(
     primary_genre="Pop",
     secondary_genre="Pop",
     tracks=[
-        Track(1, "Mermaid's Jest", "03:17", "SwenLdn", "TCAJZ2583439"),
-        Track(2, "Holy Crab", "02:17", "SwenLdn", "TCAJY2583448"),
-        Track(3, "Freaky Mermaid Heat", "02:48", "SwenLdn", "TCAJY2583459"),
-        Track(4, "It's Shrimps I Follow", "03:27", "SwenLdn", "TCAJY2583469"),
-        Track(5, "The Buffet of Betrayal", "02:50", "SwenLdn", "TCAJZ2583492"),
-        Track(6, "A Lion's Birthright", "02:09", "SwenLdn", "TCAJY2583508")
+        Track(1, "Mermaid's Jest", "03:17", "SwenLdn", "TCAJZ2583439", "https://on.soundcloud.com/KCFzGSgWL2ED8GOjfg"),
+        Track(2, "Holy Crab", "02:17", "SwenLdn", "TCAJY2583448", "https://on.soundcloud.com/DXnUnxhzaBLxTsunbF"),
+        Track(3, "Freaky Mermaid Heat", "02:48", "SwenLdn", "TCAJY2583459", "https://on.soundcloud.com/xoQWDSuu8UjGa0eiKq"),
+        Track(4, "It's Shrimps I Follow", "03:27", "SwenLdn", "TCAJY2583469", "https://on.soundcloud.com/jZfoQNUVCS5AoEWNht"),
+        Track(5, "The Buffet of Betrayal", "02:50", "SwenLdn", "TCAJZ2583492", "https://on.soundcloud.com/vNSpDSzRuEMnBgULtw"),
+        Track(6, "A Lion's Birthright", "02:09", "SwenLdn", "TCAJY2583508", "https://on.soundcloud.com/5Z2A180hxv3sfU3C4K")
     ]
 )
 
