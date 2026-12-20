@@ -1,0 +1,57 @@
+from dataclasses import dataclass, asdict
+import pandas as pd
+
+@dataclass
+class Track:
+    position: int
+    title: str
+    duration: str
+    artist: str
+    isrc: str
+
+@dataclass
+class Album:
+    title: str
+    artist: str
+    release_date: str
+    original_release_date: str
+    upc: str
+    label: str
+    language: str
+    primary_genre: str
+    secondary_genre: str
+    tracks: list[Track]
+
+# Dateneingabe basierend auf den Spezifikationen
+album_data = Album(
+    title="188 Mermaid",
+    artist="SwenLdn",
+    release_date="2026-12-28",
+    original_release_date="2026-12-28",
+    upc="859753697568",
+    label="SwenLdn",
+    language="English",
+    primary_genre="Pop",
+    secondary_genre="Pop",
+    tracks=[
+        Track(1, "Mermaid's Jest", "03:17", "SwenLdn", "TCAJZ2583439"),
+        Track(2, "Holy Crab", "02:17", "SwenLdn", "TCAJY2583448"),
+        Track(3, "Freaky Mermaid Heat", "02:48", "SwenLdn", "TCAJY2583459"),
+        Track(4, "It's Shrimps I Follow", "03:27", "SwenLdn", "TCAJY2583469"),
+        Track(5, "The Buffet of Betrayal", "02:50", "SwenLdn", "TCAJZ2583492"),
+        Track(6, "A Lion's Birthright", "02:09", "SwenLdn", "TCAJY2583508")
+    ]
+)
+
+# Ausgabe der Metadaten
+metadata = asdict(album_data)
+tracks_list = metadata.pop("tracks")
+
+print("=== ALBUM METADATEN ===")
+for key, val in metadata.items():
+    print(f"{key.replace('_', ' ').title()}: {val}")
+
+# Darstellung der Tracks als DataFrame
+print("\n=== TRACKLIST ===")
+df_tracks = pd.DataFrame(tracks_list)
+display(df_tracks)
