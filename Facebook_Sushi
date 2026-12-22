@@ -1,0 +1,117 @@
+from dataclasses import dataclass
+import pandas as pd
+
+@dataclass
+class Plate:
+    plate_id: str
+    category: str          # z.B. "Sushi", "SpringRoll", "Gummibears"
+    resonance: int         # Deterministischer Algorithmus-Score (Delta = 1)
+    ttl: int               # Verbleibende Umdrehungen auf dem Band
+    on_feed_menu: bool = False
+    delivered_via_tip: bool = False
+    status: str = "SPINNING"
+
+class KuruKuruSushiModel:
+    """
+    Deterministisches (Delta=1) Schwellenwert-Modell der Kuru-Kuru-Sushi-Analogie:
+    Trennt Publication (Band) von Circulation (Feed-Menü), bildet Verfall (Bin),
+    Nutzer-Wahrnehmung, Brücken-Maut (Delivery Tip) und Produzenten-Feedback ab.
+
+    Referenz & Artikel-URL:
+    https://swenldn.substack.com/p/conversing-with-structure-do-we-have
+    """
+
+    def __init__(self, belt_capacity: int = 20, feed_menu_slots: int = 3, default_ttl: int = 3):
+        self.belt_capacity = belt_capacity
+        self.feed_menu_slots = feed_menu_slots
+        self.default_ttl = default_ttl
+        self.belt: list[Plate] = []
+        self.bin: list[Plate] = []
+        self.tick_count = 0
+        self.tip_revenue = 0
+        self.article_url = "https://swenldn.substack.com/p/conversing-with-structure-do-we-have"
+
+    def publish_batch(self, batch: list[tuple[str, int]]) -> None:
+        """Produzenten legen diskrete Teller (Kategorie, Resonanz) aufs Band."""
+        for i, (category, resonance) in enumerate(batch):
+            if len(self.belt) >= self.belt_capacity:
+                evicted = self.belt.pop(0)
+                evicted.status = "WASTE_BIN"
+                self.bin.append(evicted)
+            self.belt.append(
+                Plate(
+                    plate_id=f"T{self.tick_count}_{i:02d}",
+                    category=category,
+                    resonance=resonance,
+                    ttl=self.default_ttl,
+                )
+            )
+
+    def step(self, user_intent: str = "Sushi", allow_tip_delivery: bool = True) -> dict:
+        """Ein Zeittakt: Feed-Selektion, Nutzer-Wahrnehmung, Brücken-Maut und Verfall."""
+        self.tick_count += 1
+
+        # 1. Feed-Menü = harte Top-K-Kapazität (keine Zufallszahl)
+        ranked = sorted(self.belt, key=lambda p: p.resonance, reverse=True)
+        feed_menu = ranked[: self.feed_menu_slots]
+        feed_ids = {p.plate_id for p in feed_menu}
+
+        for p in self.belt:
+            p.on_feed_menu = p.plate_id in feed_ids
+            if p.on_feed_menu:
+                p.status = "CIRCULATING"
+
+        # 2. Nutzer sieht NUR das Feed-Menü (Publication != Circulation)
+        perceived_categories = [p.category for p in feed_menu]
+        intent_found_in_feed = user_intent in perceived_categories
+
+        # 3. Brücken-Maut: Wenn Intent unsichtbar bleibt, zahlt Nutzer "little tip"
+        tip_used = False
+        if not intent_found_in_feed and allow_tip_delivery:
+            hidden_matches = [p for p in self.belt if p.category == user_intent]
+            if hidden_matches:
+                target = hidden_matches[0]
+                target.delivered_via_tip = True
+                target.status = "DELIVERED_VIA_TIP"
+                self.belt.remove(target)
+                self.tip_revenue += 1
+                tip_used = True
+
+        # 4. Zeitablauf & Verfall ungesehener Teller in den Müll
+        next_belt = []
+        for p in self.belt:
+            if not p.on_feed_menu:
+                p.ttl -= 1
+                if p.ttl <= 0:
+                    p.status = "WASTE_BIN"
+                    self.bin.append(p)
+                    continue
+            next_belt.append(p)
+        self.belt = next_belt
+
+        return {
+            "tick": self.tick_count,
+            "on_belt_total": len(self.belt),
+            "feed_menu": perceived_categories,
+            "intent_found_in_feed": intent_found_in_feed,
+            "tip_used": tip_used,
+            "cumulative_bin": len(self.bin),
+            "tip_revenue": self.tip_revenue,
+        }
+
+# --- Beispiel-Lauf über 4 Takte ---
+model = KuruKuruSushiModel(belt_capacity=12, feed_menu_slots=3, default_ttl=2)
+sushi_share, gummi_share = 2, 4
+history = []
+
+for _ in range(4):
+    batch = [("Gummibears", 9)] * gummi_share + [("Sushi", 2)] * sushi_share
+    model.publish_batch(batch)
+    history.append(model.step(user_intent="Sushi", allow_tip_delivery=True))
+
+    # 5. Produzenten-Feedback: Was im Bin landet, wird reduziert
+    if any(p.category == "Sushi" for p in model.bin) and sushi_share > 1:
+        sushi_share -= 1
+        gummi_share += 1
+
+print(pd.DataFrame(history).to_string(index=False))
