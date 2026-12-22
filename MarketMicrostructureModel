@@ -1,0 +1,99 @@
+class MarketMicrostructureModel:
+    """
+    Simuliert das klassische Marktprinzip:
+    - Pre-Trade & Post-Trade Transparenz (Preise und Mengen sind offen einsehbar)
+    - Anonymität der Akteure im Normalbetrieb (kein anlassloses Identitäts-Scanning)
+    - Ex-Post Aufdeckung nur bei konkretem Anlass (Diebstahl, Mangelhaftung)
+    """
+    def __init__(self, item_price: float, stock_available: int):
+        self.item_price = item_price
+        self.stock_available = stock_available
+        self.order_book = []  # Öffentlich einsehbar
+        self.incident_log = []
+
+    def show_pre_trade_transparency(self) -> dict:
+        # Jeder kann Preise und Füllstand des Regals sehen
+        return {
+            "Pre-Trade Preis": f"{self.item_price} EUR",
+            "Markttiefe (Regalbestand)": f"{self.stock_available} Einheiten",
+            "Orderbuch-Sichtbarkeit": "ÖFFENTLICH"
+        }
+
+    def execute_transaction(self, buyer_id: str, amount: int, is_theft: bool = False) -> dict:
+        if amount > self.stock_available:
+            return {"Status": "ABGEWIESEN", "Grund": "Ungenügende Liquidität / Regal leer"}
+
+        self.stock_available -= amount
+        # Post-Trade Transparenz: Das Geschäft wird öffentlich verzeichnet
+        trade_record = {"amount": amount, "price": self.item_price, "buyer": "ANONYM"}
+        self.order_book.append(trade_record)
+
+        # Identitätsaufdeckung NUR ex post bei konkretem Rechtsbruch
+        revelation_status = "ANONYM"
+        if is_theft:
+            revelation_status = f"AUFGEDECKT (ID: {buyer_id}) zur strafrechtlichen Verfolgung"
+            self.incident_log.append({"buyer": buyer_id, "offense": "Diebstahl"})
+
+        return {
+            "Transaktion": "ERFOLGREICH",
+            "Käufer-Identität im Markt": revelation_status,
+            "Post-Trade Transparenz": f"Deal von {amount} Einheiten zu je {self.item_price} EUR im Orderbuch verzeichnet"
+        }
+
+
+class PlatformRiskScoringModel:
+    """
+    Simuliert die digitale Umkehrung durch Big Tech:
+    - Permanente Überwachung der Identität (Geräte-Fingerprint, Telemetrie, Scans)
+    - Präventives Risk-Scoring vor jeder Interaktion
+    - Totale Intransparenz über die Scoring-Regeln selbst (Blackbox/Private Grundherrschaft)
+    """
+    def __init__(self, device_id: str, local_files_hash: list):
+        self.device_id = device_id
+        self.local_files_hash = local_files_hash
+        self.blacklist = ["politically_sensitive_content", "unapproved_crypto_wallet"]
+
+    def continuous_scanning_and_scoring(self) -> dict:
+        # Präventiver Scan privater lokaler Dateien ohne Anfangsverdacht
+        found_flagged_content = any(f in self.blacklist for f in self.local_files_hash)
+
+        # Plattform entscheidet willkürlich über einseitige AGBs
+        risk_score = 99 if found_flagged_content else 12
+        allowed_access = risk_score < 50
+
+        return {
+            "Permanenter ID-Scan / Fingerprinting": f"AKTIV (Gerät: {self.device_id})",
+            "Risk Score (Konto-Risiko)": f"{risk_score}/100",
+            "Pre-Trade Transparenz für Nutzer": "KEINE (Proprietäre Blackbox-Algorithmen)",
+            "Zugriff auf Plattform erlaubt": "JA" if allowed_access else "NEIN (Konto gesperrt / De-Indexing)",
+            "Kontrollcharakter": "Private Grundherrschaft (Manorial Jurisdiction)"
+        }
+        
+# --- Demonstration des Systemvergleichs ---
+
+print("=== BEISPIEL 1: DER RECHTSSTAATLICHE NORMALFALL (Supermarkt / Börse) ===\n")
+market = MarketMicrostructureModel(item_price=2.50, stock_available=100)
+
+# 1. Pre-Trade Transparenz prüfen
+display(market.show_pre_trade_transparency())
+
+# 2. Regulärer anonymer Kauf
+tr_normal = market.execute_transaction(buyer_id="Kunde_402", amount=3)
+print(f"Regulärer Kauf  -> {tr_normal}\n")
+
+# 3. Ex-Post Aufdeckung bei Vorfall (z. B. Diebstahl)
+tr_theft = market.execute_transaction(buyer_id="Dieb_999", amount=1, is_theft=True)
+print(f"Vorfall-Aufdeckung -> {tr_theft}\n")
+
+print("="*100 + "\n")
+
+print("=== BEISPIEL 2: DIE DIGITALE PLATTFORM-UMKEHRUNG (Apple, Google & Co.) ===\n")
+# Nutzer mit scheinbar unverdächtigen privaten Daten, aber einem 'sensiblen' Hash
+user_platform = PlatformRiskScoringModel(
+    device_id="iPhone_XYZ_882", 
+    local_files_hash=["urlaubsfoto.png", "politically_sensitive_content"]
+)
+
+analysis = user_platform.continuous_scanning_and_scoring()
+for k, v in analysis.items():
+    print(f"  {k:45}: {v}")
