@@ -1,0 +1,27 @@
+import base64
+import datetime
+import re
+from collections import defaultdict
+
+header = """v=2.4 cv=IpOL47/g c=1 sm=1 tr=0 ts=6b24ff7b cx=c_apl:c_pps a=C8PLAnVGRJ9onwbdgvUeOg==:117 a=s5jvgZ67dGcA:10 a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10 a=PhsM3qX_9h4A:10 a=95EFz5htlIgA:10 a=txdMsomAURylAPrGF8kY:22 a=FkV7PL64lKPcGaXkACjb:22 a=hhI5c_REAAAA:8 a=tQgp67HcAAAA:8 a=mGkKwpBgAAAA:8 a=R2two0n6AAAA:8 a=_T5zxbxhAAAA:8 a=bBGeNG1XAAAA:8 a=1XWaLZrsAAAA:8 a=VPdhe7biAAAA:8 a=NEAV23lmAAAA:8 a=0EVWFJeoAAAA:8 a=kodSvUkiAAAA:8 a=8pif782wAAAA:8 a=JL-7mqT1AAAA:8 a=e42ikRrUAAAA:8 a=2IZrZAIaAAAA:8 a=oBLr0sEFAAAA:8 a=r6EmevXvAAAA:8 a=m3UrFWAIAAAA:8 a=iFL3wIDZAAAA:8 a=NaZOCfGqAAAA:8 a=aexiEAydAAAA:8 a=7CBx79aaAAAA:8 a=mjMHFfnGAAAA:8 a=keFVXAIQAAAA:8 a=8mj08SnhAAAA:8 a=SSmOFEACAAAA:8 a=iOPUxq5A46Qpw8wDTrMA:9 a=YTSmVdvSFWybF83Q:21 a=_W_S_7VecoQA:10 a=QEXdDO2ut3YA:10 a=ya5i7YzpaYYA:10 a=UQnYDln9O2-nA6rNtV7g:22 a=eNsIS6SMZjAo_oYXgu0g:22 a=1_KcjyxmR54fzEuYJLQW:22 a=n-opU6UUSEPzwhemtI5V:22 a=LOVmtpkOGXMQlwXTXQUr:22 a=tW6dy2nTrIwb3PatrBC2:22 a=WqGlgJOyY8gVsvxeEb8M:22 a=d-Ftu447QKyvv872TkJ_:22 a=CAwNXoa8GURLuclcZ_8H:22 a=lSKGxo4-_2-f73x0P_cf:22 a=yYoO1yLc5CFoLbJM8K7w:22 a=oU3ixdeDpNzss3UYl0Lb:22"""
+
+# 1. Timestamp (Hex -> Unix -> UTC)
+ts_match = re.search(r"ts=([0-9a-fA-F]+)", header)
+if ts_match:
+    ts_hex = ts_match.group(1)
+    ts_int = int(ts_hex, 16)
+    dt_utc = datetime.datetime.fromtimestamp(ts_int, tz=datetime.timezone.utc)
+    print(f"ts={ts_hex} -> {ts_int} -> {dt_utc.isoformat()}")
+
+# 2. a=-Einträge nach Kategorie gruppieren und Base64 -> Hex dekodieren
+groups = defaultdict(list)
+for val, cat in re.findall(r"a=([^:\s]+):(\d+)", header):
+    padded = val + "=" * (-len(val) % 4)
+    raw = base64.urlsafe_b64decode(padded)
+    groups[int(cat)].append((val, len(raw), raw.hex()))
+
+# 3. Ausgabe
+for cat in sorted(groups):
+    print(f"\nKategorie :{cat} ({len(groups[cat])} Einträge)")
+    for val, length, hx in groups[cat]:
+        print(f"  {val:26s} | {length:2d} Bytes | {hx}")
