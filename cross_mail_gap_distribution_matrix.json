@@ -1,0 +1,294 @@
+{
+  "matrix_name": "cross_mail_gap_and_distribution_matrix",
+  "scope": "Cross-email comparison of X-JNJ and X-MANTSH isomorphic repetition densities, unique 3-gram rates, and gap distributions",
+  "notes": [
+    "outbound.docx was received via Gmail and contains neither X-JNJ nor X-MANTSH.",
+    "radio bremen.docx is an external inbound email to iCloud and carries X-MANTSH without X-JNJ."
+  ],
+  "classes": {
+    "X-JNJ": {
+      "class_profile": "High-entropy / encrypted-like payload signature (~99.3%-99.6% unique 3-grams, ~1.0%-2.4% L=6 structural density, long-range gaps)",
+      "samples": [
+        {
+          "source": "icloud.docx (segment)",
+          "length": 922,
+          "unique_3grams_rate": 0.9957,
+          "nontrivial_density": {
+            "L4": 0.0,
+            "L5": 0.0044,
+            "L6": 0.0098
+          },
+          "gap_summary_L4_to_L10": {
+            "short_gaps_le_30": 0,
+            "notable_long_gaps": [449, 561, 710]
+          },
+          "top_patterns": [
+            {
+              "L": 5,
+              "pattern": "ABCAB",
+              "distinct_forms": 2,
+              "examples": ["1dH1d", "H1dH1"],
+              "positions": [47, 48],
+              "gaps": [1]
+            },
+            {
+              "L": 10,
+              "pattern": "ABCDAEFGHF",
+              "distinct_forms": 2,
+              "examples": ["2Mst278Qj8", "TGcAT86U56"],
+              "positions": [434, 883],
+              "gaps": [449]
+            }
+          ]
+        },
+        {
+          "source": "[Agentproto] (full)",
+          "length": 1296,
+          "unique_3grams_rate": 0.993,
+          "nontrivial_density": {
+            "L4": 0.0039,
+            "L5": 0.0062,
+            "L6": 0.0124
+          },
+          "gap_summary_L4_to_L10": {
+            "count": 14,
+            "min": 65,
+            "median": 382.0,
+            "mean": 396.1,
+            "max": 1092,
+            "short_gaps_le_30": 0,
+            "mid_gaps_31_200": 3,
+            "long_gaps_gt_200": 11
+          },
+          "top_patterns": [
+            {
+              "L": 9,
+              "pattern": "ABACDEFGB",
+              "distinct_forms": 3,
+              "positions": [218, 283, 665],
+              "gaps": [65, 382]
+            },
+            {
+              "L": 10,
+              "pattern": "ABCBDEFGHC",
+              "distinct_forms": 3,
+              "positions": [217, 282, 664],
+              "gaps": [65, 382]
+            }
+          ]
+        },
+        {
+          "source": "Re SoundCloud (prefix)",
+          "length": 840,
+          "unique_3grams_rate": 0.994,
+          "nontrivial_density": {
+            "L4": 0.0072,
+            "L5": 0.0144,
+            "L6": 0.024
+          },
+          "gap_summary_L4_to_L10": {
+            "count": 27,
+            "min": 144,
+            "median": 374,
+            "mean": 359.0,
+            "max": 428,
+            "short_gaps_le_30": 0,
+            "mid_gaps_31_200": 1,
+            "long_gaps_gt_200": 26
+          },
+          "top_patterns": [
+            {
+              "L": 5,
+              "pattern": "AABCA",
+              "distinct_forms": 2,
+              "positions": [402, 776],
+              "gaps": [374]
+            },
+            {
+              "L": 10,
+              "pattern": "ABCDEEFGEH",
+              "distinct_forms": 2,
+              "positions": [398, 772],
+              "gaps": [374]
+            }
+          ]
+        }
+      ]
+    },
+    "X-MANTSH": {
+      "class_profile": "Structured record-framed container (~71.4%-82.7% unique 3-grams, ~3.0%-4.6% L=6 structural density, 1-char shifts and ~100-116 median gaps)",
+      "samples": [
+        {
+          "source": "icloud.docx",
+          "length": 833,
+          "unique_3grams_rate": 0.7136,
+          "nontrivial_density": {
+            "L4": 0.0012,
+            "L5": 0.0157,
+            "L6": 0.0423
+          },
+          "top_patterns": [
+            {
+              "L": 6,
+              "pattern": "ABCDAB",
+              "distinct_forms": 4,
+              "examples": ["BhkaBh", "Gh4QGh", "aBhkaB", "xpZcxp"],
+              "positions": [116, 117, 613, 706]
+            },
+            {
+              "L": 10,
+              "pattern": "ABCDEFGHAB",
+              "distinct_forms": 8,
+              "examples": ["BhsbEgYaBh", "FxsRCl5OFx", "RCkJeFxsRC", "RCkVDFxsRC"],
+              "positions": [89, 320, 325, 326, 327, 328]
+            }
+          ]
+        },
+        {
+          "source": "radio bremen.docx (prefix)",
+          "length": 804,
+          "unique_3grams_rate": 0.7681,
+          "nontrivial_density": {
+            "L4": 0.0012,
+            "L5": 0.0063,
+            "L6": 0.03
+          },
+          "gap_summary_L4_to_L10": {
+            "count": 87,
+            "min": 1,
+            "median": 26,
+            "mean": 81.9,
+            "max": 357,
+            "short_gaps_le_30": 47,
+            "mid_gaps_31_200": 24,
+            "long_gaps_gt_200": 16
+          },
+          "top_patterns": [
+            {
+              "L": 6,
+              "pattern": "ABCDAB",
+              "distinct_forms": 7,
+              "positions": [101, 197, 260, 261, 262],
+              "gaps": [96, 63, 1, 1]
+            },
+            {
+              "L": 10,
+              "pattern": "ABCDEFGHAB",
+              "distinct_forms": 5,
+              "positions": [244, 245, 312, 313, 314],
+              "gaps": [1, 67, 1, 1]
+            }
+          ]
+        },
+        {
+          "source": "WhatIsMyIPAddress (full)",
+          "length": 665,
+          "unique_3grams_rate": 0.7873,
+          "nontrivial_density": {
+            "L4": 0.0,
+            "L5": 0.0106,
+            "L6": 0.0318
+          },
+          "gap_summary_L4_to_L10": {
+            "count": 110,
+            "min": 1,
+            "median": 100.0,
+            "mean": 137.7,
+            "max": 364,
+            "short_gaps_le_30": 6,
+            "mid_gaps_31_200": 84,
+            "long_gaps_gt_200": 20
+          },
+          "top_patterns": [
+            {
+              "L": 6,
+              "pattern": "ABCDAB",
+              "distinct_forms": 3,
+              "positions": [45, 141, 241, 310],
+              "gaps": [96, 100, 69]
+            },
+            {
+              "L": 10,
+              "pattern": "ABCDEFGHAB",
+              "distinct_forms": 7,
+              "positions": [324, 325, 326, 460, 645],
+              "gaps": [1, 1, 134, 185]
+            }
+          ]
+        },
+        {
+          "source": "MountyHall (full)",
+          "length": 593,
+          "unique_3grams_rate": 0.8274,
+          "nontrivial_density": {
+            "L4": 0.0017,
+            "L5": 0.0136,
+            "L6": 0.034
+          },
+          "gap_summary_L4_to_L10": {
+            "count": 48,
+            "min": 1,
+            "median": 108.0,
+            "mean": 132.4,
+            "max": 458,
+            "short_gaps_le_30": 7,
+            "mid_gaps_31_200": 35,
+            "long_gaps_gt_200": 6
+          },
+          "top_patterns": [
+            {
+              "L": 6,
+              "pattern": "ABCDAB",
+              "distinct_forms": 3,
+              "positions": [96, 272, 350],
+              "gaps": [176, 78]
+            },
+            {
+              "L": 10,
+              "pattern": "ABCDEFGHAB",
+              "distinct_forms": 7,
+              "positions": [285, 286, 287, 443, 573],
+              "gaps": [1, 1, 156, 130]
+            }
+          ]
+        },
+        {
+          "source": "Super User (full)",
+          "length": 677,
+          "unique_3grams_rate": 0.7185,
+          "nontrivial_density": {
+            "L4": 0.0015,
+            "L5": 0.0149,
+            "L6": 0.0461
+          },
+          "gap_summary_L4_to_L10": {
+            "count": 91,
+            "min": 1,
+            "median": 116,
+            "mean": 121.5,
+            "max": 463,
+            "short_gaps_le_30": 18,
+            "mid_gaps_31_200": 46,
+            "long_gaps_gt_200": 27
+          },
+          "top_patterns": [
+            {
+              "L": 6,
+              "pattern": "ABCDAB",
+              "distinct_forms": 4,
+              "positions": [41, 42, 54, 133, 277],
+              "gaps": [1, 12, 79, 144]
+            },
+            {
+              "L": 10,
+              "pattern": "ABCDEFGHAB",
+              "distinct_forms": 11,
+              "positions": [14, 65, 66, 81, 337],
+              "gaps": [51, 1, 15, 256]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
