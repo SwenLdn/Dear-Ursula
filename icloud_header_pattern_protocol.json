@@ -1,0 +1,1687 @@
+{
+  "protocol_name": "icloud_docx_isomorphic_and_unique_anchor_audit",
+  "source_document": "icloud.docx",
+  "methodology": {
+    "unique_anchor_check": "Identifies single-occurrence characters, consecutive repeats (doubles/triples), unique 3-grams, and compares them against the 24-character tail (and Base64 padding).",
+    "isomorphic_repetition_check": "Maps every sliding window of length L=4..12 with >=2 internal character repetitions (unique_chars <= L-2) to a canonical structure (e.g., AABCA, ABACAB) and detects distinct concrete realizations across the string.",
+    "distribution_constancy_check": "Measures the rate of non-trivial structural windows and distinct isomorphic classes per length L=4, 5, 6 across X-JNJ, X-MANTSH, and DKIM b=."
+  },
+  "blocks": [
+    {
+      "name": "X-JNJ (icloud.docx segment)",
+      "note": "924-char body/tail segment of X-JNJ extracted from icloud.docx passages.",
+      "length": 922,
+      "alphabet_size_used": 65,
+      "tail_24": "g3tR0rxjBZOlUwOWSmlyTsA=",
+      "tail_12_canonical_pattern": "ABCDEFGHIJKL",
+      "base64_padding_equals": 1,
+      "unique_anchors": {
+        "single_occurrence_chars": [
+          "="
+        ],
+        "total_3grams": 920,
+        "unique_3grams_count": 916,
+        "unique_3grams_rate": 0.9957,
+        "tail_unique_3grams_count": 22,
+        "consecutive_triples": [],
+        "consecutive_doubles_count": 7,
+        "consecutive_doubles_sample": [
+          {
+            "pos": 255,
+            "substr": "MM",
+            "in_tail": false
+          },
+          {
+            "pos": 453,
+            "substr": "dd",
+            "in_tail": false
+          },
+          {
+            "pos": 601,
+            "substr": "RR",
+            "in_tail": false
+          },
+          {
+            "pos": 632,
+            "substr": "88",
+            "in_tail": false
+          },
+          {
+            "pos": 674,
+            "substr": "rr",
+            "in_tail": false
+          },
+          {
+            "pos": 738,
+            "substr": "NN",
+            "in_tail": false
+          },
+          {
+            "pos": 763,
+            "substr": "hh",
+            "in_tail": false
+          }
+        ]
+      },
+      "distribution_constancy_L4_to_L6": [
+        {
+          "L": 4,
+          "total_windows": 919,
+          "nontrivial_windows": 0,
+          "nontrivial_rate": 0.0,
+          "unique_isomorphic_classes": 0,
+          "repeating_classes_with_2plus_forms": 0
+        },
+        {
+          "L": 5,
+          "total_windows": 918,
+          "nontrivial_windows": 4,
+          "nontrivial_rate": 0.0044,
+          "unique_isomorphic_classes": 3,
+          "repeating_classes_with_2plus_forms": 1
+        },
+        {
+          "L": 6,
+          "total_windows": 917,
+          "nontrivial_windows": 9,
+          "nontrivial_rate": 0.0098,
+          "unique_isomorphic_classes": 9,
+          "repeating_classes_with_2plus_forms": 0
+        }
+      ],
+      "top_isomorphic_repetitions": {
+        "L=5": [
+          {
+            "pattern": "ABCAB",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "1dH1d",
+              "H1dH1"
+            ],
+            "positions": [
+              47,
+              48
+            ],
+            "gaps": [
+              1
+            ]
+          }
+        ],
+        "L=10": [
+          {
+            "pattern": "ABCDAEFGHF",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "2Mst278Qj8",
+              "TGcAT86U56"
+            ],
+            "positions": [
+              434,
+              883
+            ],
+            "gaps": [
+              449
+            ]
+          },
+          {
+            "pattern": "ABCDEFGHFA",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "0R2r3kTMk0",
+              "GcAT86U56G"
+            ],
+            "positions": [
+              174,
+              884
+            ],
+            "gaps": [
+              710
+            ]
+          }
+        ],
+        "L=11": [
+          {
+            "pattern": "ABCDEBFGHIG",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "jTGcAT86U56",
+              "n2Mst278Qj8"
+            ],
+            "positions": [
+              433,
+              882
+            ],
+            "gaps": [
+              449
+            ]
+          },
+          {
+            "pattern": "ABCDEFGHEIA",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "Gtr3Lfe2LnG",
+              "ZFR3KkfTKlZ"
+            ],
+            "positions": [
+              260,
+              821
+            ],
+            "gaps": [
+              561
+            ]
+          },
+          {
+            "pattern": "ABCDEFGHFAI",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "0R2r3kTMk0g",
+              "GcAT86U56Gw"
+            ],
+            "positions": [
+              174,
+              884
+            ],
+            "gaps": [
+              710
+            ]
+          }
+        ],
+        "L=12": [
+          {
+            "pattern": "ABCDEFCGHIJH",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "in2Mst278Qj8",
+              "rjTGcAT86U56"
+            ],
+            "positions": [
+              432,
+              881
+            ],
+            "gaps": [
+              449
+            ]
+          },
+          {
+            "pattern": "ABCDEFGHEIAJ",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "Gtr3Lfe2LnGu",
+              "ZFR3KkfTKlZN"
+            ],
+            "positions": [
+              260,
+              821
+            ],
+            "gaps": [
+              561
+            ]
+          },
+          {
+            "pattern": "ABCDEFGHFAIJ",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "0R2r3kTMk0g4",
+              "GcAT86U56Gw1"
+            ],
+            "positions": [
+              174,
+              884
+            ],
+            "gaps": [
+              710
+            ]
+          },
+          {
+            "pattern": "ABCDEFGHIFJB",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "IZFR3KkfTKlZ",
+              "uGtr3Lfe2LnG"
+            ],
+            "positions": [
+              259,
+              820
+            ],
+            "gaps": [
+              561
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "X-MANTSH (icloud.docx)",
+      "note": "Full 804-char X-MANTSH header from icloud.docx.",
+      "length": 833,
+      "alphabet_size_used": 62,
+      "tail_24": "GX4QGhEKbX4XGhEKWE0XSxE=",
+      "tail_12_canonical_pattern": "ABCDECFGHICJ",
+      "base64_padding_equals": 1,
+      "unique_anchors": {
+        "single_occurrence_chars": [
+          "L",
+          "y",
+          "j",
+          "/",
+          "6",
+          "i",
+          "="
+        ],
+        "total_3grams": 831,
+        "unique_3grams_count": 593,
+        "unique_3grams_rate": 0.7136,
+        "tail_unique_3grams_count": 15,
+        "consecutive_triples": [],
+        "consecutive_doubles_count": 18,
+        "consecutive_doubles_sample": [
+          {
+            "pos": 34,
+            "substr": "ll",
+            "in_tail": false
+          },
+          {
+            "pos": 62,
+            "substr": "00",
+            "in_tail": false
+          },
+          {
+            "pos": 100,
+            "substr": "GG",
+            "in_tail": false
+          },
+          {
+            "pos": 112,
+            "substr": "GG",
+            "in_tail": false
+          },
+          {
+            "pos": 124,
+            "substr": "GG",
+            "in_tail": false
+          },
+          {
+            "pos": 136,
+            "substr": "GG",
+            "in_tail": false
+          },
+          {
+            "pos": 147,
+            "substr": "55",
+            "in_tail": false
+          },
+          {
+            "pos": 206,
+            "substr": "QQ",
+            "in_tail": false
+          },
+          {
+            "pos": 209,
+            "substr": "BB",
+            "in_tail": false
+          },
+          {
+            "pos": 217,
+            "substr": "BB",
+            "in_tail": false
+          }
+        ]
+      },
+      "distribution_constancy_L4_to_L6": [
+        {
+          "L": 4,
+          "total_windows": 830,
+          "nontrivial_windows": 1,
+          "nontrivial_rate": 0.0012,
+          "unique_isomorphic_classes": 1,
+          "repeating_classes_with_2plus_forms": 0
+        },
+        {
+          "L": 5,
+          "total_windows": 829,
+          "nontrivial_windows": 13,
+          "nontrivial_rate": 0.0157,
+          "unique_isomorphic_classes": 9,
+          "repeating_classes_with_2plus_forms": 3
+        },
+        {
+          "L": 6,
+          "total_windows": 828,
+          "nontrivial_windows": 35,
+          "nontrivial_rate": 0.0423,
+          "unique_isomorphic_classes": 24,
+          "repeating_classes_with_2plus_forms": 8
+        }
+      ],
+      "top_isomorphic_repetitions": {
+        "L=5": [
+          {
+            "pattern": "AABCA",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "BB8SB",
+              "hhCfh"
+            ],
+            "positions": [
+              209,
+              438
+            ],
+            "gaps": [
+              229
+            ]
+          },
+          {
+            "pattern": "AABCC",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "QQaBB",
+              "cc0JJ"
+            ],
+            "positions": [
+              206,
+              508
+            ],
+            "gaps": [
+              302
+            ]
+          },
+          {
+            "pattern": "ABCCA",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "saBBs",
+              "sdBBs"
+            ],
+            "positions": [
+              215,
+              303
+            ],
+            "gaps": [
+              88
+            ]
+          }
+        ],
+        "L=6": [
+          {
+            "pattern": "ABCDAB",
+            "distinct_forms_count": 4,
+            "total_occurrences": 4,
+            "examples": [
+              "BhkaBh",
+              "Gh4QGh",
+              "aBhkaB",
+              "xpZcxp"
+            ],
+            "positions": [
+              116,
+              117,
+              613,
+              706
+            ],
+            "gaps": [
+              1,
+              496,
+              93
+            ]
+          },
+          {
+            "pattern": "AABCAD",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "BB8SBR",
+              "hhCfhE"
+            ],
+            "positions": [
+              209,
+              438
+            ],
+            "gaps": [
+              229
+            ]
+          },
+          {
+            "pattern": "AABCCD",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "QQaBB8",
+              "cc0JJE"
+            ],
+            "positions": [
+              206,
+              508
+            ],
+            "gaps": [
+              302
+            ]
+          },
+          {
+            "pattern": "ABBCDB",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "aBB8SB",
+              "ehhCfh"
+            ],
+            "positions": [
+              208,
+              437
+            ],
+            "gaps": [
+              229
+            ]
+          },
+          {
+            "pattern": "ABBCDD",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "GQQaBB",
+              "occ0JJ"
+            ],
+            "positions": [
+              205,
+              507
+            ],
+            "gaps": [
+              302
+            ]
+          },
+          {
+            "pattern": "ABCAAD",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "GncGGg",
+              "GncGGh"
+            ],
+            "positions": [
+              109,
+              133
+            ],
+            "gaps": [
+              24
+            ]
+          },
+          {
+            "pattern": "ABCCAD",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "saBBsc",
+              "sdBBsf"
+            ],
+            "positions": [
+              215,
+              303
+            ],
+            "gaps": [
+              88
+            ]
+          },
+          {
+            "pattern": "ABCDDB",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "RsaBBs",
+              "xsdBBs"
+            ],
+            "positions": [
+              214,
+              302
+            ],
+            "gaps": [
+              88
+            ]
+          }
+        ],
+        "L=7": [
+          {
+            "pattern": "ABCDABE",
+            "distinct_forms_count": 3,
+            "total_occurrences": 3,
+            "examples": [
+              "BhkaBho",
+              "Gh4QGhE",
+              "xpZcxp+"
+            ],
+            "positions": [
+              117,
+              613,
+              706
+            ],
+            "gaps": [
+              496,
+              93
+            ]
+          },
+          {
+            "pattern": "ABCDEBC",
+            "distinct_forms_count": 3,
+            "total_occurrences": 3,
+            "examples": [
+              "YaBhkaB",
+              "axpZcxp",
+              "fGh4QGh"
+            ],
+            "positions": [
+              115,
+              612,
+              705
+            ],
+            "gaps": [
+              497,
+              93
+            ]
+          },
+          {
+            "pattern": "AABCADE",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "BB8SBRs",
+              "hhCfhEK"
+            ],
+            "positions": [
+              209,
+              438
+            ],
+            "gaps": [
+              229
+            ]
+          },
+          {
+            "pattern": "AABCCDE",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "QQaBB8S",
+              "cc0JJEk"
+            ],
+            "positions": [
+              206,
+              508
+            ],
+            "gaps": [
+              302
+            ]
+          },
+          {
+            "pattern": "AABCDEA",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "FF2JeZF",
+              "ccHhEKc"
+            ],
+            "positions": [
+              340,
+              739
+            ],
+            "gaps": [
+              399
+            ]
+          },
+          {
+            "pattern": "ABBCDBE",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "aBB8SBR",
+              "ehhCfhE"
+            ],
+            "positions": [
+              208,
+              437
+            ],
+            "gaps": [
+              229
+            ]
+          },
+          {
+            "pattern": "ABBCDDE",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "GQQaBB8",
+              "occ0JJE"
+            ],
+            "positions": [
+              205,
+              507
+            ],
+            "gaps": [
+              302
+            ]
+          },
+          {
+            "pattern": "ABCAADE",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "GncGGgY",
+              "GncGGhE"
+            ],
+            "positions": [
+              109,
+              133
+            ],
+            "gaps": [
+              24
+            ]
+          }
+        ],
+        "L=8": [
+          {
+            "pattern": "ABCDABEF",
+            "distinct_forms_count": 3,
+            "total_occurrences": 3,
+            "examples": [
+              "BhkaBhoG",
+              "Gh4QGhEK",
+              "xpZcxp+E"
+            ],
+            "positions": [
+              117,
+              613,
+              706
+            ],
+            "gaps": [
+              496,
+              93
+            ]
+          },
+          {
+            "pattern": "ABCDEFAE",
+            "distinct_forms_count": 2,
+            "total_occurrences": 3,
+            "examples": [
+              "cQGhEKcE",
+              "cRoQGncG"
+            ],
+            "positions": [
+              105,
+              129,
+              787
+            ],
+            "gaps": [
+              24,
+              658
+            ]
+          },
+          {
+            "pattern": "AABCADEF",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "BB8SBRsa",
+              "hhCfhEKQ"
+            ],
+            "positions": [
+              209,
+              438
+            ],
+            "gaps": [
+              229
+            ]
+          },
+          {
+            "pattern": "AABCDEAF",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "FF2JeZF0",
+              "ccHhEKcF"
+            ],
+            "positions": [
+              340,
+              739
+            ],
+            "gaps": [
+              399
+            ]
+          },
+          {
+            "pattern": "ABBCDBEF",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "aBB8SBRs",
+              "ehhCfhEK"
+            ],
+            "positions": [
+              208,
+              437
+            ],
+            "gaps": [
+              229
+            ]
+          },
+          {
+            "pattern": "ABBCDDEF",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "GQQaBB8S",
+              "occ0JJEk"
+            ],
+            "positions": [
+              205,
+              507
+            ],
+            "gaps": [
+              302
+            ]
+          },
+          {
+            "pattern": "ABCAADEF",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "GncGGgYa",
+              "GncGGhEK"
+            ],
+            "positions": [
+              109,
+              133
+            ],
+            "gaps": [
+              24
+            ]
+          },
+          {
+            "pattern": "ABCADEFA",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "B8SBRsaB",
+              "QpCQBdoQ"
+            ],
+            "positions": [
+              210,
+              422
+            ],
+            "gaps": [
+              212
+            ]
+          }
+        ],
+        "L=9": [
+          {
+            "pattern": "ABCDEFGBF",
+            "distinct_forms_count": 2,
+            "total_occurrences": 3,
+            "examples": [
+              "acRoQGncG",
+              "kcQGhEKcE"
+            ],
+            "positions": [
+              104,
+              128,
+              786
+            ],
+            "gaps": [
+              24,
+              658
+            ]
+          },
+          {
+            "pattern": "AABCDEFGD",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "BBscGAQZG",
+              "GGgYaBhka"
+            ],
+            "positions": [
+              112,
+              217
+            ],
+            "gaps": [
+              105
+            ]
+          },
+          {
+            "pattern": "ABCAADEFG",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "GncGGgYaB",
+              "GncGGhEKW"
+            ],
+            "positions": [
+              109,
+              133
+            ],
+            "gaps": [
+              24
+            ]
+          },
+          {
+            "pattern": "ABCCADEFG",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "saBBscGAQ",
+              "sdBBsfHAQ"
+            ],
+            "positions": [
+              215,
+              303
+            ],
+            "gaps": [
+              88
+            ]
+          },
+          {
+            "pattern": "ABCCDECFG",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "QaBB8SBRs",
+              "TehhCfhEK"
+            ],
+            "positions": [
+              207,
+              436
+            ],
+            "gaps": [
+              229
+            ]
+          },
+          {
+            "pattern": "ABCCDEEFG",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "XGQQaBB8S",
+              "xocc0JJEk"
+            ],
+            "positions": [
+              204,
+              506
+            ],
+            "gaps": [
+              302
+            ]
+          },
+          {
+            "pattern": "ABCDABEFG",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "Gh4QGhEKc",
+              "xpZcxp+EB"
+            ],
+            "positions": [
+              613,
+              706
+            ],
+            "gaps": [
+              93
+            ]
+          },
+          {
+            "pattern": "ABCDAEFGA",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "QBdoQ0tbQ",
+              "hAbHhofGh"
+            ],
+            "positions": [
+              230,
+              425
+            ],
+            "gaps": [
+              195
+            ]
+          }
+        ],
+        "L=10": [
+          {
+            "pattern": "ABCDEFGHAB",
+            "distinct_forms_count": 8,
+            "total_occurrences": 8,
+            "examples": [
+              "BhsbEgYaBh",
+              "FxsRCl5OFx",
+              "RCkJeFxsRC",
+              "RCkVDFxsRC",
+              "RCl5OFxsRC",
+              "X4QGhEKbX4"
+            ],
+            "positions": [
+              89,
+              320,
+              325,
+              326,
+              327,
+              328,
+              464,
+              810
+            ],
+            "gaps": [
+              231,
+              5,
+              1,
+              1,
+              1,
+              136,
+              346
+            ]
+          },
+          {
+            "pattern": "ABCDAEFGHB",
+            "distinct_forms_count": 3,
+            "total_occurrences": 3,
+            "examples": [
+              "EBseEQpwaB",
+              "GX4QGhEKbX",
+              "tQX0tgYRpQ"
+            ],
+            "positions": [
+              175,
+              517,
+              809
+            ],
+            "gaps": [
+              342,
+              292
+            ]
+          },
+          {
+            "pattern": "ABCDEFGHCG",
+            "distinct_forms_count": 2,
+            "total_occurrences": 3,
+            "examples": [
+              "HkcQGhEKcE",
+              "YacRoQGncG"
+            ],
+            "positions": [
+              103,
+              127,
+              785
+            ],
+            "gaps": [
+              24,
+              658
+            ]
+          },
+          {
+            "pattern": "ABBCDEFGHE",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "aBBscGAQZG",
+              "cGGgYaBhka"
+            ],
+            "positions": [
+              111,
+              216
+            ],
+            "gaps": [
+              105
+            ]
+          },
+          {
+            "pattern": "ABCAADEFGH",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "GncGGgYaBh",
+              "GncGGhEKWV"
+            ],
+            "positions": [
+              109,
+              133
+            ],
+            "gaps": [
+              24
+            ]
+          },
+          {
+            "pattern": "ABCCADEFGH",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "saBBscGAQZ",
+              "sdBBsfHAQY"
+            ],
+            "positions": [
+              215,
+              303
+            ],
+            "gaps": [
+              88
+            ]
+          },
+          {
+            "pattern": "ABCDAEFGAH",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "QBdoQ0tbQF",
+              "hAbHhofGhE"
+            ],
+            "positions": [
+              230,
+              425
+            ],
+            "gaps": [
+              195
+            ]
+          },
+          {
+            "pattern": "ABCDBBEFGH",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "QGncGGgYaB",
+              "QGncGGhEKW"
+            ],
+            "positions": [
+              108,
+              132
+            ],
+            "gaps": [
+              24
+            ]
+          }
+        ],
+        "L=11": [
+          {
+            "pattern": "ABCDEFGHABI",
+            "distinct_forms_count": 4,
+            "total_occurrences": 4,
+            "examples": [
+              "BhsbEgYaBho",
+              "RCkJeFxsRCl",
+              "RCkVDFxsRCn",
+              "RCl5OFxsRCk"
+            ],
+            "positions": [
+              89,
+              320,
+              328,
+              464
+            ],
+            "gaps": [
+              231,
+              8,
+              136
+            ]
+          },
+          {
+            "pattern": "ABCDEFGHIBC",
+            "distinct_forms_count": 4,
+            "total_occurrences": 4,
+            "examples": [
+              "3BhsbEgYaBh",
+              "IRCkVDFxsRC",
+              "eFxsRCl5OFx",
+              "wRCkJeFxsRC"
+            ],
+            "positions": [
+              88,
+              319,
+              324,
+              463
+            ],
+            "gaps": [
+              231,
+              5,
+              139
+            ]
+          },
+          {
+            "pattern": "ABCDEFGHABC",
+            "distinct_forms_count": 3,
+            "total_occurrences": 3,
+            "examples": [
+              "FxsRCl5OFxs",
+              "sRCl5OFxsRC",
+              "xsRCl5OFxsR"
+            ],
+            "positions": [
+              325,
+              326,
+              327
+            ],
+            "gaps": [
+              1,
+              1
+            ]
+          },
+          {
+            "pattern": "ABCDEFGHIDH",
+            "distinct_forms_count": 2,
+            "total_occurrences": 3,
+            "examples": [
+              "4HkcQGhEKcE",
+              "gYacRoQGncG"
+            ],
+            "positions": [
+              102,
+              126,
+              784
+            ],
+            "gaps": [
+              24,
+              658
+            ]
+          },
+          {
+            "pattern": "ABCAADEFGHI",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "GncGGgYaBhk",
+              "GncGGhEKWV4"
+            ],
+            "positions": [
+              109,
+              133
+            ],
+            "gaps": [
+              24
+            ]
+          },
+          {
+            "pattern": "ABCDAEFGAHI",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "QBdoQ0tbQFI",
+              "hAbHhofGhEK"
+            ],
+            "positions": [
+              230,
+              425
+            ],
+            "gaps": [
+              195
+            ]
+          },
+          {
+            "pattern": "ABCDAEFGHBI",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "EBseEQpwaBd",
+              "tQX0tgYRpQU"
+            ],
+            "positions": [
+              175,
+              517
+            ],
+            "gaps": [
+              342
+            ]
+          },
+          {
+            "pattern": "ABCDBBEFGHI",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "QGncGGgYaBh",
+              "QGncGGhEKWV"
+            ],
+            "positions": [
+              108,
+              132
+            ],
+            "gaps": [
+              24
+            ]
+          }
+        ],
+        "L=12": [
+          {
+            "pattern": "ABCDEFGHABIJ",
+            "distinct_forms_count": 4,
+            "total_occurrences": 4,
+            "examples": [
+              "BhsbEgYaBhoG",
+              "RCkJeFxsRCl5",
+              "RCkVDFxsRCnB",
+              "RCl5OFxsRCkJ"
+            ],
+            "positions": [
+              89,
+              320,
+              328,
+              464
+            ],
+            "gaps": [
+              231,
+              8,
+              136
+            ]
+          },
+          {
+            "pattern": "ABCDEFGHIBCJ",
+            "distinct_forms_count": 3,
+            "total_occurrences": 3,
+            "examples": [
+              "3BhsbEgYaBho",
+              "IRCkVDFxsRCn",
+              "wRCkJeFxsRCl"
+            ],
+            "positions": [
+              88,
+              319,
+              463
+            ],
+            "gaps": [
+              231,
+              144
+            ]
+          },
+          {
+            "pattern": "ABCDEFGHIJCD",
+            "distinct_forms_count": 3,
+            "total_occurrences": 3,
+            "examples": [
+              "JeFxsRCl5OFx",
+              "UIRCkVDFxsRC",
+              "p3BhsbEgYaBh"
+            ],
+            "positions": [
+              87,
+              323,
+              462
+            ],
+            "gaps": [
+              236,
+              139
+            ]
+          },
+          {
+            "pattern": "ABCDAEFGAHIJ",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "QBdoQ0tbQFIT",
+              "hAbHhofGhEKX"
+            ],
+            "positions": [
+              230,
+              425
+            ],
+            "gaps": [
+              195
+            ]
+          },
+          {
+            "pattern": "ABCDAEFGHBIJ",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "EBseEQpwaBdr",
+              "tQX0tgYRpQUB"
+            ],
+            "positions": [
+              175,
+              517
+            ],
+            "gaps": [
+              342
+            ]
+          },
+          {
+            "pattern": "ABCDBBEFGHIJ",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "QGncGGgYaBhk",
+              "QGncGGhEKWV4"
+            ],
+            "positions": [
+              108,
+              132
+            ],
+            "gaps": [
+              24
+            ]
+          },
+          {
+            "pattern": "ABCDEAFGHIBJ",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "aEQpwaBdsfE1",
+              "cHhEKcF8XbH5"
+            ],
+            "positions": [
+              544,
+              740
+            ],
+            "gaps": [
+              196
+            ]
+          },
+          {
+            "pattern": "ABCDECCFGHIJ",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "oQGncGGgYaBh",
+              "oQGncGGhEKWV"
+            ],
+            "positions": [
+              107,
+              131
+            ],
+            "gaps": [
+              24
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "DKIM-Signature b= (icloud.docx)",
+      "note": "Full 344-char RSA signature value from icloud.docx.",
+      "length": 344,
+      "alphabet_size_used": 65,
+      "tail_24": "riyvyO+QkwTd1w6nR+AgWw==",
+      "tail_12_canonical_pattern": "ABCDEFGHIBJJ",
+      "base64_padding_equals": 2,
+      "unique_anchors": {
+        "single_occurrence_chars": [
+          "4",
+          "G"
+        ],
+        "total_3grams": 342,
+        "unique_3grams_count": 342,
+        "unique_3grams_rate": 1.0,
+        "tail_unique_3grams_count": 22,
+        "consecutive_triples": [],
+        "consecutive_doubles_count": 7,
+        "consecutive_doubles_sample": [
+          {
+            "pos": 148,
+            "substr": "++",
+            "in_tail": false
+          },
+          {
+            "pos": 208,
+            "substr": "DD",
+            "in_tail": false
+          },
+          {
+            "pos": 214,
+            "substr": "HH",
+            "in_tail": false
+          },
+          {
+            "pos": 259,
+            "substr": "UU",
+            "in_tail": false
+          },
+          {
+            "pos": 274,
+            "substr": "SS",
+            "in_tail": false
+          },
+          {
+            "pos": 299,
+            "substr": "gg",
+            "in_tail": false
+          },
+          {
+            "pos": 342,
+            "substr": "==",
+            "in_tail": true
+          }
+        ]
+      },
+      "distribution_constancy_L4_to_L6": [
+        {
+          "L": 4,
+          "total_windows": 341,
+          "nontrivial_windows": 1,
+          "nontrivial_rate": 0.0029,
+          "unique_isomorphic_classes": 1,
+          "repeating_classes_with_2plus_forms": 0
+        },
+        {
+          "L": 5,
+          "total_windows": 340,
+          "nontrivial_windows": 3,
+          "nontrivial_rate": 0.0088,
+          "unique_isomorphic_classes": 3,
+          "repeating_classes_with_2plus_forms": 0
+        },
+        {
+          "L": 6,
+          "total_windows": 339,
+          "nontrivial_windows": 5,
+          "nontrivial_rate": 0.0147,
+          "unique_isomorphic_classes": 5,
+          "repeating_classes_with_2plus_forms": 0
+        }
+      ],
+      "top_isomorphic_repetitions": {
+        "L=8": [
+          {
+            "pattern": "ABCDEAFD",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "POUyvPny",
+              "UundmUod"
+            ],
+            "positions": [
+              175,
+              229
+            ],
+            "gaps": [
+              54
+            ]
+          }
+        ],
+        "L=9": [
+          {
+            "pattern": "ABCDEAFDG",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "POUyvPny/",
+              "UundmUodv"
+            ],
+            "positions": [
+              175,
+              229
+            ],
+            "gaps": [
+              54
+            ]
+          },
+          {
+            "pattern": "ABCDEFBGE",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "2POUyvPny",
+              "VUundmUod"
+            ],
+            "positions": [
+              174,
+              228
+            ],
+            "gaps": [
+              54
+            ]
+          }
+        ],
+        "L=10": [
+          {
+            "pattern": "ABCDEAFDGH",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "POUyvPny/b",
+              "UundmUodvs"
+            ],
+            "positions": [
+              175,
+              229
+            ],
+            "gaps": [
+              54
+            ]
+          },
+          {
+            "pattern": "ABCDEFBGEH",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "2POUyvPny/",
+              "VUundmUodv"
+            ],
+            "positions": [
+              174,
+              228
+            ],
+            "gaps": [
+              54
+            ]
+          },
+          {
+            "pattern": "ABCDEFGCHF",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "E2POUyvPny",
+              "QVUundmUod"
+            ],
+            "positions": [
+              173,
+              227
+            ],
+            "gaps": [
+              54
+            ]
+          }
+        ],
+        "L=11": [
+          {
+            "pattern": "ABCDEAFDGHI",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "POUyvPny/bk",
+              "UundmUodvsk"
+            ],
+            "positions": [
+              175,
+              229
+            ],
+            "gaps": [
+              54
+            ]
+          },
+          {
+            "pattern": "ABCDEFBGEHI",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "2POUyvPny/b",
+              "VUundmUodvs"
+            ],
+            "positions": [
+              174,
+              228
+            ],
+            "gaps": [
+              54
+            ]
+          },
+          {
+            "pattern": "ABCDEFGCHFI",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "E2POUyvPny/",
+              "QVUundmUodv"
+            ],
+            "positions": [
+              173,
+              227
+            ],
+            "gaps": [
+              54
+            ]
+          }
+        ],
+        "L=12": [
+          {
+            "pattern": "ABCDEAFDGHIJ",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "POUyvPny/bkS",
+              "UundmUodvsk9"
+            ],
+            "positions": [
+              175,
+              229
+            ],
+            "gaps": [
+              54
+            ]
+          },
+          {
+            "pattern": "ABCDEFBGEHIJ",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "2POUyvPny/bk",
+              "VUundmUodvsk"
+            ],
+            "positions": [
+              174,
+              228
+            ],
+            "gaps": [
+              54
+            ]
+          },
+          {
+            "pattern": "ABCDEFGCHFIJ",
+            "distinct_forms_count": 2,
+            "total_occurrences": 2,
+            "examples": [
+              "E2POUyvPny/b",
+              "QVUundmUodvs"
+            ],
+            "positions": [
+              173,
+              227
+            ],
+            "gaps": [
+              54
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
