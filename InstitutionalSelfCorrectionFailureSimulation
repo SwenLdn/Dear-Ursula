@@ -1,0 +1,80 @@
+class InstitutionalSelfCorrectionFailureSimulation:
+    def __init__(self):
+        self.pax_forensis_active = True
+        self.institutional_blindness_level = 1.0
+
+    def simulate_feedback_loop_dissipation(
+        self, 
+        source: str, 
+        contains_rational_contradiction: bool, 
+        formatted_in_insider_jargon: bool
+    ) -> dict:
+        """
+        Models how institutions process feedback.
+        If feedback comes from the outside or is not wrapped in institutional jargon, 
+        it is immediately dismissed or pathologized to shield the system from accountability.
+        """
+        if contains_rational_contradiction:
+            if formatted_in_insider_jargon:
+                action = "ACCEPTED_WITHOUT_SCRUTINY (Syntactically correct inside the legal fiction)"
+                self.institutional_blindness_level = min(1.0, self.institutional_blindness_level + 0.1)
+                impact_on_error = "ERROR_CEMENTED_PERMANENTLY"
+            else:
+                action = "PATHOLOGIZED (Dismissed as non-juridical stress behavior or external noise)"
+                impact_on_error = "ERROR_REMAINS_INVISIBLE_TO_SYSTEM"
+        else:
+            action = "STANDARD_COMPLIANT_PROCESSING"
+            impact_on_error = "NONE"
+
+        return {
+            "Feedback_Source": source,
+            "Jargon_Shield_Active": formatted_in_insider_jargon,
+            "System_Action": action,
+            "Impact_On_Institutional_Error": impact_on_error,
+            "Institutional_Blindness_State": self.institutional_blindness_level
+        }
+
+    def simulate_lateral_human_intervention(self, actor_role: str, read_manuscript: bool) -> dict:
+        """
+        Models Swen Werner's thesis of the 'Lateral Human Spark' (e.g., an uncorrupted intern or clerk).
+        Only an actor outside the cognitive path-dependency of the institutional apparatus 
+        can recognize the structural failure and trigger true systemic self-correction.
+        """
+        if actor_role in ["INTERN", "JUNIOR_CLERK"] and read_manuscript:
+            cognitive_breakthrough = True
+            potential_for_change = "HIGH (Uncompromised human perception bypasses institutional filters)"
+            self.institutional_blindness_level = 0.0 # Reset blind spot
+        else:
+            cognitive_breakthrough = False
+            potential_for_change = "ZERO (Bureaucratic path-dependency maintains the status quo)"
+
+        return {
+            "Observer_Role": actor_role,
+            "Cognitive_Breakthrough_Achieved": cognitive_breakthrough,
+            "Shatters_Institutional_Autopoiesis": cognitive_breakthrough,
+            "Systemic_Change_Potential": potential_for_change,
+            "Remaining_Systemic_Blindness": self.institutional_blindness_level
+        }
+
+# --- Execution and Demonstration ---
+institution_sim = InstitutionalSelfCorrectionFailureSimulation()
+
+print("=== 1. FEEDBACK PROCESSING IN DEAF INSTITUTIONS ===")
+external_critique = institution_sim.simulate_feedback_loop_dissipation(
+    source="Swen Werner (External Email)",
+    contains_rational_contradiction=True,
+    formatted_in_insider_jargon=False
+)
+internal_erroneous_statute = institution_sim.simulate_feedback_loop_dissipation(
+    source="Ofcom Regulation 10 JSL Statutory Draft",
+    contains_rational_contradiction=True,
+    formatted_in_insider_jargon=True
+)
+print("[Externe rationale Kritik]:", external_critique)
+print("[Interner formal korrekter Widerspruch]:", internal_erroneous_statute)
+
+print("\n=== 2. THE LATERAL HUMAN SPARK (THE SPARK OF CHANGE) ===")
+senior_official = institution_sim.simulate_lateral_human_intervention("SENIOR_DIRECTOR", read_manuscript=True)
+young_clerk = institution_sim.simulate_lateral_human_intervention("JUNIOR_CLERK", read_manuscript=True)
+print("[Etablierter Bürokrat (Betriebsblind)]: ", senior_official)
+print("[Unbefangener Sachbearbeiter am Rande]: ", young_clerk)
