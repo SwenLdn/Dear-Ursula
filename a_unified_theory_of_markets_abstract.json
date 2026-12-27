@@ -1,0 +1,112 @@
+{
+  "document": {
+    "title": "A Unified Theory of Markets",
+    "author": {
+      "name": "Swen Werner",
+      "orcid": "https://orcid.org/0009-0001-3751-8538"
+    },
+    "date": "2026-12-27",
+    "document_type": "Preprint / Working Paper Abstract & Structural Summary",
+    "purpose": "Structured machine- and human-readable abstract summarizing the core theses, institutional architecture, formal isomorphism, and legal remedies of A Unified Theory of Markets.",
+    "keywords": [
+      "Market Theory",
+      "Rule of Law",
+      "Regalia",
+      "Marktregal",
+      "Pax Forensis",
+      "Impossibility of Simultaneity",
+      "Transaction Costs",
+      "Granularity",
+      "Market Microstructure",
+      "Central Limit Order Book",
+      "Terms and Conditions",
+      "Digital Gatekeepers",
+      "Tokenization",
+      "Proportionality"
+    ]
+  },
+  "abstract": "This paper develops a unified institutional, legal, and microstructural theory of markets grounded in one foundational physical constraint: the impossibility of simultaneity. Because production, delivery, payment, and consumption are separated in spacetime, a purely decentralized, frictionless, one-off spot market is de facto impossible outside barter or princely gift exchange. Drawing on pre-modern Regalia—Marktregal (bounded legal peace or pax forensis), Münzregal (sovereign coinage replacing per-transaction assaying), and Wappenregal (standing and verification)—the paper demonstrates that impersonal exchange requires an authority that polices the outer perimeter while binding itself against arbitrary interference inside the market. Modern digital architectures invert this symmetry: decentralized/on-chain systems discard perimeter guarantees and revert to 'hacksilver' friction, while centralized platforms (Google, Apple, Microsoft, OpenAI, Uber) retain unilateral gate control and ex post seizure without pax forensis, violating human dignity and proportionality in ways analogous to permanent Section 56 FSMA 2000 'life bans.' Across economic theory, the paper diagnoses a persistent granularity failure spanning macro-economics, information economics, and microstructure, rejects linear vector-space formulations of mechanism design in favor of discrete, path-dependent, threshold-gated state spaces, and unifies Ronald Coase's theory of the firm (1937) and banking with Money Is Nothing (Werner 2025) as parallel structural workarounds for temporal mismatch. It further exposes 'economic imperialism' (Becker, Stigler) and retroactive property clawbacks (UMG/Udio, Goldman Sachs GS DAP), formalizes the structural isomorphism between electronic Central Limit Order Books (CLOBs) and discrete-grid arcade state machines, and proposes a concrete legal remedy: outlawing unilateral Terms and Conditions unless maintained by a central authority challengeable in court, modeled on German banking Terms and Conditions.",
+  "core_theses": [
+    {
+      "id": "T1_impossibility_of_decentralized_markets",
+      "claim": "A truly decentralized market is de facto impossible except in barter or wedding gifts among princely houses; impersonal spot exchange requires verified money and an outer-gate authority capable of ex post intervention until a wrong is remedied."
+    },
+    {
+      "id": "T2_proportionality_and_life_bans",
+      "claim": "Permanent exclusions ('life bans', such as prohibition orders under Section 56 of the UK Financial Services and Markets Act 2000) violate human dignity and temporal proportionality because circumstances inevitably shift; a ban is valid only while proportionate to its objective. Digital gatekeepers (Google, Apple, Microsoft) persistently violate this rule-of-law condition through arbitrary access blocks without sufficient remedies."
+    },
+    {
+      "id": "T3_impossibility_of_simultaneity",
+      "claim": "The artificial boundary between the real economy, finance, and banking disappears once viewed through Money Is Nothing (Werner 2025) alongside Coase (1937): both firms and banks are structural workarounds for temporal mismatch (asynchronous inputs, production, and settlement)."
+    },
+    {
+      "id": "T4_granularity_and_discrete_state_spaces",
+      "claim": "Classical macro, meso, and micro market theories fail by viewing markets through incompatible ontological granularities, while mechanism design mismodels combinatorial, path-dependent, non-commutative market interactions—which operate on discrete minimum trading units (=1) and threshold-gated state spaces—as linear vector spaces."
+    },
+    {
+      "id": "T5_legal_fictions_and_projection",
+      "claim": "Just as cadastral land surveying resolves 3D curvature and elevation divergence through 2D mathematical projections onto a reference ellipsoid, functioning markets rely on explicit legal conventions and institutional continuity rather than raw physical or computational syntax."
+    },
+    {
+      "id": "T6_clob_arcade_isomorphism",
+      "claim": "At the microstructural execution layer (e.g., Xetra T7, NASDAQ TotalView-ITCH), continuous price trajectories do not exist; an electronic Central Limit Order Book (CLOB) is formally isomorphic to a deterministic, discrete-grid arcade state machine operating on a quantized lattice G = P x L."
+    },
+    {
+      "id": "T7_platform_remedy",
+      "claim": "'Platform business' is not a coherent economic category but closed behavior-routing built on incompatible technical standards and abusive private contract law. The proposed remedy is to outlaw unilateral Terms and Conditions unless maintained by a central authority challengeable in court, modeled on German banking Terms and Conditions."
+    }
+  ],
+  "institutional_architecture": {
+    "regalia_layers": [
+      {
+        "layer": "Marktregal",
+        "pre_modern_function": "Bounded Sonderrechtsraum with safe conduct (Geleit), market peace (pax forensis), and sword-backed enforcement (Roland).",
+        "modern_failure_mode": "Platforms retain perimeter control and unilateral ToS blocks while discarding pax forensis; on-chain models discard perimeter guarantees altogether."
+      },
+      {
+        "layer": "Münzregal",
+        "pre_modern_function": "Sovereign minting stamp guaranteeing weight and fineness, eliminating per-transaction testing of raw metal (hacksilver).",
+        "modern_failure_mode": "Tokenization and stablecoin wrappers reintroduce hacksilver verification, liquidity, and settlement friction."
+      },
+      {
+        "layer": "Wappenregal",
+        "pre_modern_function": "Standing and lineage verification via heralds, rolls of arms, Wappenschau, and Wappenbrief.",
+        "modern_failure_mode": "Self-selected cryptographic keys authenticate actions without grounding legal identity, duty, or attribution."
+      }
+    ]
+  },
+  "case_studies": [
+    {
+      "entity": "UK FSA / FCA (Section 56 FSMA 2000)",
+      "issue": "Unconditional prohibition orders ('life bans') as structurally incoherent violations of human dignity and temporal proportionality."
+    },
+    {
+      "entity": "Google, Apple, Microsoft, OpenAI & Cloudflare",
+      "issue": "Arbitrary service blocks, identity lock-in, de-indexing, and private behavioral policing without judicial determination or effective remedies."
+    },
+    {
+      "entity": "Universal Music Group (UMG) & Udio (October 2025)",
+      "issue": "Retroactive Terms of Service modifications clawing back user-authored outputs into a 'walled garden' (bridge control hollowing out in rem property)."
+    },
+    {
+      "entity": "Goldman Sachs (GS DAP & GSBE)",
+      "issue": "Categorically impossible claims regarding transaction 'velocity' and deceptive invocation of regulatory supervision (ECB, BaFin, Bundesbank) in non-product website terms."
+    },
+    {
+      "entity": "Uber",
+      "issue": "Privatization of Pax Forensis via closed behavior-routing, extracting coordination rent without worker protections ('digital serfs')."
+    }
+  ],
+  "key_references": [
+    "Coase, R. H. (1937). The Nature of the Firm. Economica.",
+    "Coase, R. H. (1960). The Problem of Social Cost. Journal of Law and Economics.",
+    "Knight, F. H. (1921). Risk, Uncertainty, and Profit.",
+    "Akerlof, G. A. (1970). The Market for 'Lemons'. Quarterly Journal of Economics.",
+    "North, D. C. (1990). Institutions, Institutional Change and Economic Performance.",
+    "Arrow, K. J., & Debreu, G. (1954). Existence of an Equilibrium for a Competitive Economy. Econometrica.",
+    "Kyle, A. S. (1985); Glosten, L. R., & Milgrom, P. R. (1985); O'Hara, M. (1995) (Market Microstructure).",
+    "Hurwicz, L. (1960); Myerson, R. (1979, 1991); Milgrom, P. (2004); Roth, A. (2015) (Mechanism & Market Design).",
+    "Becker, G. (1976); Stigler, G. (1961, 1971) (Chicago School / Economic Imperialism).",
+    "Werner, S. (2025). Money Is Nothing. SSRN 5284354."
+  ]
+}
