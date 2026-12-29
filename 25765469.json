@@ -1,0 +1,259 @@
+{
+  "access": {
+    "embargo": {
+      "active": false,
+      "reason": null
+    },
+    "files": "public",
+    "record": "public",
+    "status": "open"
+  },
+  "created": "2026-12-29T18:40:42.679527+00:00",
+  "custom_fields": {
+    "code:codeRepository": "https://github.com/SwenLdn/Dear-Ursula/blob/main/A_Unified_Theory_of_Markets.pdf"
+  },
+  "deletion_status": {
+    "is_deleted": false,
+    "status": "P"
+  },
+  "files": {
+    "count": 1,
+    "enabled": true,
+    "entries": {
+      "A_Unified_Theory_of_Markets-3.pdf": {
+        "access": {
+          "hidden": false
+        },
+        "checksum": "md5:5f6c67829ca20143d24c7df53a8c62d8",
+        "ext": "pdf",
+        "id": "c12a9f90-1dc5-4e8f-93ef-6c170b423d2f",
+        "key": "A_Unified_Theory_of_Markets-3.pdf",
+        "links": {
+          "content": "https://zenodo.org/api/records/25765469/files/A_Unified_Theory_of_Markets-3.pdf/content",
+          "iiif_api": "https://zenodo.org/api/iiif/record:25765469:A_Unified_Theory_of_Markets-3.pdf/full/full/0/default.png",
+          "iiif_base": "https://zenodo.org/api/iiif/record:25765469:A_Unified_Theory_of_Markets-3.pdf",
+          "iiif_canvas": "https://zenodo.org/api/iiif/record:25765469/canvas/A_Unified_Theory_of_Markets-3.pdf",
+          "iiif_info": "https://zenodo.org/api/iiif/record:25765469:A_Unified_Theory_of_Markets-3.pdf/info.json",
+          "self": "https://zenodo.org/api/records/25765469/files/A_Unified_Theory_of_Markets-3.pdf"
+        },
+        "metadata": null,
+        "mimetype": "application/pdf",
+        "size": 558896,
+        "storage_class": "L"
+      }
+    },
+    "order": [],
+    "total_bytes": 558896
+  },
+  "id": "25765469",
+  "is_draft": false,
+  "is_published": true,
+  "links": {
+    "access": "https://zenodo.org/api/records/25765469/access",
+    "access_grants": "https://zenodo.org/api/records/25765469/access/grants",
+    "access_links": "https://zenodo.org/api/records/25765469/access/links",
+    "access_request": "https://zenodo.org/api/records/25765469/access/request",
+    "access_users": "https://zenodo.org/api/records/25765469/access/users",
+    "communities": "https://zenodo.org/api/records/25765469/communities",
+    "communities-suggestions": "https://zenodo.org/api/records/25765469/communities-suggestions",
+    "doi": "https://doi.org/10.5281/zenodo.25765469",
+    "draft": "https://zenodo.org/api/records/25765469/draft",
+    "file_modification": "https://zenodo.org/api/records/25765469/file-modification",
+    "files": "https://zenodo.org/api/records/25765469/files",
+    "latest": "https://zenodo.org/api/records/25765469/versions/latest",
+    "latest_html": "https://zenodo.org/records/25765469/latest",
+    "media_files": "https://zenodo.org/api/records/25765469/media-files",
+    "parent": "https://zenodo.org/api/records/25765468",
+    "parent_doi": "https://doi.org/10.5281/zenodo.25765468",
+    "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.25765468",
+    "parent_html": "https://zenodo.org/records/25765468",
+    "preview_html": "https://zenodo.org/records/25765469?preview=1",
+    "quota_increase": "https://zenodo.org/api/records/25765469/quota-increase",
+    "request_deletion": "https://zenodo.org/api/records/25765469/request-deletion",
+    "requests": "https://zenodo.org/api/records/25765469/requests",
+    "reserve_doi": "https://zenodo.org/api/records/25765469/draft/pids/doi",
+    "self": "https://zenodo.org/api/records/25765469",
+    "self_doi": "https://doi.org/10.5281/zenodo.25765469",
+    "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.25765469",
+    "self_html": "https://zenodo.org/records/25765469",
+    "self_iiif_manifest": "https://zenodo.org/api/iiif/record:25765469/manifest",
+    "self_iiif_sequence": "https://zenodo.org/api/iiif/record:25765469/sequence/default",
+    "thumbnails": {
+      "10": "https://zenodo.org/api/iiif/record:25765469:A_Unified_Theory_of_Markets-3.pdf/full/%5E10,/0/default.jpg",
+      "100": "https://zenodo.org/api/iiif/record:25765469:A_Unified_Theory_of_Markets-3.pdf/full/%5E100,/0/default.jpg",
+      "1200": "https://zenodo.org/api/iiif/record:25765469:A_Unified_Theory_of_Markets-3.pdf/full/%5E1200,/0/default.jpg",
+      "250": "https://zenodo.org/api/iiif/record:25765469:A_Unified_Theory_of_Markets-3.pdf/full/%5E250,/0/default.jpg",
+      "50": "https://zenodo.org/api/iiif/record:25765469:A_Unified_Theory_of_Markets-3.pdf/full/%5E50,/0/default.jpg",
+      "750": "https://zenodo.org/api/iiif/record:25765469:A_Unified_Theory_of_Markets-3.pdf/full/%5E750,/0/default.jpg"
+    },
+    "versions": "https://zenodo.org/api/records/25765469/versions"
+  },
+  "media_files": {
+    "count": 1,
+    "enabled": true,
+    "entries": {
+      "A_Unified_Theory_of_Markets-3.pdf.ptif": {
+        "access": {
+          "hidden": true
+        },
+        "ext": "ptif",
+        "id": "22f0ea68-62f9-4332-813a-8885c8340f86",
+        "key": "A_Unified_Theory_of_Markets-3.pdf.ptif",
+        "links": {
+          "content": "https://zenodo.org/api/records/25765469/files/A_Unified_Theory_of_Markets-3.pdf.ptif/content",
+          "self": "https://zenodo.org/api/records/25765469/files/A_Unified_Theory_of_Markets-3.pdf.ptif"
+        },
+        "metadata": null,
+        "mimetype": "application/octet-stream",
+        "processor": {
+          "source_file_id": "c12a9f90-1dc5-4e8f-93ef-6c170b423d2f",
+          "status": "init",
+          "type": "image-tiles"
+        },
+        "size": 0,
+        "storage_class": "L"
+      }
+    },
+    "order": [],
+    "total_bytes": 0
+  },
+  "metadata": {
+    "creators": [
+      {
+        "person_or_org": {
+          "family_name": "Gheist",
+          "given_name": "Blauer",
+          "name": "Gheist, Blauer",
+          "type": "personal"
+        }
+      }
+    ],
+    "description": "<p><em>A Unified Theory of Markets </em>demonstrates how modern platforms and regulators have quietly replaced the rule of law with \"digital serfdom\". Because everyday work, property, and communication must cross standardized digital bridges controlled by private operators, platforms can now enforce behavioral conditions and strip away rights through unilateral Terms of Service&mdash;without formal expropriation or judicial oversight. At the same time, current privacy laws fail because their fixation on names and ID numbers ignores that modern unstructured data lakes can uniquely isolate individuals in <em>O</em>(1) from spatiotemporal metadata alone. Since the freedom to trade commitments is inseparable from human dignity, this paper explains why restoring the rule of law cannot be left to corporate self-certification&mdash;or to a machine.</p>",
+    "publication_date": "2026-12-29",
+    "publisher": "Zenodo",
+    "resource_type": {
+      "id": "publication-preprint",
+      "title": {
+        "de": "Preprint",
+        "en": "Preprint"
+      }
+    },
+    "rights": [
+      {
+        "description": {
+          "en": "The Creative Commons Attribution license allows re-distribution and re-use of a licensed work on the condition that the creator is appropriately credited."
+        },
+        "icon": "cc-by-icon",
+        "id": "cc-by-4.0",
+        "props": {
+          "scheme": "spdx",
+          "url": "https://creativecommons.org/licenses/by/4.0/legalcode"
+        },
+        "title": {
+          "en": "Creative Commons Attribution 4.0 International"
+        }
+      }
+    ],
+    "subjects": [
+      {
+        "id": "mesh:D000465",
+        "scheme": "MeSH",
+        "subject": "Algorithms"
+      },
+      {
+        "id": "gemet:concept/11499",
+        "identifiers": [
+          {
+            "identifier": "http://www.eionet.europa.eu/gemet/concept/11499",
+            "scheme": "url"
+          }
+        ],
+        "props": {
+          "groups": [
+            "http://www.eionet.europa.eu/gemet/group/4750"
+          ],
+          "themes": [
+            "http://www.eionet.europa.eu/gemet/theme/21"
+          ]
+        },
+        "scheme": "GEMET",
+        "subject": "Law (corpus of rules)"
+      },
+      {
+        "id": "euroscivoc:49932688",
+        "identifiers": [
+          {
+            "identifier": "http://data.europa.eu/8mn/euroscivoc/0627c833-88fb-4bbd-86b4-1eb20529fb17",
+            "scheme": "url"
+          }
+        ],
+        "props": {
+          "parents": "euroscivoc:31,euroscivoc:115,euroscivoc:563"
+        },
+        "scheme": "EuroSciVoc",
+        "subject": "Digital humanities"
+      }
+    ],
+    "title": "A Unified Theory of Markets"
+  },
+  "parent": {
+    "access": {
+      "grants": [],
+      "links": [],
+      "owned_by": {
+        "user": "2136673"
+      },
+      "settings": {
+        "accept_conditions_text": null,
+        "allow_guest_requests": false,
+        "allow_user_requests": false,
+        "secret_link_expiration": 0
+      }
+    },
+    "communities": {},
+    "id": "25765468",
+    "pids": {
+      "doi": {
+        "client": "datacite",
+        "identifier": "10.5281/zenodo.25765468",
+        "provider": "datacite"
+      }
+    }
+  },
+  "pids": {
+    "doi": {
+      "client": "datacite",
+      "identifier": "10.5281/zenodo.25765469",
+      "provider": "datacite"
+    },
+    "oai": {
+      "identifier": "oai:zenodo.org:25765469",
+      "provider": "oai"
+    }
+  },
+  "revision_id": 3,
+  "stats": {
+    "all_versions": {
+      "data_volume": 0.0,
+      "downloads": 0,
+      "unique_downloads": 0,
+      "unique_views": 0,
+      "views": 0
+    },
+    "this_version": {
+      "data_volume": 0.0,
+      "downloads": 0,
+      "unique_downloads": 0,
+      "unique_views": 0,
+      "views": 0
+    }
+  },
+  "status": "published",
+  "swh": {},
+  "updated": "2026-12-29T18:40:43.238201+00:00",
+  "versions": {
+    "index": 1,
+    "is_latest": true,
+    "is_latest_draft": true
+  }
+}
