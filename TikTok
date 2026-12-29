@@ -1,0 +1,24 @@
+{
+  "platform": "TikTok",
+  "creator": "Swen",
+  "postedRelative": "16h ago",
+  "captureTime": "07:15",
+  "location": "Weimarer Land",
+  "caption": "Modern platforms and regulators have quietly replaced the rule of law...",
+  "aiLabel": "Creator labelled as AI-generated",
+  "metrics": {
+    "views": 2082,
+    "likes": 68,
+    "comments": 1,
+    "bookmarks": 5
+  },
+  "urls": {
+    "video": "https://vm.tiktok.com/ZN8qwVcXr/",
+    "github": "https://github.com/SwenLdn/Dear-Ursula/blob/main/A_Unified_Theory_of_Markets.pdf"
+  },
+  "promotionPrompt": {
+    "text": "More views for your digital-serfdom analysis in a tap. Spend £6, get 7,552 views",
+    "spend": "£6",
+    "estimatedViews": 7552
+  }
+}
